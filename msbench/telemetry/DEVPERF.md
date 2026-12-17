@@ -32,6 +32,30 @@ console logs routed to monitoring (#237). **No `aspire-diagnose`** (aspire-skill
 description now claims "slow or failing requests", the opposite of the lean set's narrowing. Apart from the router
 (20.7 KB), the skills grew: aspireify 23.9 → 25.7 KB, orchestration 23.2 → 24.0 KB, monitoring 14.7 → 14.8 KB.
 
+**Delivery as shipped (requirement, 2026-12-17).** Results are to be shared, so the headline arms must use
+exactly what a developer gets, not a copy assembled by the benchmark:
+
+- **CLI**: the image downloads the pinned tarball by URL and SHA-256. On 2026-12-17 `install.sh -q dev`
+  (`aka.ms/dotnet/9/aspire/daily`) served byte-identical tarballs for linux x64 and arm64
+  ([evidence/dp/dev-channel.txt](evidence/dp/dev-channel.txt)), so the pinned build **is** the dev channel of that
+  day; pinning keeps every trial on the same build if the channel moves during the run.
+- **Skills**: arms `aspire-devperf-plugin` and `aspire-devperf-plugin-mcp` run `aspire agent init --agents copilot
+  --skills aspire --scope project` of the dev CLI at image build, which writes `AGENTS.md` and registers the
+  `aspire@aspire-skills` plugin in `.github/copilot/settings.json`; the marketplace source gets `"ref":
+  "dev-perf"`. The marketplace entry is `"source": "./"`, so the plugin (its seven skills and its `extensions/`)
+  comes from the same ref. The copied `aspire-devperf*` arms stay as the controlled comparison (same files, no
+  plugin machinery).
+- **Delivery is verified, not assumed.** The program never established that Copilot CLI installs a plugin declared
+  this way (t01b-plugin, FINDINGS F04), and locally `copilot plugin list` in such a folder reports no plugin and
+  `copilot plugin install aspire@aspire-skills` fails with "Marketplace not found": the `plugin` commands do not
+  read project settings. Each plugin-arm verifier therefore writes `/logs/verifier/plugin-evidence.txt` before
+  grading: every aspire `SKILL.md` on the machine with its digest, every aspire-skills checkout with its commit and
+  branch, the Copilot state folders and its plugin log lines. Probe round `dpprobe` (ledger `excluded`): 2 luna
+  `slow-sql` trials each on Copilot CLI 1.0.99 (the program's pin) and 1.0.125-2 (latest, 2026-12) settles
+  whether, and on which CLI, the session installs the plugin at `dev-perf` (expected commit `7669d87a`). A plugin
+  arm is reported only for trials whose evidence shows the dev-perf skills installed; if the pinned 1.0.99 does not
+  install it, both runs (`dp`, `dpc`) move to the CLI that does, since the control is re-run in the same window.
+
 `stable` has none of this. The baseline is the program's own pin, not `stable`: every earlier number is on it,
 all the fixes merged after it, and it is the same 17.1 line.
 
@@ -39,7 +63,7 @@ all the fixes merged after it, and it is the same 17.1 line.
 
 Two runs in the same window, interleaved by scenario, both on Copilot CLI 1.0.99 (the program's pinned agent).
 
-- **`dp`** (treatment): `track/` re-pinned to the dev daily (`tools/track.sh repin --matrix devperf`), 54 cells.
+- **`dp`** (treatment): `track/` re-pinned to the dev daily (`tools/track.sh repin --matrix devperf`), 62 cells.
   Skill sets vary **inside** the run, so skill effects are same-round comparisons at a fixed CLI.
 - **`dpc`** (control): the program's unchanged tasks at pin 2026-11-17 (`dataset.jsonl`), the same scenarios and
   every arm that exists there. CLI effects are cross-run comparisons of `× raw` (each arm divided by its own run's
@@ -58,6 +82,8 @@ Two runs in the same window, interleaved by scenario, both on Copilot CLI 1.0.99
 | `aspire-cli-init` | none | no | as `aspire agent init` writes it | dp |
 | `aspire-devperf-init` | dev-perf | no | as written | dp |
 | `aspire-devperf-mcp-init` | dev-perf | yes | as written | dp |
+| `aspire-devperf-plugin` | dev-perf **as the plugin** `aspire agent init` registers (ref `dev-perf`) | no | written by `agent init` | dp |
+| `aspire-devperf-plugin-mcp` | same | yes | written by `agent init` | dp |
 
 `AGENTS.md` is [common/agents-md/cli-init-26616.md](common/agents-md/cli-init-26616.md), byte-identical to what
 `aspire agent init --non-interactive --agents copilot --skills none` of the dev CLI writes beside this AppHost
@@ -92,8 +118,9 @@ cell that loses more than one pass out of six is "worse" whatever its time.
   `aspire-devperf`.
 - **E4 gap to the program's proposal**, within `dp`: `aspire-devperf` ÷ `aspire-lean`, and `aspire-devperf-diag` ÷
   `aspire-devperf` (what `aspire-diagnose` still adds on top of dev-perf).
-- **E5 headline**, the question asked: `aspire-devperf-mcp-init` `× raw` in `dp` against `aspire-skills-mcp`
-  `× raw` in `dpc` (everything a developer gets, then and now), plus pass rates.
+- **E5 headline**, the question asked: `aspire-devperf-plugin-mcp` (and `aspire-devperf-plugin`) `× raw` in `dp`
+  against `aspire-skills-mcp` (and `aspire-skills`) `× raw` in `dpc`: everything a developer gets, then and now,
+  plus pass rates. `aspire-devperf-mcp-init` is the same content copied; if the two differ, delivery matters.
 
 ### Predictions, from the program's single-change results
 

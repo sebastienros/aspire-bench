@@ -1,0 +1,8 @@
+# Dev channel = pinned build (checked 2026-12-17T23:29Z)
+install.sh -q dev resolves https://aka.ms/dotnet/9/aspire/daily/aspire-cli-<os>-<arch>.tar.gz
+linux-x64 -> https://ci.dot.net/public/aspire/17.1.0-preview.1.26616.10/aspire-cli-linux-x64-17.1.0-preview.1.26616.10.tar.gz
+  sha256:b62ee95b5fdb7360126eb210bab0f34722f5b8cced0cb358daad7cf92a56a0f1
+linux-arm64 -> https://ci.dot.net/public/aspire/17.1.0-preview.1.26616.10/aspire-cli-linux-arm64-17.1.0-preview.1.26616.10.tar.gz
+  sha256:1353df5d68d8ef6b5dd43837d0e87b7e24c91617fa1e4d33a19abdb2ac0d53f9
+track/common/PIN.json: sha256_amd64 sha256:b62ee95b5fdb7360126eb210bab0f34722f5b8cced0cb358daad7cf92a56a0f1 sha256_arm64 sha256:1353df5d68d8ef6b5dd43837d0e87b7e24c91617fa1e4d33a19abdb2ac0d53f9
+aspire --version (macOS arm64 from the same channel): 17.1.0-preview.1.26616.10+0951e79b4948b7c0eb7b0bd153097f6917bd7940
