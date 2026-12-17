@@ -422,6 +422,25 @@ function assertSamePins() {
 // REPORT §11's core matrix (PLAN T4.5): what every tracking run measures.
 export const coreMatrix = ["slow-sql", "slow-redis", "cold-start"].flatMap(scenario =>
     ["raw", "aspire-cli", "aspire-skills-mcp", "aspire-lean"].map(arm => [scenario, arm]));
+// DP run: SKILLS=plugin-branch, written into the plugin arms' Dockerfile copies only (every other track task keeps the
+// template byte for byte): \`aspire agent init --skills aspire\` as a developer runs it, the marketplace ref set to the
+// branch, then the plugin repository cloned at the branch (build fails unless HEAD is PLUGIN_COMMIT) and its skills/
+// folder given to the runner's skills_dir.
+function pluginBranch(dockerfile) {
+    const anchor = '    if [ "$SKILLS" = "plugin" ]; then \\\n';
+    const arg = "ARG PLUGIN_REF=v0.0.6\n";
+    if (!dockerfile.includes(anchor) || !dockerfile.includes(arg)) throw new Error("template's plugin block moved");
+    return dockerfile.replace(arg, arg + "ARG PLUGIN_COMMIT=\n").replace(anchor, `    if [ "$SKILLS" = "plugin-branch" ]; then \\
+        git clone -q --branch "$PLUGIN_REF" https://github.com/microsoft/aspire-skills.git /opt/aspire-skills \\
+        && test "$(git -C /opt/aspire-skills rev-parse HEAD)" = "$PLUGIN_COMMIT" \\
+        && cd /app && aspire agent init --non-interactive --nologo --agents copilot --skills aspire \\
+            --scope project --mcp=false \\
+        && jq --arg ref "$PLUGIN_REF" '.extraKnownMarketplaces["aspire-skills"].source.ref = $ref' \\
+            .github/copilot/settings.json > /tmp/settings.json && mv /tmp/settings.json .github/copilot/settings.json \\
+        && mkdir -p /opt/agent-skills && cp -R /opt/aspire-skills/skills/. /opt/agent-skills/ && ls /opt/agent-skills; \\
+    elif [ "$SKILLS" = "plugin" ]; then \\
+`);
+}
 // DP run: what the agent's session actually had from the aspire-skills plugin, recorded after the agent and before
 // grading (so a failed verify still leaves it). Commits and digests carry a prefix so MSBench's secret scan keeps them.
 export const pluginEvidence = `{
@@ -566,8 +585,15 @@ export const arms = {
     // DP run, the delivery a developer gets: `aspire agent init --skills aspire` of the pinned CLI registers the
     // aspire-skills plugin (and writes AGENTS.md), with the marketplace source pinned to the dev-perf branch. The
     // verifier records what the session actually installed (/logs/verifier/plugin-evidence.txt) before grading.
-    "aspire-devperf-plugin": { kind: "aspire", skills: "plugin", pluginRef: "dev-perf", mcp: false, evidence: "plugin" },
-    "aspire-devperf-plugin-mcp": { kind: "aspire", skills: "plugin", pluginRef: "dev-perf", mcp: true, evidence: "plugin" },
+    // The MSBench Copilot runner (copilot-cli-eval-driver) never installs a plugin declared in
+    // .github/copilot/settings.json (probe dpprobe, 4 of 4 trials on Copilot CLI 1.0.99 and 1.0.125-2); it delivers
+    // skills through the task's skills_dir. So the image also clones the plugin's repository at the branch, refuses any
+    // commit but PLUGIN_COMMIT, and hands its skills/ folder unmodified (evals included) to skills_dir only, the
+    // user-level place an installed plugin's skills live; nothing is copied into the workspace.
+    "aspire-devperf-plugin": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
+        pluginCommit: "7669d87a2b35d1469aed2568fc983036631cd84e", mcp: false, evidence: "plugin" },
+    "aspire-devperf-plugin-mcp": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
+        pluginCommit: "7669d87a2b35d1469aed2568fc983036631cd84e", mcp: true, evidence: "plugin" },
 };
 // Phase 3 audit (PLAN §7, ruling 1): per audited skill, `skill-only` = aspire-skill-<short> (that shipped skill
 // alone, set skill-<short>) and `bundle-minus` = aspire-skills-no<short> (v0.0.6 without it, set no<short>), each
@@ -692,7 +718,7 @@ name = "${step.name}"
 `).join("")}`;
 }
 
-function compose(fault, { kind, skills, cli, agents, variant, claudeCode, mcp, mount, pluginRef }, suiteSha, app, common = "msbench/telemetry/common") {
+function compose(fault, { kind, skills, cli, agents, variant, claudeCode, mcp, mount, pluginRef, pluginCommit }, suiteSha, app, common = "msbench/telemetry/common") {
     const git = (sha, path) => `${repo}.git#${sha}:${path}`;
     const contexts = Object.entries(apps[app].contexts(suiteSha))
         .map(([name, [variable, sha, path]]) => `\n        ${name}: \${${variable}:-${git(sha, path)}}`).join("");
@@ -709,7 +735,8 @@ function compose(fault, { kind, skills, cli, agents, variant, claudeCode, mcp, m
         AGENTS_MD: ${agents}` : ""}${variant ? `
         APP_VARIANT: ${variant}` : ""}${claudeCode ? `
         CLAUDE_CODE: ${mcp ? "skills-mcp" : "skills"}` : ""}${pluginRef ? `
-        PLUGIN_REF: ${pluginRef}` : ""}
+        PLUGIN_REF: ${pluginRef}` : ""}${pluginCommit ? `
+        PLUGIN_COMMIT: ${pluginCommit}` : ""}
       additional_contexts:
         suite: \${TELEMETRY_SUITE_CONTEXT:-${git(suiteSha, common)}}${contexts}${mount ? `
     volumes:
@@ -859,7 +886,7 @@ node /opt/benchmark/bench.mjs solve
         for (const sub of ["environment", "tests", "solution"]) mkdirSync(join(dir, sub), { recursive: true });
         writeFileSync(join(dir, "task.toml"), taskToml(scenario, arm, definition, config));
         writeFileSync(join(dir, "instruction.md"), definition.instruction);
-        writeFileSync(join(dir, "environment/Dockerfile"), dockerfile);
+        writeFileSync(join(dir, "environment/Dockerfile"), config.skills === "plugin-branch" ? pluginBranch(dockerfile) : dockerfile);
         writeFileSync(join(dir, "environment/docker-compose.yaml"),
             compose(definition.fault ?? scenario, config, suiteSha, "bingo", "msbench/telemetry/track/common"));
         // An arm with no task under tasks/ (the DP arms) takes the scenario's shipped-skills verifier and reference,
