@@ -442,6 +442,7 @@ SKILL_SETS = {  # what common/skills/compose.sh copies for each set, in order; `
     "current-mcpstep": ["current", "mcp-step-shipped"],
     "lean-connect": ["current", "new", "-aspire", "lean-overrides", "connect-overrides"],
     "lean-spanrow": ["current", "new", "-aspire", "lean-overrides", "spanrow-overrides"],
+    "devperf": ["devperf"], "devperf-diag": ["devperf", "new"],
 }
 # Phase 3 audit sets (compose.sh skill-<short>, no<short>): "current/<dir>" copies that one folder of current.
 AUDITED_SKILLS = {"orchestration": "aspire-orchestration", "aspireify": "aspireify", "init": "aspire-init",

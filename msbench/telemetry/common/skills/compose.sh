@@ -16,6 +16,8 @@
 #   current-mcpstep  current with an aspire-monitoring step 6 (leave MCP, confirm at the dependency) and a router line to it (PLAN T2.8)
 #   skill-<short>  one shipped v0.0.6 skill alone, unchanged (PLAN §7 `skill-only`)
 #   no<short>      current without that one skill, nothing added (PLAN §7 `bundle-minus`)
+#   devperf        microsoft/aspire-skills dev-perf @ 7669d87a, unchanged (router removed upstream; DP run)
+#   devperf-diag   devperf + the suite's aspire-diagnose, nothing else changed (DP run)
 #                  <short>: orchestration, aspireify, init, deployment, monitoring, migration
 set -eu
 # Phase 3 short names -> the shipped skill's folder (PLAN §7, ruling 1).
@@ -69,6 +71,8 @@ case "$set_name" in
     noorchestration|noaspireify|noinit|nodeployment|nomonitoring|nomigration)
              skill="$(audited "${set_name#no}")"
              cp -R "$here/current/." "$dest/"; rm -rf "$dest/$skill" ;;
+    devperf) cp -R "$here/devperf/." "$dest/" ;;
+    devperf-diag) cp -R "$here/devperf/." "$dest/"; cp -R "$here/new/." "$dest/" ;;
     *) echo "Unknown skill set: $set_name" >&2; exit 1 ;;
 esac
 rm -f "$dest/LICENSE"

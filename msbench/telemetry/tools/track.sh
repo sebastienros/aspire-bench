@@ -2,7 +2,7 @@
 # The tracking schedule of REPORT §11 as a local script (PLAN T4.5, ruling 6; rule "T4.5 tracking rule,
 # as computed"). Nothing here runs on a schedule, files an issue or pushes unless told to.
 #
-#   tools/track.sh repin  --aspire-version <v|latest> [--skills-tag <tag>] [--dry-run] [--push]
+#   tools/track.sh repin  --aspire-version <v|latest> [--skills-tag <tag>] [--matrix core|devperf] [--dry-run] [--push]
 #       Re-pins REPORT §11's core matrix under track/ in three commits (track/common, track/tasks,
 #       track/dataset.jsonl); dataset.jsonl, tasks/, tools/templates/ and common/ never move.
 #       --dry-run does the three commits in a throwaway clone in $TMPDIR, prints what they change, deletes
@@ -92,10 +92,10 @@ write_track_common() {
         sed -i '' -E "s#^\| \`current\` \| \`microsoft/aspire-skills\` @ \`[0-9a-f]{40}\` \(v[0-9.]+#| \`current\` | \`microsoft/aspire-skills\` @ \`$new_sha\` ($skills_tag#" "$tel/track/common/skills/PROVENANCE.md"
         skills_sha="$skills_tag $new_sha"
     fi
-    jq -n --arg v "$version" --arg c "$commit" --arg a "$sum_x64" --arg r "$sum_arm" --arg t "${skills_sha%% *}" \
+    jq -n --arg m "$(get_or matrix core)" --arg v "$version" --arg c "$commit" --arg a "$sum_x64" --arg r "$sum_arm" --arg t "${skills_sha%% *}" \
         --arg s "${skills_sha#* }" --arg ov "$old_version" --arg oc "$old_commit" \
         '{aspire_version: $v, aspire_commit: $c, sha256_amd64: $a, sha256_arm64: $r, skills_tag: $t, skills_sha: $s,
-          copied_from: "msbench/telemetry/common", replaced: {aspire_version: $ov, aspire_commit: $oc}}' \
+          matrix: $m, copied_from: "msbench/telemetry/common", replaced: {aspire_version: $ov, aspire_commit: $oc}}' \
         > "$tel/track/common/PIN.json"
     rm -rf "$tmp"
 }
@@ -111,12 +111,12 @@ repin_in() {
     git -C "$dir" commit -q -m "telemetry: track re-pin to Aspire $version: track/common (T4.5, commit 1 of 3)"
     push_step "$dir"
     suite_sha="$(git -C "$dir" rev-parse HEAD)"
-    (cd "$tel" && node tools/gen-tasks.mjs track-tasks --suite-sha "$suite_sha" >&2)
+    (cd "$tel" && node tools/gen-tasks.mjs track-tasks --suite-sha "$suite_sha" --matrix "$(get_or matrix core)" >&2)
     git -C "$dir" add -A msbench/telemetry/track/tasks
     git -C "$dir" commit -q -m "telemetry: track tasks pinned to suite ${suite_sha:0:7} (T4.5, commit 2 of 3)"
     push_step "$dir"
     task_sha="$(git -C "$dir" rev-parse HEAD)"
-    (cd "$tel" && node tools/gen-tasks.mjs track-dataset --task-sha "$task_sha" >&2)
+    (cd "$tel" && node tools/gen-tasks.mjs track-dataset --task-sha "$task_sha" --matrix "$(get_or matrix core)" >&2)
     git -C "$dir" add msbench/telemetry/track/dataset.jsonl
     git -C "$dir" commit -q -m "telemetry: track dataset pinned to tasks ${task_sha:0:7} (T4.5, commit 3 of 3)"
 }

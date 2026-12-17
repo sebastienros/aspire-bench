@@ -422,6 +422,20 @@ function assertSamePins() {
 // REPORT §11's core matrix (PLAN T4.5): what every tracking run measures.
 export const coreMatrix = ["slow-sql", "slow-redis", "cold-start"].flatMap(scenario =>
     ["raw", "aspire-cli", "aspire-skills-mcp", "aspire-lean"].map(arm => [scenario, arm]));
+// DP run (2026-12-17): the dev-channel CLI with the skill changes on microsoft/aspire-skills dev-perf, measured
+// against the shipped v0.0.6 set and the suite's lean set inside one run at the same pin (track.sh --matrix devperf).
+const dpDiagnosis = ["raw", "aspire-cli", "aspire-skills", "aspire-skills-mcp", "aspire-devperf", "aspire-devperf-mcp",
+    "aspire-devperf-diag", "aspire-lean"];
+export const matrices = {
+    core: coreMatrix,
+    devperf: [
+        ...["slow-sql", "slow-redis", "read-only"].flatMap(scenario => dpDiagnosis.map(arm => [scenario, arm])),
+        ...dpDiagnosis.filter(arm => arm !== "aspire-devperf-diag").map(arm => ["cold-start", arm]),
+        ...["aspire-skills", "aspire-devperf", "aspire-lean"].map(arm => ["stuck-db", arm]),
+        ...["restart-change", "port-conflict"].flatMap(scenario =>
+            ["raw", "aspire-cli", "aspire-skills", "aspire-devperf"].map(arm => [scenario, arm])),
+    ],
+};
 
 export const arms = {
     "raw": { kind: "raw", skills: "none", mcp: false },
@@ -522,6 +536,11 @@ export const arms = {
     // submit.sh refuses them under any other harness.
     "aspire-skills-mcp-cc": { kind: "aspire", skills: "current", mcp: true, claudeCode: true },
     "aspire-lean-cc": { kind: "aspire", skills: "lean", mcp: false, claudeCode: true },
+    // DP run: microsoft/aspire-skills dev-perf @ 7669d87a (common/skills/devperf), alone, with MCP, and with the
+    // suite's aspire-diagnose added. Only under track/ (onlyIn: no task in tasks/).
+    "aspire-devperf": { kind: "aspire", skills: "devperf", mcp: false },
+    "aspire-devperf-mcp": { kind: "aspire", skills: "devperf", mcp: true },
+    "aspire-devperf-diag": { kind: "aspire", skills: "devperf-diag", mcp: false },
 };
 // Phase 3 audit (PLAN §7, ruling 1): per audited skill, `skill-only` = aspire-skill-<short> (that shipped skill
 // alone, set skill-<short>) and `bundle-minus` = aspire-skills-no<short> (v0.0.6 without it, set no<short>), each
@@ -558,6 +577,7 @@ const onlyIn = {
     "aspire-skills-mcp-cc": ["slow-sql"], "aspire-lean-cc": ["slow-sql"],
 };
 for (const short of auditedSkills) onlyIn[`aspire-skill-${short}`] = onlyIn[`aspire-skills-no${short}`] = [];
+for (const arm of ["aspire-devperf", "aspire-devperf-mcp", "aspire-devperf-diag"]) onlyIn[arm] = [];
 onlyIn["aspire-skills-noaspireify"] = ["slow-sql"]; // T3.2 guard (slow-redis lists it in its arms)
 onlyIn["aspire-skills-noorchestration"] = ["slow-sql"]; // T3.1 guard (slow-redis lists it in its arms)
 
@@ -801,8 +821,10 @@ node /opt/benchmark/bench.mjs solve
         if (!pattern.test(dockerfile)) throw new Error(`template has no ARG ${arg}`);
         dockerfile = dockerfile.replace(pattern, `ARG ${arg}=${value}`);
     }
+    const matrix = matrices[args.matrix ?? "core"];
+    if (!matrix) throw new Error(`unknown --matrix ${args.matrix} (${Object.keys(matrices).join(", ")})`);
     rmSync(join(root, "track/tasks"), { recursive: true, force: true });
-    for (const [scenario, arm] of coreMatrix) {
+    for (const [scenario, arm] of matrix) {
         const definition = scenarios[scenario], config = arms[arm];
         const dir = join(root, "track/tasks", scenario, arm);
         for (const sub of ["environment", "tests", "solution"]) mkdirSync(join(dir, sub), { recursive: true });
@@ -811,18 +833,26 @@ node /opt/benchmark/bench.mjs solve
         writeFileSync(join(dir, "environment/Dockerfile"), dockerfile);
         writeFileSync(join(dir, "environment/docker-compose.yaml"),
             compose(definition.fault ?? scenario, config, suiteSha, "bingo", "msbench/telemetry/track/common"));
-        for (const sub of ["tests/test.sh", "solution/solve.sh"]) cpSync(join(root, "tasks", scenario, arm, sub), join(dir, sub));
+        // An arm with no task under tasks/ (the DP arms) takes the scenario's shipped-skills verifier and reference,
+        // which are the same `bench.mjs verify` / `solve` for every arm without a skills checksum.
+        const source = existsSync(join(root, "tasks", scenario, arm)) ? arm
+            : ["aspire-skills", "aspire-cli", "raw"].find(other => existsSync(join(root, "tasks", scenario, other)));
+        for (const sub of ["tests/test.sh", "solution/solve.sh"]) cpSync(join(root, "tasks", scenario, source, sub), join(dir, sub));
     }
-    console.log(`Generated ${coreMatrix.length} track/tasks folders pinned to suite ${suiteSha} (${pin.aspire_version}, skills ${pin.skills_tag})`);
+    console.log(`Generated ${matrix.length} track/tasks folders pinned to suite ${suiteSha} (${pin.aspire_version}, skills ${pin.skills_tag})`);
 } else if (process.argv[2] === "track-dataset") {
     const taskSha = args["task-sha"];
     if (!/^[0-9a-f]{40}$/.test(taskSha ?? "")) throw new Error("--task-sha <40-hex commit> required");
-    const rows = coreMatrix.map(([scenario, arm]) => JSON.stringify({
-        ...JSON.parse(readFileSync(join(root, "dataset.jsonl"), "utf8").split("\n").filter(Boolean)
-            .find(line => JSON.parse(line).task_path === `msbench/telemetry/tasks/${scenario}/${arm}`)),
-        task_path: `msbench/telemetry/track/tasks/${scenario}/${arm}`,
-        task_repo_commit: taskSha,
-    }));
+    const matrix = matrices[args.matrix ?? "core"];
+    if (!matrix) throw new Error(`unknown --matrix ${args.matrix} (${Object.keys(matrices).join(", ")})`);
+    const shipped = readFileSync(join(root, "dataset.jsonl"), "utf8").split("\n").filter(Boolean).map(line => JSON.parse(line));
+    const rows = matrix.map(([scenario, arm]) => {
+        const same = shipped.find(row => row.task_path === `msbench/telemetry/tasks/${scenario}/${arm}`);
+        // A DP arm has no row in dataset.jsonl: the scenario's row with this arm's names.
+        const base = same ?? { ...shipped.find(row => row.variant_of_benchmark === `aspire-telemetry-${scenario}`),
+            benchmark: `aspire-telemetry-${scenario}-${arm}`, benchmark_variant: arm };
+        return JSON.stringify({ ...base, task_path: `msbench/telemetry/track/tasks/${scenario}/${arm}`, task_repo_commit: taskSha });
+    });
     writeFileSync(join(root, "track/dataset.jsonl"), rows.join("\n") + "\n");
     console.log(`Wrote ${rows.length} track/dataset.jsonl rows pinned to tasks ${taskSha}`);
 } else if (process.argv[2] === "agent-assets") {
