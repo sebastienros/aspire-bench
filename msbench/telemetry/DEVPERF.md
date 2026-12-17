@@ -1,0 +1,117 @@
+# DP: does the dev channel plus aspire-skills `dev-perf` deliver the measured gains?
+
+Card DP, opened 2026-12-17. The [telemetry program](REPORT.md) (2026-11-09 to 2026-11-24) found where the
+shipped Aspire agent surface cost time and tokens and filed the fixes ([upstream-issues](../upstream-issues/README.md)).
+Several have landed since: this card measures what landed, with the suite's existing scenarios, and says which
+gains were delivered, which were not, and what to change next.
+
+## What changed
+
+**Aspire CLI**, daily `17.1.0-preview.1.26616.10` (`0951e79b`, built 2026-12-16; the `dev` channel of
+`aspire.dev/install.sh`), 488 commits after the program's pin `17.1.0-preview.1.26567.3` (`30326eb8`). It
+contains every merged fix from the program:
+
+| Issue | Merged in | What the agent sees |
+|---|---|---|
+| microsoft/aspire#22508 plain output | PR 22581 | No table borders or dashboard links when stdout is not a terminal |
+| microsoft/aspire#22507 MCP compact telemetry | PR 22580 | `list_traces` / `list_structured_logs` under the harness limit; `limit`, `traceId`, `severity` |
+| microsoft/aspire#22510 stop teardown race | PR 22583 | `aspire stop` returns after teardown |
+| microsoft/aspire#22509 JS OTLP without SDK | PR 22579 | (not exercised: no scenario has a JS resource without an SDK) |
+| microsoft/aspire#16827 `aspire wait --all` | PR 22606 | One wait for the whole app |
+| microsoft/aspire#22506, #22605 AGENTS.md | PRs 22582, 23028 | `aspire new` / `aspire agent init` write `AGENTS.md`: start, `wait --all`, `describe`, `logs`, and "When it is slow: `aspire otel traces -n 15 --search "duration:>500"`" |
+
+Also in the range, not filed by the program: `aspire otel traces --view Summary` (PR 22835), `aspire logs
+--head` (PR 22833), incidental blank rows removed from CLI output (PR 22976). `aspire start` still returns
+before resources are healthy (the program's T2.2 measured no gain from a blocking start and held that ask).
+`aspire describe` still has no `connect` entry (microsoft/aspire#22505 open).
+
+**Skills**, `microsoft/aspire-skills` branch `dev-perf` at `7669d87a` (2026-12-15), against v0.0.6 (`e529b608`,
+which is also `main`): router removed (#195, the program's aspire-skills#179), Aspireify streamlined (#194, #180),
+scoped advance approval for Project v2 migration (#197, #182), `aspire wait --all` in orchestration (#234), terminal
+console logs routed to monitoring (#237). **No `aspire-diagnose`** (aspire-skills#178 open). `aspire-monitoring`'s
+description now claims "slow or failing requests", the opposite of the lean set's narrowing. Apart from the router
+(20.7 KB), the skills grew: aspireify 23.9 → 25.7 KB, orchestration 23.2 → 24.0 KB, monitoring 14.7 → 14.8 KB.
+
+`stable` has none of this. The baseline is the program's own pin, not `stable`: every earlier number is on it,
+all the fixes merged after it, and it is the same 17.1 line.
+
+## Design
+
+Two runs in the same window, interleaved by scenario, both on Copilot CLI 1.0.99 (the program's pinned agent).
+
+- **`dp`** (treatment): `track/` re-pinned to the dev daily (`tools/track.sh repin --matrix devperf`), 54 cells.
+  Skill sets vary **inside** the run, so skill effects are same-round comparisons at a fixed CLI.
+- **`dpc`** (control): the program's unchanged tasks at pin 2026-11-17 (`dataset.jsonl`), the same scenarios and
+  every arm that exists there. CLI effects are cross-run comparisons of `× raw` (each arm divided by its own run's
+  `raw` median).
+
+| Arm | Skills | MCP | `/app/AGENTS.md` | In |
+|---|---|---|---|---|
+| `raw` | – | – | – | dp, dpc |
+| `aspire-cli` | none | no | none | dp, dpc |
+| `aspire-skills` | v0.0.6 | no | none | dp, dpc |
+| `aspire-skills-mcp` | v0.0.6 | yes | none | dp, dpc |
+| `aspire-lean` | the program's lean set (v0.0.6 + `aspire-diagnose`, no router, monitoring narrowed) | no | none | dp, dpc |
+| `aspire-devperf` | dev-perf | no | none | dp |
+| `aspire-devperf-mcp` | dev-perf | yes | none | dp |
+| `aspire-devperf-diag` | dev-perf + `aspire-diagnose` | no | none | dp (diagnosis scenarios) |
+| `aspire-cli-init` | none | no | as `aspire agent init` writes it | dp |
+| `aspire-devperf-init` | dev-perf | no | as written | dp |
+| `aspire-devperf-mcp-init` | dev-perf | yes | as written | dp |
+
+`AGENTS.md` is [common/agents-md/cli-init-26616.md](common/agents-md/cli-init-26616.md), byte-identical to what
+`aspire agent init --non-interactive --agents copilot --skills none` of the dev CLI writes beside this AppHost
+(999 bytes). `aspire-devperf-mcp-init` is the closest to what a developer on the dev channel gets after
+`aspire agent init` with skills and MCP (skills copied from `dev-perf`, since the plugin would fetch `main`).
+
+Scenarios: `slow-sql`, `slow-redis`, `read-only` (all arms), `cold-start` (all but `-diag`), `stuck-db` (the
+router's guardrail: `aspire-skills`, `aspire-devperf`, `aspire-lean`), `restart-change` and `port-conflict`
+(orchestration and the stop/wait fixes: `raw`, `aspire-cli`, `aspire-skills`, `aspire-devperf`). The authoring
+scenarios (`adoption`, `add-dependency`, `migration`) use the vendored-package template, which the `track/`
+re-pin does not cover yet; they are a second step (Aspireify and migration changes are therefore not measured
+in this round).
+
+Models and n: luna × 6 in every cell of both runs; terra × 6 in the diagnosis and cold-start cells of the main
+arms (`raw`, `aspire-cli`, `aspire-skills-mcp`, `aspire-lean`, `aspire-devperf-mcp`, `aspire-devperf-mcp-init`)
+of both runs. Oracle gates first, round `dp-gate`: every `dp` cell must fail before and pass after its reference
+repair.
+
+## Decision rules (written 2026-12-17, before any `dp` or `dpc` trial)
+
+Ratios are luna median agent seconds unless stated; p is the exact two-sided Mann-Whitney test of
+[stats.py](tools/stats.py) (6 vs 6: smallest p 0.0022), reported, with the bootstrap 90 % interval of the ratio.
+"Improved" = ratio ≤ 0.80; "level" = 0.80–1.20; "worse" = ≥ 1.20. Pass counts are reported beside every ratio; a
+cell that loses more than one pass out of six is "worse" whatever its time.
+
+- **E1 CLI alone.** `aspire-cli` `× raw` in `dp` against `dpc`, per scenario. Same for `aspire-skills-mcp`
+  (MCP compact output with the shipped skills).
+- **E2 dev-perf skills against v0.0.6**, within `dp`: `aspire-devperf` ÷ `aspire-skills` and `aspire-devperf-mcp` ÷
+  `aspire-skills-mcp`, per scenario. Guards: `stuck-db`, `restart-change`, `port-conflict` passes of
+  `aspire-devperf` ≥ `aspire-skills`' minus one.
+- **E3 the generated `AGENTS.md`**, within `dp`: `aspire-cli-init` ÷ `aspire-cli`, `aspire-devperf-init` ÷
+  `aspire-devperf`.
+- **E4 gap to the program's proposal**, within `dp`: `aspire-devperf` ÷ `aspire-lean`, and `aspire-devperf-diag` ÷
+  `aspire-devperf` (what `aspire-diagnose` still adds on top of dev-perf).
+- **E5 headline**, the question asked: `aspire-devperf-mcp-init` `× raw` in `dp` against `aspire-skills-mcp`
+  `× raw` in `dpc` (everything a developer gets, then and now), plus pass rates.
+
+### Predictions, from the program's single-change results
+
+- E1: time level on every scenario (T1.4 and the plain-output patch moved bytes read, not time); chars read
+  down on `aspire-skills-mcp`. `cold-start` level (without `AGENTS.md` nothing tells the agent about `wait --all`).
+- E2: router removal improved `read-only` (T1.3: 0.61× pooled) and was not established on `slow-sql` (0.74×,
+  p = 0.37); expect `read-only` improved, `slow-sql` level-to-improved, `cold-start` level, guards held.
+  `slow-redis` luna stays near 0/6 on both arms (dev-perf has no dependency step).
+- E3: T2.10 measured a hand-written file with the same `duration:>` filter: command selection fixed, `slow-sql`
+  time level (0.93×), `cold-start` 0.86×. Expect the same.
+- E4: `slow-redis` luna: `aspire-devperf` ≤ 2/6, `aspire-lean` and `aspire-devperf-diag` ≥ 4/6. On `slow-sql` and
+  `read-only`, `aspire-devperf` slower than `aspire-lean`.
+- E5: improved on `read-only`; level on `slow-sql`; `slow-redis` pass rate unchanged at luna's floor; `cold-start`
+  improved only through `AGENTS.md`.
+
+If E4 holds, the next change is the one the program already measured: ship `aspire-diagnose` (or its dependency
+step inside `aspire-monitoring`) and narrow monitoring's description back.
+
+## Results
+
+Pending.
