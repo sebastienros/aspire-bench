@@ -357,7 +357,7 @@ async function readExport() {
 // warms the NuGet cache with the Project v2 package of the pinned daily (ruling 7: no trial restores
 // it from the feed).
 const migratedProjects = ["migrations", "boardadmin", "scoreboard"];
-const aspireVersion = "17.1.0-preview.1.26569.1";
+const aspireVersion = "17.1.0-preview.1.26616.10";
 
 async function describeResources() {
     const { resources } = JSON.parse(await sh("aspire", ["describe", "--apphost", "/app/apphost.cs",

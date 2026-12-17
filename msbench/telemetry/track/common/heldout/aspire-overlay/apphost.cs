@@ -1,8 +1,8 @@
-#:sdk Aspire.AppHost.Sdk@17.1.0-preview.1.26569.1
+#:sdk Aspire.AppHost.Sdk@17.1.0-preview.1.26616.10
 #:property AspireUseCliBundle=true
 #:property ManagePackageVersionsCentrally=false
-#:package Aspire.Hosting.SqlServer@17.1.0-preview.1.26569.1
-#:package Aspire.Hosting.RabbitMQ@17.1.0-preview.1.26569.1
+#:package Aspire.Hosting.SqlServer@17.1.0-preview.1.26616.10
+#:package Aspire.Hosting.RabbitMQ@17.1.0-preview.1.26616.10
 #:project src/Shop.Api/Shop.Api.csproj
 #:project src/Shop.Worker/Shop.Worker.csproj
 

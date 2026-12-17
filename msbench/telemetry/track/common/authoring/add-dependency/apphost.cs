@@ -1,8 +1,8 @@
-#:sdk Aspire.AppHost.Sdk@17.1.0-preview.1.26569.1
+#:sdk Aspire.AppHost.Sdk@17.1.0-preview.1.26616.10
 #:property AspireUseCliBundle=true
 #:property ManagePackageVersionsCentrally=false
-#:package Aspire.Hosting.PostgreSQL@17.1.0-preview.1.26569.1
-#:package Aspire.Hosting.JavaScript@17.1.0-preview.1.26569.1
+#:package Aspire.Hosting.PostgreSQL@17.1.0-preview.1.26616.10
+#:package Aspire.Hosting.JavaScript@17.1.0-preview.1.26616.10
 #:project src/BingoBoard.Admin/BingoBoard.Admin.csproj
 #:project src/BingoBoard.MigrationService/BingoBoard.MigrationService.csproj
 

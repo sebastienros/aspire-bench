@@ -1,7 +1,7 @@
-#:sdk Aspire.AppHost.Sdk@17.1.0-preview.1.26569.1
+#:sdk Aspire.AppHost.Sdk@17.1.0-preview.1.26616.10
 #:property AspireUseCliBundle=true
 #:property ManagePackageVersionsCentrally=false
-#:package Aspire.Hosting.Docker@17.1.0-preview.1.26569.1
+#:package Aspire.Hosting.Docker@17.1.0-preview.1.26616.10
 
 // Production deployment model: the admin backend and the static player frontend, built from this
 // repository, published to Docker Compose on the environment's network. PostgreSQL and Redis are

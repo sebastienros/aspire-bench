@@ -1,4 +1,4 @@
-# Every Aspire* package id published at the pinned daily (17.1.0-preview.1.26569.1) on the dnceng
+# Every Aspire* package id published at the pinned daily (17.1.0-preview.1.26616.10) on the dnceng
 # dotnet9 feed, except the CLI binaries and the DCP/dashboard packages of platforms other than Linux
 # x64/arm64 (PLAN §7 ruling 7: the feed is vendored into the image so a trial never resolves Aspire
 # packages from the network). Listed 2026-11-19 from the feed's search endpoint.

@@ -3,8 +3,8 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Aspire.Hosting.RabbitMQ" Version="17.1.0-preview.1.26569.1" />
-    <PackageVersion Include="Aspire.Hosting.SqlServer" Version="17.1.0-preview.1.26569.1" />
+    <PackageVersion Include="Aspire.Hosting.RabbitMQ" Version="17.1.0-preview.1.26616.10" />
+    <PackageVersion Include="Aspire.Hosting.SqlServer" Version="17.1.0-preview.1.26616.10" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
     <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="10.8.0" />
