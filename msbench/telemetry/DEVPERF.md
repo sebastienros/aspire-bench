@@ -48,13 +48,25 @@ exactly what a developer gets, not a copy assembled by the benchmark:
 - **Delivery is verified, not assumed.** The program never established that Copilot CLI installs a plugin declared
   this way (t01b-plugin, FINDINGS F04), and locally `copilot plugin list` in such a folder reports no plugin and
   `copilot plugin install aspire@aspire-skills` fails with "Marketplace not found": the `plugin` commands do not
-  read project settings. Each plugin-arm verifier therefore writes `/logs/verifier/plugin-evidence.txt` before
-  grading: every aspire `SKILL.md` on the machine with its digest, every aspire-skills checkout with its commit and
-  branch, the Copilot state folders and its plugin log lines. Probe round `dpprobe` (ledger `excluded`): 2 luna
-  `slow-sql` trials each on Copilot CLI 1.0.99 (the program's pin) and 1.0.125-2 (latest, 2026-12) settles
-  whether, and on which CLI, the session installs the plugin at `dev-perf` (expected commit `7669d87a`). A plugin
-  arm is reported only for trials whose evidence shows the dev-perf skills installed; if the pinned 1.0.99 does not
-  install it, both runs (`dp`, `dpc`) move to the CLI that does, since the control is re-run in the same window.
+  read project settings. Each plugin-arm verifier writes `/logs/verifier/plugin-evidence.txt` before grading:
+  every aspire `SKILL.md` on the machine with its digest, every aspire-skills checkout with its commit and branch,
+  the Copilot state folders and its plugin log lines.
+- **Probe `dpprobe` (2026-12-17, 4 luna `slow-sql` trials, ledger `excluded`): the MSBench Copilot runner never
+  installs the plugin.** On Copilot CLI 1.0.99 (2 trials) and 1.0.125-2 (2 trials) the settings carried `"ref":
+  "dev-perf"` and `AGENTS.md` was present, but no aspire `SKILL.md` existed outside `/app`, no aspire-skills checkout,
+  no plugin or marketplace line in `/root/.copilot/logs`, and no skill was loaded. The runner drives Copilot through
+  `copilot-cli-eval-driver` (`@github/copilot-agent-executor-plugin` 0.9.3), which takes skills from the task's
+  `skills_dir` and the workspace, not from plugins declared in `.github/copilot/settings.json`.
+- **Delivery used instead (`SKILLS=plugin-branch`).** The image runs `aspire agent init --skills aspire` exactly as
+  above (so `AGENTS.md`, the plugin registration at `dev-perf` and Aspire's telemetry hook are there as a developer
+  has them), clones `microsoft/aspire-skills` at branch `dev-perf`, **fails the build unless HEAD is `7669d87a`**, and
+  gives that checkout's `skills/` folder, unmodified (its `evals/` included), to the runner's `skills_dir` only: the
+  user-level place an installed plugin's skills live, nothing in the workspace. Equivalence with a real install was
+  checked locally: Copilot CLI 1.0.126's own installer, given that checkout as the marketplace
+  (`copilot plugin marketplace add`, then `copilot plugin install aspire@aspire-skills`), reports "Installed 7
+  skills" loaded from its `skills/`, whose files hash identically (tree digest `sha256:11b09ed0…`) to
+  `common/skills/devperf` apart from the 9 `evals/` files that snapshot drops. Not delivered: the plugin's three
+  `extensions/` (interactive canvas UIs). Probe `dpprobe2` checks that skills given this way are loaded.
 
 `stable` has none of this. The baseline is the program's own pin, not `stable`: every earlier number is on it,
 all the fixes merged after it, and it is the same 17.1 line.
@@ -82,7 +94,7 @@ Two runs in the same window, interleaved by scenario, both on Copilot CLI 1.0.99
 | `aspire-cli-init` | none | no | as `aspire agent init` writes it | dp |
 | `aspire-devperf-init` | dev-perf | no | as written | dp |
 | `aspire-devperf-mcp-init` | dev-perf | yes | as written | dp |
-| `aspire-devperf-plugin` | dev-perf **as the plugin** `aspire agent init` registers (ref `dev-perf`) | no | written by `agent init` | dp |
+| `aspire-devperf-plugin` | the `dev-perf` branch's `skills/` at `7669d87a` via `skills_dir`, after `aspire agent init --skills aspire` (plugin registered at ref `dev-perf`) | no | written by `agent init` | dp |
 | `aspire-devperf-plugin-mcp` | same | yes | written by `agent init` | dp |
 
 `AGENTS.md` is [common/agents-md/cli-init-26616.md](common/agents-md/cli-init-26616.md), byte-identical to what
