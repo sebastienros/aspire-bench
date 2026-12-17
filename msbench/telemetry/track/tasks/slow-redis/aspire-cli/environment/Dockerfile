@@ -44,7 +44,7 @@ WORKDIR /app
 # CLI_PATCH=control builds the unmodified commit, so a patched arm is compared with a
 # build that differs only by the patch (both are managed, not NativeAOT like the daily).
 FROM mcr.microsoft.com/dotnet/sdk:10.0.100-noble AS cli-source
-ARG ASPIRE_COMMIT=4ad3cfe685bcf47d79c8d16d64fc4be6363280dd
+ARG ASPIRE_COMMIT=0951e79b4948b7c0eb7b0bd153097f6917bd7940
 ARG ASPIRE_SDK=11.0.100
 ARG CLI_PATCH=control
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git \
@@ -86,9 +86,9 @@ ENV BENCH_APP_KIND=raw
 
 # ---- Aspirified application on a pinned daily build of microsoft/aspire main.
 FROM base AS app-aspire
-ARG ASPIRE_VERSION=17.1.0-preview.1.26569.1
-ARG ASPIRE_SHA256_AMD64=fe6653adab6be9d244a62948679aeaaa24658d9e91eba1ad62ed7053136f28c3
-ARG ASPIRE_SHA256_ARM64=23ccee12e1084eb99ca37fec779fc124fb88cb50a7eb24b8317daabf52384e73
+ARG ASPIRE_VERSION=17.1.0-preview.1.26616.10
+ARG ASPIRE_SHA256_AMD64=b62ee95b5fdb7360126eb210bab0f34722f5b8cced0cb358daad7cf92a56a0f1
+ARG ASPIRE_SHA256_ARM64=1353df5d68d8ef6b5dd43837d0e87b7e24c91617fa1e4d33a19abdb2ac0d53f9
 # Optional replacement CLI (custom source build of the same commit). Empty keeps the official daily.
 ARG ASPIRE_CLI_URL=
 ARG ASPIRE_CLI_SHA256=
@@ -131,7 +131,7 @@ ARG FAULT=none
 # PLAN T3.7 (ruling 7): the migration may make the agent add or restore Aspire packages, and the daily feed
 # floats under a pinned CLI (FINDINGS F54). The authoring lane's vendored feed pins every Aspire package to
 # the pinned daily from disk and warms the NuGet cache (common/authoring/vendor.sh). Every other fault skips it.
-ARG ASPIRE_VERSION=17.1.0-preview.1.26569.1
+ARG ASPIRE_VERSION=17.1.0-preview.1.26616.10
 RUN --mount=type=bind,from=suite,source=authoring,target=/mnt/authoring \
     if [ "$FAULT" = migration ]; then bash /mnt/authoring/vendor.sh "$ASPIRE_VERSION"; fi
 # PLAN T4.3: a code fault (common/faults/<FAULT>.patch) applied to the business code of either kind and
