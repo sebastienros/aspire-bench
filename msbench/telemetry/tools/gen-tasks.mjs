@@ -425,7 +425,7 @@ export const coreMatrix = ["slow-sql", "slow-redis", "cold-start"].flatMap(scena
 // DP run (2026-12-17): the dev-channel CLI with the skill changes on microsoft/aspire-skills dev-perf, measured
 // against the shipped v0.0.6 set and the suite's lean set inside one run at the same pin (track.sh --matrix devperf).
 const dpDiagnosis = ["raw", "aspire-cli", "aspire-skills", "aspire-skills-mcp", "aspire-devperf", "aspire-devperf-mcp",
-    "aspire-devperf-diag", "aspire-lean"];
+    "aspire-devperf-diag", "aspire-lean", "aspire-cli-init", "aspire-devperf-init", "aspire-devperf-mcp-init"];
 export const matrices = {
     core: coreMatrix,
     devperf: [
@@ -541,6 +541,11 @@ export const arms = {
     "aspire-devperf": { kind: "aspire", skills: "devperf", mcp: false },
     "aspire-devperf-mcp": { kind: "aspire", skills: "devperf", mcp: true },
     "aspire-devperf-diag": { kind: "aspire", skills: "devperf-diag", mcp: false },
+    // DP run: /app/AGENTS.md exactly as `aspire agent init` of the DP pin (17.1.0-preview.1.26616.10) writes it for
+    // this AppHost (common/agents-md/cli-init-26616.md: start, wait --all, describe, logs, and "When it is slow").
+    "aspire-cli-init": { kind: "aspire", skills: "none", mcp: false, agents: "cli-init-26616" },
+    "aspire-devperf-init": { kind: "aspire", skills: "devperf", mcp: false, agents: "cli-init-26616" },
+    "aspire-devperf-mcp-init": { kind: "aspire", skills: "devperf", mcp: true, agents: "cli-init-26616" },
 };
 // Phase 3 audit (PLAN §7, ruling 1): per audited skill, `skill-only` = aspire-skill-<short> (that shipped skill
 // alone, set skill-<short>) and `bundle-minus` = aspire-skills-no<short> (v0.0.6 without it, set no<short>), each
@@ -577,7 +582,8 @@ const onlyIn = {
     "aspire-skills-mcp-cc": ["slow-sql"], "aspire-lean-cc": ["slow-sql"],
 };
 for (const short of auditedSkills) onlyIn[`aspire-skill-${short}`] = onlyIn[`aspire-skills-no${short}`] = [];
-for (const arm of ["aspire-devperf", "aspire-devperf-mcp", "aspire-devperf-diag"]) onlyIn[arm] = [];
+for (const arm of ["aspire-devperf", "aspire-devperf-mcp", "aspire-devperf-diag", "aspire-cli-init", "aspire-devperf-init",
+    "aspire-devperf-mcp-init"]) onlyIn[arm] = [];
 onlyIn["aspire-skills-noaspireify"] = ["slow-sql"]; // T3.2 guard (slow-redis lists it in its arms)
 onlyIn["aspire-skills-noorchestration"] = ["slow-sql"]; // T3.1 guard (slow-redis lists it in its arms)
 
