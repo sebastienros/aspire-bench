@@ -422,10 +422,27 @@ function assertSamePins() {
 // REPORT §11's core matrix (PLAN T4.5): what every tracking run measures.
 export const coreMatrix = ["slow-sql", "slow-redis", "cold-start"].flatMap(scenario =>
     ["raw", "aspire-cli", "aspire-skills-mcp", "aspire-lean"].map(arm => [scenario, arm]));
+// DP run: what the agent's session actually had from the aspire-skills plugin, recorded after the agent and before
+// grading (so a failed verify still leaves it). Commits and digests carry a prefix so MSBench's secret scan keeps them.
+export const pluginEvidence = `{
+  echo "== /app/.github/copilot/settings.json"; cat /app/.github/copilot/settings.json
+  echo "== /app/AGENTS.md bytes"; wc -c </app/AGENTS.md
+  echo "== aspire SKILL.md files on the machine (outside /app)"
+  find / -xdev \\( -path /proc -o -path /sys -o -path /app -o -path /var/lib/docker \\) -prune -o -name SKILL.md -path '*aspire*' -print | LC_ALL=C sort | while read -r f; do printf 'sha256:%s  %s\\n' "$(sha256sum <"$f" | cut -d' ' -f1)" "$f"; done
+  echo "== git checkouts of aspire-skills"
+  find / -xdev \\( -path /proc -o -path /sys -o -path /var/lib/docker \\) -prune -o -type d -name .git -print | while read -r g; do
+    r="$(dirname "$g")"; u="$(git -C "$r" remote get-url origin 2>/dev/null)"
+    case "$u" in *aspire-skills*) echo "$r origin=$u commit:$(git -C "$r" rev-parse HEAD) branch=$(git -C "$r" rev-parse --abbrev-ref HEAD)";; esac
+  done
+  echo "== copilot state"; for h in /root /home/*; do [ -d "$h/.copilot" ] && find "$h/.copilot" -maxdepth 3 -not -path '*/logs/*' | LC_ALL=C sort; done
+  echo "== copilot log lines on plugins"; grep -rhiE 'plugin|marketplace' /root/.copilot/logs /home/*/.copilot/logs 2>/dev/null | tail -200
+} >/logs/verifier/plugin-evidence.txt 2>&1 || true
+`;
 // DP run (2026-12-17): the dev-channel CLI with the skill changes on microsoft/aspire-skills dev-perf, measured
 // against the shipped v0.0.6 set and the suite's lean set inside one run at the same pin (track.sh --matrix devperf).
 const dpDiagnosis = ["raw", "aspire-cli", "aspire-skills", "aspire-skills-mcp", "aspire-devperf", "aspire-devperf-mcp",
-    "aspire-devperf-diag", "aspire-lean", "aspire-cli-init", "aspire-devperf-init", "aspire-devperf-mcp-init"];
+    "aspire-devperf-diag", "aspire-lean", "aspire-cli-init", "aspire-devperf-init", "aspire-devperf-mcp-init",
+    "aspire-devperf-plugin", "aspire-devperf-plugin-mcp"];
 export const matrices = {
     core: coreMatrix,
     devperf: [
@@ -546,6 +563,11 @@ export const arms = {
     "aspire-cli-init": { kind: "aspire", skills: "none", mcp: false, agents: "cli-init-26616" },
     "aspire-devperf-init": { kind: "aspire", skills: "devperf", mcp: false, agents: "cli-init-26616" },
     "aspire-devperf-mcp-init": { kind: "aspire", skills: "devperf", mcp: true, agents: "cli-init-26616" },
+    // DP run, the delivery a developer gets: `aspire agent init --skills aspire` of the pinned CLI registers the
+    // aspire-skills plugin (and writes AGENTS.md), with the marketplace source pinned to the dev-perf branch. The
+    // verifier records what the session actually installed (/logs/verifier/plugin-evidence.txt) before grading.
+    "aspire-devperf-plugin": { kind: "aspire", skills: "plugin", pluginRef: "dev-perf", mcp: false, evidence: "plugin" },
+    "aspire-devperf-plugin-mcp": { kind: "aspire", skills: "plugin", pluginRef: "dev-perf", mcp: true, evidence: "plugin" },
 };
 // Phase 3 audit (PLAN §7, ruling 1): per audited skill, `skill-only` = aspire-skill-<short> (that shipped skill
 // alone, set skill-<short>) and `bundle-minus` = aspire-skills-no<short> (v0.0.6 without it, set no<short>), each
@@ -583,7 +605,7 @@ const onlyIn = {
 };
 for (const short of auditedSkills) onlyIn[`aspire-skill-${short}`] = onlyIn[`aspire-skills-no${short}`] = [];
 for (const arm of ["aspire-devperf", "aspire-devperf-mcp", "aspire-devperf-diag", "aspire-cli-init", "aspire-devperf-init",
-    "aspire-devperf-mcp-init"]) onlyIn[arm] = [];
+    "aspire-devperf-mcp-init", "aspire-devperf-plugin", "aspire-devperf-plugin-mcp"]) onlyIn[arm] = [];
 onlyIn["aspire-skills-noaspireify"] = ["slow-sql"]; // T3.2 guard (slow-redis lists it in its arms)
 onlyIn["aspire-skills-noorchestration"] = ["slow-sql"]; // T3.1 guard (slow-redis lists it in its arms)
 
@@ -670,7 +692,7 @@ name = "${step.name}"
 `).join("")}`;
 }
 
-function compose(fault, { kind, skills, cli, agents, variant, claudeCode, mcp, mount }, suiteSha, app, common = "msbench/telemetry/common") {
+function compose(fault, { kind, skills, cli, agents, variant, claudeCode, mcp, mount, pluginRef }, suiteSha, app, common = "msbench/telemetry/common") {
     const git = (sha, path) => `${repo}.git#${sha}:${path}`;
     const contexts = Object.entries(apps[app].contexts(suiteSha))
         .map(([name, [variable, sha, path]]) => `\n        ${name}: \${${variable}:-${git(sha, path)}}`).join("");
@@ -686,7 +708,8 @@ function compose(fault, { kind, skills, cli, agents, variant, claudeCode, mcp, m
         CLI_PATCH: ${cli}` : ""}${agents ? `
         AGENTS_MD: ${agents}` : ""}${variant ? `
         APP_VARIANT: ${variant}` : ""}${claudeCode ? `
-        CLAUDE_CODE: ${mcp ? "skills-mcp" : "skills"}` : ""}
+        CLAUDE_CODE: ${mcp ? "skills-mcp" : "skills"}` : ""}${pluginRef ? `
+        PLUGIN_REF: ${pluginRef}` : ""}
       additional_contexts:
         suite: \${TELEMETRY_SUITE_CONTEXT:-${git(suiteSha, common)}}${contexts}${mount ? `
     volumes:
@@ -844,6 +867,12 @@ node /opt/benchmark/bench.mjs solve
         const source = existsSync(join(root, "tasks", scenario, arm)) ? arm
             : ["aspire-skills", "aspire-cli", "raw"].find(other => existsSync(join(root, "tasks", scenario, other)));
         for (const sub of ["tests/test.sh", "solution/solve.sh"]) cpSync(join(root, "tasks", scenario, source, sub), join(dir, sub));
+        if (config.evidence === "plugin") {
+            const test = readFileSync(join(dir, "tests/test.sh"), "utf8");
+            const marker = "printf '0\\n' >/logs/verifier/reward.txt\n";
+            if (!test.includes(marker)) throw new Error(`no reward line in ${scenario}/${source}/tests/test.sh`);
+            writeFileSync(join(dir, "tests/test.sh"), test.replace(marker, marker + pluginEvidence));
+        }
     }
     console.log(`Generated ${matrix.length} track/tasks folders pinned to suite ${suiteSha} (${pin.aspire_version}, skills ${pin.skills_tag})`);
 } else if (process.argv[2] === "track-dataset") {

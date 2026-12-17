@@ -39,7 +39,8 @@ agent_env=(); agent_assets=""
 case "$agent" in
     github-copilot-cli)
         agent_package="github-copilot-cli=github-copilot-cli-pkg-main-20261014-215627"
-        export USE_COPILOT_CLI_VERSION=1.0.99-0
+        # BENCH_COPILOT_VERSION overrides the CLI (DP plugin probe); the ledger records it as copilot_cli_version.
+        export USE_COPILOT_CLI_VERSION="${BENCH_COPILOT_VERSION:-1.0.99-0}"
         agent_env=(--env USE_COPILOT_CLI_VERSION) ;;
     vscode)
         # @vscode/vscode-copilot-evaluation-agent, published 2026-11-17.
@@ -124,7 +125,7 @@ while read -r run_id; do
         --arg aspire_build "$aspire_build" --arg skills_sha "$skills_sha" --arg task "${BENCH_TASK:-}" \
         --arg agent "$agent" --arg timeout_mult "${BENCH_AGENT_TIMEOUT_MULTIPLIER:-}" --arg agent_package "$agent_package" --arg assets "${agent_assets#"$suite/"}" --arg assets_sha "$assets_sha" \
         --arg agents_md "$agents_md" --arg agents_md_bytes "$agents_md_bytes" --arg resume "${BENCH_RESUME_TRAJECTORY:-}" --arg excluded "${BENCH_EXCLUDED:-}" --arg cc_version "${CLAUDE_CODE_VERSION:-}" \
-        --arg dataset_rel "$dataset_rel" --arg task_path "$task_dir" \
+        --arg dataset_rel "$dataset_rel" --arg task_path "$task_dir" --arg copilot_version "${BENCH_COPILOT_VERSION:-}" \
         '{run_id: $run_id, scenario: $scenario, arm: $arm, model: $model, round: $round, submitted_at: $submitted_at,
           dataset_sha256: $dataset_sha256, log: $log, task_repo_commit: $task_sha, aspire_build: $aspire_build,
           skills_sha: $skills_sha}
@@ -137,5 +138,6 @@ while read -r run_id; do
          + (if $resume == "1" and $agent != "" then {resume_trajectory: true} else {} end)
          + (if $excluded == "" then {} else {excluded: $excluded} end)
          + (if $agent != "claude-code" then {} else {agent_cli_version_requested: $cc_version} end)
-         + (if $dataset_rel == "" then {} else {dataset: $dataset_rel, task_path: $task_path} end)' | tee -a "$ledger"
+         + (if $dataset_rel == "" then {} else {dataset: $dataset_rel, task_path: $task_path} end)
+         + (if $copilot_version == "" or $agent != "github-copilot-cli" then {} else {copilot_cli_version: $copilot_version} end)' | tee -a "$ledger"
 done
