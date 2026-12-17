@@ -923,6 +923,8 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-skills-mcp | 5 | 5/5 | 5/5 | 92 (+49%) | 492,105 (+138%) | 0.103 (+76%) | 32 | 30 | - |
 | aspire-lean | 5 | 5/5 | 5/5 | 57 (-7%) | 203,594 (-2%) | 0.057 (-3%) | 17 | 21 | - |
 
+# Pin 2026-12-16: Aspire 17.1.0-preview.1.26616.10+0951e79b, aspire-skills v0.0.6 (e529b608)
+
 # Skill references read
 
 Distinct skill files other than `SKILL.md` a trial opened (`references_read` in trials.jsonl, from the

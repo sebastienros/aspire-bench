@@ -921,3 +921,5 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-skills-mcp | 5/5 | 92 | 30 | 54 | 492,105 | 2,995 | 0.103 | 32 | aspire-monitoringx5 | 6 | 406,360 |
 | raw | 5/5 | 62 | 14 | 32 | 206,944 | 2,258 | 0.058 | 19 | - | 0 | 123,941 |
 
+# Pin 2026-12-16: Aspire 17.1.0-preview.1.26616.10+0951e79b, aspire-skills v0.0.6 (e529b608)
+
