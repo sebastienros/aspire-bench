@@ -149,8 +149,17 @@ RUN chmod +x /usr/local/lib/bingo-ops/*.sh
 # scope, plus its user-level telemetry hook), with the marketplace pinned to the tag the `current`
 # copy was taken from, so both deliveries carry the same skill content.
 ARG PLUGIN_REF=v0.0.6
+ARG PLUGIN_COMMIT=
 RUN --mount=type=bind,from=suite,source=skills,target=/mnt/skills \
-    if [ "$SKILLS" = "plugin" ]; then \
+    if [ "$SKILLS" = "plugin-branch" ]; then \
+        git clone -q --branch "$PLUGIN_REF" https://github.com/microsoft/aspire-skills.git /opt/aspire-skills \
+        && test "$(git -C /opt/aspire-skills rev-parse HEAD)" = "$PLUGIN_COMMIT" \
+        && cd /app && aspire agent init --non-interactive --nologo --agents copilot --skills aspire \
+            --scope project --mcp=false \
+        && jq --arg ref "$PLUGIN_REF" '.extraKnownMarketplaces["aspire-skills"].source.ref = $ref' \
+            .github/copilot/settings.json > /tmp/settings.json && mv /tmp/settings.json .github/copilot/settings.json \
+        && mkdir -p /opt/agent-skills && cp -R /opt/aspire-skills/skills/. /opt/agent-skills/ && ls /opt/agent-skills; \
+    elif [ "$SKILLS" = "plugin" ]; then \
         cd /app && aspire agent init --non-interactive --nologo --agents copilot --skills aspire \
             --scope project --mcp=false \
         && jq --arg ref "$PLUGIN_REF" '.extraKnownMarketplaces["aspire-skills"].source.ref = $ref' \
