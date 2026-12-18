@@ -38,7 +38,8 @@ EXPECTED_TREE_DIAG = "ef84037fc73d54df7be01872856b7f551ea2fdc546e917b5eb1cff5a69
 ROUNDS = {"dp": ("dp", "gpt-6-luna"), "dpc": ("dpc", "gpt-6-luna"),
           "dp-terra": ("dp", "gpt-6.1-terra"), "dpc-terra": ("dpc", "gpt-6.1-terra"),
           "dpd": ("dpd", "gpt-6-luna"), "dpd-terra": ("dpd", "gpt-6.1-terra"),
-          "dpw": ("dpw", "gpt-6-luna"), "dpw-terra": ("dpw", "gpt-6.1-terra")}
+          "dpw": ("dpw", "gpt-6-luna"), "dpw-terra": ("dpw", "gpt-6.1-terra"),
+          "dpw2": ("dpw2", "gpt-6-luna"), "dpw2-terra": ("dpw2", "gpt-6.1-terra")}
 EXPECTED_TREE_PR265 = "1495d952e96ea5e029e29ac6d629f766f42d2d753f294fb88b901bd286fb5e31"
 DPD_ARMS = ["aspire-devperf-branch", "aspire-devperf-branch-mcp", "aspire-devperf-branch-diag",
             "aspire-devperf-branch-diag-mcp"]
@@ -236,8 +237,10 @@ def main():
                 lines.append(f"| `{arm}` | {model} | {len(trials)} | {good} | {bad} | {missing} |")
     if any(run == "dpd" for run, *_ in cells):
         lines += dpd_section(cells, models)
-    if any(run == "dpw" for run, *_ in cells):
-        lines += dpw_section(cells, models)
+    for run, title in (("dpw", "6. DPW: `aspire wait --all` first (aspire-skills#265, rounds `dpw`, `dpw-terra`)"),
+                       ("dpw2", "7. DPW2: the same cells, README without per-resource waits (rounds `dpw2`, `dpw2-terra`)")):
+        if any(r == run for r, *_ in cells):
+            lines += dpw_section(cells, models, run, title)
     Path(args.out).write_text("\n".join(lines) + "\n")
     print(f"wrote {args.out}: {sum(len(v) for v in cells.values())} trials in {len(cells)} cells")
 
@@ -269,8 +272,8 @@ def wait_forms(trial):
     return forms
 
 
-def dpw_section(cells, models):
-    lines = ["", "## 6. DPW: `aspire wait --all` first (aspire-skills#265, rounds `dpw`, `dpw-terra`)", "",
+def dpw_section(cells, models, run, title):
+    lines = ["", f"## {title}", "",
              "Rules W1–W2 in [DEVPERF.md](../DEVPERF.md#dpw-aspire-wait---all-first-in-aspire-orchestration-aspire-skills265). "
              "Wait forms count trials that ran at least one such call; `calls` is the median number of `aspire wait` calls.", "",
              "| Model | Arm | n | Pass | Median s | Median input tok | `--all` | several names | one name only | calls (med) | Digest ok |",
@@ -278,7 +281,7 @@ def dpw_section(cells, models):
     arms = [("aspire-devperf-branch", EXPECTED_TREE), ("aspire-devperf-pr265", EXPECTED_TREE_PR265)]
     for model in models:
         for arm, expected in arms:
-            trials = cells.get(("dpw", "cold-start", model, arm))
+            trials = cells.get((run, "cold-start", model, arm))
             if not trials:
                 continue
             forms = [wait_forms(t) for t in trials]
@@ -292,11 +295,11 @@ def dpw_section(cells, models):
     lines += ["", "| Comparison | Model | Pass A / B | Time A÷B | p | 90 % CI | Tokens A÷B | p |",
               "|---|---|---|---:|---:|---|---:|---:|"]
     for model in models:
-        ta, tb = cells.get(("dpw", "cold-start", model, "aspire-devperf-pr265")), cells.get(("dpw", "cold-start", model, "aspire-devperf-branch"))
+        ta, tb = cells.get((run, "cold-start", model, "aspire-devperf-pr265")), cells.get((run, "cold-start", model, "aspire-devperf-branch"))
         if not ta or not tb:
             continue
-        time = compare(ta, tb, "agent_seconds", zlib.crc32(repr(("dpw", model)).encode()))
-        tok = compare(ta, tb, "input_tokens", zlib.crc32(repr(("dpw", model, 1)).encode()))
+        time = compare(ta, tb, "agent_seconds", zlib.crc32(repr((run, model)).encode()))
+        tok = compare(ta, tb, "input_tokens", zlib.crc32(repr((run, model, 1)).encode()))
         lines.append(f"| W2 `aspire-devperf-pr265` ÷ `aspire-devperf-branch` | {model} | {passes(ta)}/{len(ta)} vs "
                      f"{passes(tb)}/{len(tb)} | {fmt(time and time[0])} | {fmt(time and time[1], 3)} | "
                      f"{span(time and time[2])} | {fmt(tok and tok[0])} | {fmt(tok and tok[1], 3)} |")
