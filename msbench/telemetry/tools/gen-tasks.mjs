@@ -430,16 +430,16 @@ function pluginBranch(dockerfile) {
     const anchor = '    if [ "$SKILLS" = "plugin" ]; then \\\n';
     const arg = "ARG PLUGIN_REF=v0.0.6\n";
     if (!dockerfile.includes(anchor) || !dockerfile.includes(arg)) throw new Error("template's plugin block moved");
-    return dockerfile.replace(arg, arg + "ARG PLUGIN_COMMIT=\nARG COPILOT_INSTALLER=1.0.99-0\n").replace(anchor, `    if [ "$SKILLS" = "plugin-branch" ]; then \\
-        git clone -q --branch "$PLUGIN_REF" https://github.com/microsoft/aspire-skills.git /opt/aspire-skills \\
-        && test "$(git -C /opt/aspire-skills rev-parse HEAD)" = "$PLUGIN_COMMIT" \\
+    return dockerfile.replace(arg, arg + "ARG PLUGIN_COMMIT=\n").replace(anchor, `    if [ "$SKILLS" = "plugin-branch" ]; then \\
+        git clone -q --branch "$PLUGIN_REF" https://github.com/microsoft/aspire-skills.git /tmp/aspire-skills \\
+        && test "$(git -C /tmp/aspire-skills rev-parse HEAD)" = "$PLUGIN_COMMIT" \\
+        && echo "$PLUGIN_REF commit:$PLUGIN_COMMIT" > /etc/aspire-skills-ref \\
         && cd /app && aspire agent init --non-interactive --nologo --agents copilot --skills aspire \\
             --scope project --mcp=false \\
         && jq --arg ref "$PLUGIN_REF" '.extraKnownMarketplaces["aspire-skills"].source.ref = $ref' \\
             .github/copilot/settings.json > /tmp/settings.json && mv /tmp/settings.json .github/copilot/settings.json \\
-        && npx -y "@github/copilot@$COPILOT_INSTALLER" plugin marketplace add /opt/aspire-skills \\
-        && npx -y "@github/copilot@$COPILOT_INSTALLER" plugin install aspire@aspire-skills \\
-        && npx -y "@github/copilot@$COPILOT_INSTALLER" plugin list && cat /root/.copilot/settings.json; \\
+        && mkdir -p /app/.github/skills && cp -R /tmp/aspire-skills/skills/. /app/.github/skills/ \\
+        && rm -rf /tmp/aspire-skills && ls /app/.github/skills; \\
     elif [ "$SKILLS" = "plugin" ]; then \\
 `);
 }
@@ -448,6 +448,8 @@ function pluginBranch(dockerfile) {
 export const pluginEvidence = `{
   echo "== /app/.github/copilot/settings.json"; cat /app/.github/copilot/settings.json
   echo "== /app/AGENTS.md bytes"; wc -c </app/AGENTS.md
+  echo "== /etc/aspire-skills-ref"; cat /etc/aspire-skills-ref
+  echo "== /app/.github/skills tree"; (cd /app/.github/skills && find . -type f | LC_ALL=C sort | xargs sha256sum | sed 's/^/sha256:/'; printf 'tree sha256:%s\\n' "$(find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -d' ' -f1)")
   echo "== aspire SKILL.md files on the machine (outside /app)"
   find / -xdev \\( -path /proc -o -path /sys -o -path /app -o -path /var/lib/docker \\) -prune -o -name SKILL.md -path '*aspire*' -print | LC_ALL=C sort | while read -r f; do printf 'sha256:%s  %s\\n' "$(sha256sum <"$f" | cut -d' ' -f1)" "$f"; done
   echo "== git checkouts of aspire-skills"
@@ -465,7 +467,7 @@ export const pluginEvidence = `{
 // against the shipped v0.0.6 set and the suite's lean set inside one run at the same pin (track.sh --matrix devperf).
 const dpDiagnosis = ["raw", "aspire-cli", "aspire-skills", "aspire-skills-mcp", "aspire-devperf", "aspire-devperf-mcp",
     "aspire-devperf-diag", "aspire-lean", "aspire-cli-init", "aspire-devperf-init", "aspire-devperf-mcp-init",
-    "aspire-devperf-plugin", "aspire-devperf-plugin-mcp"];
+    "aspire-devperf-branch", "aspire-devperf-branch-mcp"];
 export const matrices = {
     core: coreMatrix,
     devperf: [
@@ -589,16 +591,15 @@ export const arms = {
     // DP run, the delivery a developer gets: `aspire agent init --skills aspire` of the pinned CLI registers the
     // aspire-skills plugin (and writes AGENTS.md), with the marketplace source pinned to the dev-perf branch. The
     // verifier records what the session actually installed (/logs/verifier/plugin-evidence.txt) before grading.
-    // The MSBench Copilot runner (copilot-cli-eval-driver) never installs a plugin declared in
-    // .github/copilot/settings.json (probe dpprobe, 4 of 4 trials on Copilot CLI 1.0.99 and 1.0.125-2), and every
-    // skill load the program recorded came from the workspace ("skillSource":"project"), never from skills_dir
-    // (dpprobe2: skills only in skills_dir, none loaded). So the image clones the plugin's repository at the branch,
-    // refuses any commit but PLUGIN_COMMIT, and installs the plugin from that checkout with Copilot CLI's own installer
-    // (`copilot plugin marketplace add` + `copilot plugin install`, the runner's CLI version) at user scope in /root,
-    // where the runner's Copilot keeps its state. No skills_dir, nothing copied into the workspace.
-    "aspire-devperf-plugin": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
+    // Branch delivery (user decision 2026-12-17, option 1). No plugin route reaches the agent on MSBench's Copilot
+    // runner (DEVPERF.md probes dpprobe, dpprobe2, dpprobe3: project-declared plugins are not installed, user-level
+    // installs are hidden by a fresh per-task COPILOT_HOME, skills_dir is not read; workspace skills load). So the image
+    // runs `aspire agent init --skills aspire` as a developer does (AGENTS.md, plugin registered at ref dev-perf), clones
+    // the plugin's repository at the branch, refuses any commit but PLUGIN_COMMIT, and copies its skills/ folder
+    // unmodified (evals included) into /app/.github/skills, the scope this runner loads ("skillSource":"project").
+    "aspire-devperf-branch": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
         pluginCommit: "7669d87a2b35d1469aed2568fc983036631cd84e", mcp: false, evidence: "plugin" },
-    "aspire-devperf-plugin-mcp": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
+    "aspire-devperf-branch-mcp": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
         pluginCommit: "7669d87a2b35d1469aed2568fc983036631cd84e", mcp: true, evidence: "plugin" },
 };
 // Phase 3 audit (PLAN §7, ruling 1): per audited skill, `skill-only` = aspire-skill-<short> (that shipped skill
@@ -637,7 +638,7 @@ const onlyIn = {
 };
 for (const short of auditedSkills) onlyIn[`aspire-skill-${short}`] = onlyIn[`aspire-skills-no${short}`] = [];
 for (const arm of ["aspire-devperf", "aspire-devperf-mcp", "aspire-devperf-diag", "aspire-cli-init", "aspire-devperf-init",
-    "aspire-devperf-mcp-init", "aspire-devperf-plugin", "aspire-devperf-plugin-mcp"]) onlyIn[arm] = [];
+    "aspire-devperf-mcp-init", "aspire-devperf-branch", "aspire-devperf-branch-mcp"]) onlyIn[arm] = [];
 onlyIn["aspire-skills-noaspireify"] = ["slow-sql"]; // T3.2 guard (slow-redis lists it in its arms)
 onlyIn["aspire-skills-noorchestration"] = ["slow-sql"]; // T3.1 guard (slow-redis lists it in its arms)
 

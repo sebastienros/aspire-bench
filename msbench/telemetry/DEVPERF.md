@@ -84,6 +84,18 @@ exactly what a developer gets, not a copy assembled by the benchmark:
   - So on MSBench's Copilot runner the only delivery that reaches the agent is the workspace copy. The plugin arms
     as built measure "plugin registered, `AGENTS.md` present, no skills" and are not reported as plugin delivery.
 
+- **Decision (user, 2026-12-17): branch-pinned workspace delivery.** The headline arms are `aspire-devperf-branch`
+  and `aspire-devperf-branch-mcp`: the image runs `aspire agent init --agents copilot --skills aspire --scope project`
+  of the dev CLI (so `AGENTS.md` and the plugin registration at ref `dev-perf` are there as a developer has them),
+  clones `microsoft/aspire-skills` at branch `dev-perf`, **refuses the build unless HEAD is `7669d87a`**, records
+  `dev-perf commit:7669d87a…` in `/etc/aspire-skills-ref`, copies the branch's `skills/` folder unmodified (`evals/`
+  included) into `/app/.github/skills`, the scope this runner loads, and deletes the clone. Expected tree digest of
+  `/app/.github/skills`: `sha256:ac3727f8fac375fc5fcfe78b6e033d18ffdb38ef8804457c1bddb5cafaa360f0`; every trial's
+  verifier records the tree digest and every `skillSource` the agent's log reports, and a trial is reported only if
+  its digest matches. What to say when sharing: dev-channel CLI `17.1.0-preview.1.26616.10`, aspire-skills `dev-perf`
+  @ `7669d87a`, the skill files byte-identical to what Copilot CLI's plugin installer installs from that commit,
+  delivered at project scope because MSBench's Copilot runner loads no plugin.
+
 `stable` has none of this. The baseline is the program's own pin, not `stable`: every earlier number is on it,
 all the fixes merged after it, and it is the same 17.1 line.
 
@@ -110,8 +122,8 @@ Two runs in the same window, interleaved by scenario, both on Copilot CLI 1.0.99
 | `aspire-cli-init` | none | no | as `aspire agent init` writes it | dp |
 | `aspire-devperf-init` | dev-perf | no | as written | dp |
 | `aspire-devperf-mcp-init` | dev-perf | yes | as written | dp |
-| `aspire-devperf-plugin` | the `dev-perf` branch's `skills/` at `7669d87a` via `skills_dir`, after `aspire agent init --skills aspire` (plugin registered at ref `dev-perf`) | no | written by `agent init` | dp |
-| `aspire-devperf-plugin-mcp` | same | yes | written by `agent init` | dp |
+| `aspire-devperf-branch` | aspire-skills **branch `dev-perf`**, cloned at build, build refused unless `7669d87a`, `skills/` copied unmodified (`evals/` included) into `.github/skills`, after `aspire agent init --skills aspire` | no | written by `agent init` | dp |
+| `aspire-devperf-branch-mcp` | same | yes | written by `agent init` | dp |
 
 `AGENTS.md` is [common/agents-md/cli-init-26616.md](common/agents-md/cli-init-26616.md), byte-identical to what
 `aspire agent init --non-interactive --agents copilot --skills none` of the dev CLI writes beside this AppHost
@@ -146,7 +158,7 @@ cell that loses more than one pass out of six is "worse" whatever its time.
   `aspire-devperf`.
 - **E4 gap to the program's proposal**, within `dp`: `aspire-devperf` ÷ `aspire-lean`, and `aspire-devperf-diag` ÷
   `aspire-devperf` (what `aspire-diagnose` still adds on top of dev-perf).
-- **E5 headline**, the question asked: `aspire-devperf-plugin-mcp` (and `aspire-devperf-plugin`) `× raw` in `dp`
+- **E5 headline**, the question asked: `aspire-devperf-branch-mcp` (and `aspire-devperf-branch`) `× raw` in `dp`
   against `aspire-skills-mcp` (and `aspire-skills`) `× raw` in `dpc`: everything a developer gets, then and now,
   plus pass rates. `aspire-devperf-mcp-init` is the same content copied; if the two differ, delivery matters.
 
