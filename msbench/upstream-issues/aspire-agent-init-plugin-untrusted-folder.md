@@ -61,7 +61,7 @@ while the same skill files copied into `.github/skills` were loaded.
 
 ## Why it matters
 
-Unattended agents are a main audience for these skills, and they are the ones that never pass a trust prompt.
+Unattended agents (CI jobs, coding agents, fresh containers) are the ones that never pass a trust prompt, so they are the ones that lose these skills.
 In a repository where `agent init` replaced the copied skills with the plugin, those agents silently lose the
 Aspire guidance (start/wait flow, diagnostics, guardrails) and fall back to generic exploration.
 
