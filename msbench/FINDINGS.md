@@ -903,6 +903,9 @@ router is the first skill on luna, the trial is slower
 **Improvement candidate:** Ship `aspire-diagnose`; remove or drastically shrink the
 router; give each skill a symptom-based trigger that excludes its neighbours.
 
+**On `dev-perf` as delivered (card DP, rounds `dpd`/`dpd-terra`):** with the branch, `AGENTS.md` and MCP, adding only
+`aspire-diagnose` improved 8 of 12 diagnosis cells; the other 4 were level and none was worse (F62).
+
 **Limits / status:** Filed 2026-11-20 ([microsoft/aspire-skills#178](https://github.com/microsoft/aspire-skills/issues/178) diagnose, [microsoft/aspire-skills#179](https://github.com/microsoft/aspire-skills/issues/179) router). The router's guardrail role was exercised once (T3.8), at
 ceiling on every arm, so it shows the router was not needed there, not that it never helps. The dependency step of the skill names PostgreSQL and Redis only. Draft issues: [skills-add-aspire-diagnose.md](upstream-issues/skills-add-aspire-diagnose.md) (filed 2026-11-20 as [microsoft/aspire-skills#178](https://github.com/microsoft/aspire-skills/issues/178)), [skills-remove-router.md](upstream-issues/skills-remove-router.md) (filed 2026-11-20 as [microsoft/aspire-skills#179](https://github.com/microsoft/aspire-skills/issues/179)) (rewritten 2026-11-20 as the removal alone), [skills-narrow-aspire-monitoring.md](upstream-issues/skills-narrow-aspire-monitoring.md) (folded into the other two the same day; T1.2 `drop` alone).
 
@@ -2186,7 +2189,7 @@ output copy (t28 raw) reads the harness copy, whose ids are not redacted. Runs w
 output copy unattributable; none exist. T2.2's start-command split and T2.11's phase table came from uncommitted lane
 scripts and were not re-run. The MSBench side is not filed.
 
-## F62: The dev-channel CLI plus aspire-skills `dev-perf` is mostly level with what shipped, better with MCP, and still behind the lean set on diagnosis
+## F62: The dev-channel CLI plus aspire-skills `dev-perf` is mostly level with what shipped, better with MCP; adding `aspire-diagnose` closes the diagnosis gap as delivered
 
 **Evidence:** Card DP, [DEVPERF.md, Results](telemetry/DEVPERF.md#results). Two runs were interleaved on 2026-12-17/18 on Copilot CLI 1.0.99, 849 graded trials.
 - `dp`: dev-channel daily `17.1.0-preview.1.26616.10+0951e79b`, which contains PRs 22579–22583, 22606 and 23028.
@@ -2225,9 +2228,17 @@ Delivery made no difference: the branch checkout against the same files copied (
 program's largest gain, a focused diagnosis skill, is not in `dev-perf`. Its `aspire-monitoring` is loaded instead (32 of
 36 luna diagnosis trials) and reaches the duration filter in 3 of 18 trials.
 
-**Improvement candidate:** Ship `aspire-diagnose` (aspire-skills#178) in `dev-perf`. Here it won its selection
-against the broad monitoring description, so narrowing that description was not needed on this suite. Then measure
-dev-perf + diagnose as delivered (branch, `AGENTS.md`, MCP) on luna and terra.
+**Confirmed as delivered (round `dpd`/`dpd-terra`, 204 trials, [DEVPERF.md, DPD results](telemetry/DEVPERF.md#dpd-results)):**
+the dev-perf branch with `aspire-diagnose` copied beside it, with the `AGENTS.md` that `agent init` writes, against the
+branch alone in the same round. Time ÷ branch on `slow-sql`, `read-only` and `slow-redis`:
+- **No MCP:** luna 0.58× and 0.63×, `slow-redis` 4/6 against 1/6; terra 0.96×, 0.65×, and `slow-redis` 6/6 against 4/6 at 0.38×.
+- **With MCP:** luna 0.71× and 0.57×, `slow-redis` 5/6 against 0/6; terra 0.81×, 0.91×, and `slow-redis` 0.39×.
+
+No cell was worse. Cold start (0.91–1.02×) and `stuck-db` (6/6) held, with the skill never loaded on either.
+`aspire-diagnose` was loaded in 72/72 diagnosis trials, MCP included, and `aspire-monitoring` in none.
+
+**Improvement candidate:** Ship `aspire-diagnose` (aspire-skills#178) in `dev-perf`. It won its selection against the
+broad monitoring description in every trial, so narrowing that description was not needed on this suite.
 
 **Limits / status:**
 - One app; n = 6.

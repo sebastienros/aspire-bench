@@ -329,4 +329,45 @@ more than one pass of six is worse whatever its time. Where both arms pass at mo
 
 ### DPD results
 
-Pending.
+Rounds `dpd` (luna, 108) and `dpd-terra` (96), 2026-12-18; tables in [results/dp.md §5](results/dp.md).
+- **Data:** 204 of 204 graded, no infrastructure failure.
+- **Digests:** every trial's skills tree matches its arm (`ef84037f…` on the 102 `-diag` trials, `ac3727f8…` on the 102 branch trials).
+- **Oracle gate:** `dpd-gate` 10/10.
+
+**Verdict: ship `aspire-diagnose` in `dev-perf`.** All three rules hold. D1 is improved in 8 of 12 cells and level in the
+other 4 (terra `slow-sql` on both arms, and terra `read-only` and `slow-redis` with MCP). No cell is worse.
+
+| D1 cell | No MCP: passes, time ÷ branch | With MCP: passes, time ÷ branch-mcp |
+|---|---|---|
+| luna `slow-sql` | 6/6 = 6/6, **0.58** (p 0.026), tokens 0.41 | 6/6 = 6/6, **0.71** (CI 0.37–0.97), tokens 0.55 |
+| terra `slow-sql` | 6/6 = 6/6, 0.96 (level), tokens 0.73 (p 0.002) | 6/6 = 6/6, 0.81 (level, CI 0.72–0.92), tokens 0.69 |
+| luna `read-only` | **6/6 vs 4/6**, **0.63** (p 0.004) | **6/6 vs 4/6**, **0.57** (p 0.004) |
+| terra `read-only` | 6/6 = 6/6, **0.65** (p 0.004) | 6/6 = 6/6, 0.91 (level), tokens 0.88 |
+| luna `slow-redis` | **4/6 vs 1/6** (improved by passes; time 1.20) | **5/6 vs 0/6** (improved by passes) |
+| terra `slow-redis` | **6/6 vs 4/6**, 0.38 (p 0.004) | 6/6 vs 5/6: level by the pass rule (+1), time **0.39** (p 0.004), tokens 0.30 |
+
+- **D2 guards hold.**
+  - `cold-start`: ratios 1.02, 0.95, 0.91 and 0.92; 6/6 everywhere.
+  - `stuck-db`: 6/6 on both arms, at 1.04×.
+  - `aspire-diagnose` was loaded in none of the 30 guard trials of the `-diag` arms, so it does not take over start or restart jobs.
+- **D3 holds, MCP included.** `aspire-diagnose` was loaded in 72 of 72 diagnosis trials of the `-diag` arms, and
+  `aspire-monitoring` in none. The branch arms loaded `aspire-monitoring` in 71 of 72.
+- **Remaining failures:** all three are luna `slow-redis`. The agent saw the cause, then patched the application
+  instead of stopping the exporter; the status call stayed at 688–776 ms. This is the failure F33 recorded.
+
+**Predictions:**
+- **Without MCP: correct.**
+  - Luna 0.58 and 0.63, against the 0.50 and 0.65 predicted.
+  - Luna `slow-redis` 4/6.
+  - Terra `slow-redis` 6/6 and improved.
+  - Terra `slow-sql` level and `read-only` improved.
+- **With MCP: half wrong.** The gains were not smaller on luna (0.71, 0.57, `slow-redis` 5/6 against ≥ 3/6 predicted).
+  On terra they were smaller (0.81, 0.91). The MCP route did not compete with the skill: it was loaded 36/36 with MCP.
+- **Branch arm replicate:** it varied from DP. Luna `read-only` passed 4/6 here against 6/6 in `dp`, and luna `slow-redis` 1/6 against 0/6.
+  So the D1 pass gains on luna `read-only` partly reflect the control's draw.
+
+**Limits:**
+- One app, n = 6 per cell.
+- `aspire-diagnose` is the suite's version, with the Redis port-probe recipe of 2026-11-20. It names PostgreSQL and
+  Redis only in its dependency step.
+- Authoring scenarios are not measured.

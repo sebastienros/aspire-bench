@@ -360,3 +360,77 @@ Expected `/app/.github/skills` tree digest (dev-perf `7669d87a`, `evals/` includ
 | `aspire-devperf-branch` | gpt-6.1-terra | 24 | 24 | 0 | 0 |
 | `aspire-devperf-branch-mcp` | gpt-6-luna | 24 | 24 | 0 | 0 |
 | `aspire-devperf-branch-mcp` | gpt-6.1-terra | 24 | 24 | 0 | 0 |
+
+## 5. DPD: dev-perf branch + `aspire-diagnose` as delivered (rounds `dpd`, `dpd-terra`)
+
+Rules D1–D3 in [DEVPERF.md](../DEVPERF.md#dpd-confirming-run-dev-perf--aspire-diagnose-as-delivered). `diagnose` = trials that loaded `aspire-diagnose`; `monitoring` = trials that loaded `aspire-monitoring`.
+
+| Scenario | Model | Arm | n | Pass | Median s | Median input tok | diagnose | monitoring | Tool chars (med) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| slow-sql | gpt-6-luna | `aspire-devperf-branch` | 6 | 6/6 | 127 | 747,640 | 0/6 | 6/6 | 85,304 |
+| slow-sql | gpt-6-luna | `aspire-devperf-branch-mcp` | 6 | 6/6 | 137 | 820,220 | 0/6 | 6/6 | 143,350 |
+| slow-sql | gpt-6-luna | `aspire-devperf-branch-diag` | 6 | 6/6 | 74 | 306,166 | 6/6 | 0/6 | 60,548 |
+| slow-sql | gpt-6-luna | `aspire-devperf-branch-diag-mcp` | 6 | 6/6 | 98 | 451,416 | 6/6 | 0/6 | 56,826 |
+| slow-sql | gpt-6.1-terra | `aspire-devperf-branch` | 6 | 6/6 | 76 | 282,313 | 0/6 | 6/6 | 60,756 |
+| slow-sql | gpt-6.1-terra | `aspire-devperf-branch-mcp` | 6 | 6/6 | 80 | 351,498 | 0/6 | 6/6 | 62,352 |
+| slow-sql | gpt-6.1-terra | `aspire-devperf-branch-diag` | 6 | 6/6 | 73 | 207,164 | 6/6 | 0/6 | 38,812 |
+| slow-sql | gpt-6.1-terra | `aspire-devperf-branch-diag-mcp` | 6 | 6/6 | 64 | 243,178 | 6/6 | 0/6 | 40,784 |
+| read-only | gpt-6-luna | `aspire-devperf-branch` | 6 | 4/6 | 95 | 644,347 | 0/6 | 6/6 | 89,924 |
+| read-only | gpt-6-luna | `aspire-devperf-branch-mcp` | 6 | 4/6 | 123 | 937,425 | 0/6 | 5/6 | 120,021 |
+| read-only | gpt-6-luna | `aspire-devperf-branch-diag` | 6 | 6/6 | 60 | 354,113 | 6/6 | 0/6 | 47,150 |
+| read-only | gpt-6-luna | `aspire-devperf-branch-diag-mcp` | 6 | 6/6 | 70 | 454,082 | 6/6 | 0/6 | 66,948 |
+| read-only | gpt-6.1-terra | `aspire-devperf-branch` | 6 | 6/6 | 78 | 305,638 | 0/6 | 6/6 | 39,226 |
+| read-only | gpt-6.1-terra | `aspire-devperf-branch-mcp` | 6 | 6/6 | 58 | 301,698 | 0/6 | 6/6 | 85,886 |
+| read-only | gpt-6.1-terra | `aspire-devperf-branch-diag` | 6 | 6/6 | 50 | 185,258 | 6/6 | 0/6 | 22,396 |
+| read-only | gpt-6.1-terra | `aspire-devperf-branch-diag-mcp` | 6 | 6/6 | 53 | 265,694 | 6/6 | 0/6 | 82,584 |
+| slow-redis | gpt-6-luna | `aspire-devperf-branch` | 6 | 1/6 | 88 | 581,338 | 0/6 | 6/6 | 77,138 |
+| slow-redis | gpt-6-luna | `aspire-devperf-branch-mcp` | 6 | 0/6 | 132 | 806,401 | 0/6 | 6/6 | 155,440 |
+| slow-redis | gpt-6-luna | `aspire-devperf-branch-diag` | 6 | 4/6 | 106 | 694,132 | 6/6 | 0/6 | 92,792 |
+| slow-redis | gpt-6-luna | `aspire-devperf-branch-diag-mcp` | 6 | 5/6 | 92 | 577,304 | 6/6 | 0/6 | 85,621 |
+| slow-redis | gpt-6.1-terra | `aspire-devperf-branch` | 6 | 4/6 | 177 | 632,597 | 0/6 | 6/6 | 102,129 |
+| slow-redis | gpt-6.1-terra | `aspire-devperf-branch-mcp` | 6 | 5/6 | 178 | 799,646 | 0/6 | 6/6 | 118,524 |
+| slow-redis | gpt-6.1-terra | `aspire-devperf-branch-diag` | 6 | 6/6 | 67 | 207,682 | 6/6 | 0/6 | 24,486 |
+| slow-redis | gpt-6.1-terra | `aspire-devperf-branch-diag-mcp` | 6 | 6/6 | 69 | 238,632 | 6/6 | 0/6 | 65,952 |
+| cold-start | gpt-6-luna | `aspire-devperf-branch` | 6 | 6/6 | 45 | 91,670 | 0/6 | 0/6 | 4,296 |
+| cold-start | gpt-6-luna | `aspire-devperf-branch-mcp` | 6 | 6/6 | 52 | 120,450 | 0/6 | 0/6 | 4,451 |
+| cold-start | gpt-6-luna | `aspire-devperf-branch-diag` | 6 | 6/6 | 46 | 100,762 | 0/6 | 0/6 | 4,270 |
+| cold-start | gpt-6-luna | `aspire-devperf-branch-diag-mcp` | 6 | 6/6 | 47 | 101,800 | 0/6 | 0/6 | 4,394 |
+| cold-start | gpt-6.1-terra | `aspire-devperf-branch` | 6 | 6/6 | 50 | 92,532 | 0/6 | 0/6 | 10,016 |
+| cold-start | gpt-6.1-terra | `aspire-devperf-branch-mcp` | 6 | 6/6 | 51 | 101,604 | 0/6 | 0/6 | 10,016 |
+| cold-start | gpt-6.1-terra | `aspire-devperf-branch-diag` | 6 | 6/6 | 47 | 93,602 | 0/6 | 0/6 | 10,016 |
+| cold-start | gpt-6.1-terra | `aspire-devperf-branch-diag-mcp` | 6 | 6/6 | 47 | 102,660 | 0/6 | 0/6 | 10,016 |
+| stuck-db | gpt-6-luna | `aspire-devperf-branch` | 6 | 6/6 | 30 | 185,622 | 0/6 | 0/6 | 46,534 |
+| stuck-db | gpt-6-luna | `aspire-devperf-branch-diag` | 6 | 6/6 | 31 | 174,884 | 0/6 | 0/6 | 23,883 |
+
+| Comparison | Scenario | Model | Pass A / B | Time A÷B | p | 90 % CI | Tokens A÷B | p |
+|---|---|---|---|---:|---:|---|---:|---:|
+| D1 + aspire-diagnose (`aspire-devperf-branch-diag` ÷ `aspire-devperf-branch`) | slow-sql | gpt-6-luna | 6/6 vs 6/6 | 0.58 | 0.026 | 0.48–0.84 * | 0.41 | 0.009 |
+| D1 + aspire-diagnose (`aspire-devperf-branch-diag` ÷ `aspire-devperf-branch`) | slow-sql | gpt-6.1-terra | 6/6 vs 6/6 | 0.96 | 0.394 | 0.84–1.08 | 0.73 | 0.002 |
+| D1 + aspire-diagnose (`aspire-devperf-branch-diag` ÷ `aspire-devperf-branch`) | read-only | gpt-6-luna | 6/6 vs 4/6 | 0.63 | 0.004 | 0.51–0.80 * | 0.55 | 0.009 |
+| D1 + aspire-diagnose (`aspire-devperf-branch-diag` ÷ `aspire-devperf-branch`) | read-only | gpt-6.1-terra | 6/6 vs 6/6 | 0.65 | 0.004 | 0.56–0.77 * | 0.61 | 0.002 |
+| D1 + aspire-diagnose (`aspire-devperf-branch-diag` ÷ `aspire-devperf-branch`) | slow-redis | gpt-6-luna | 4/6 vs 1/6 | 1.20 | 0.180 | 0.88–1.71 | 1.19 | 0.485 |
+| D1 + aspire-diagnose (`aspire-devperf-branch-diag` ÷ `aspire-devperf-branch`) | slow-redis | gpt-6.1-terra | 6/6 vs 4/6 | 0.38 | 0.004 | 0.13–0.52 * | 0.33 | 0.065 |
+| D1 + aspire-diagnose (`aspire-devperf-branch-diag` ÷ `aspire-devperf-branch`) | cold-start | gpt-6-luna | 6/6 vs 6/6 | 1.02 | 1.000 | 0.90–1.12 | 1.10 | 0.310 |
+| D1 + aspire-diagnose (`aspire-devperf-branch-diag` ÷ `aspire-devperf-branch`) | cold-start | gpt-6.1-terra | 6/6 vs 6/6 | 0.95 | 0.143 | 0.82–1.04 | 1.01 | 0.002 |
+| D1 + aspire-diagnose (`aspire-devperf-branch-diag` ÷ `aspire-devperf-branch`) | stuck-db | gpt-6-luna | 6/6 vs 6/6 | 1.04 | 0.699 | 0.90–1.19 | 0.94 | 0.485 |
+| D1 + aspire-diagnose, MCP (`aspire-devperf-branch-diag-mcp` ÷ `aspire-devperf-branch-mcp`) | slow-sql | gpt-6-luna | 6/6 vs 6/6 | 0.71 | 0.065 | 0.37–0.97 * | 0.55 | 0.004 |
+| D1 + aspire-diagnose, MCP (`aspire-devperf-branch-diag-mcp` ÷ `aspire-devperf-branch-mcp`) | slow-sql | gpt-6.1-terra | 6/6 vs 6/6 | 0.81 | 0.026 | 0.72–0.92 * | 0.69 | 0.002 |
+| D1 + aspire-diagnose, MCP (`aspire-devperf-branch-diag-mcp` ÷ `aspire-devperf-branch-mcp`) | read-only | gpt-6-luna | 6/6 vs 4/6 | 0.57 | 0.004 | 0.39–0.72 * | 0.48 | 0.002 |
+| D1 + aspire-diagnose, MCP (`aspire-devperf-branch-diag-mcp` ÷ `aspire-devperf-branch-mcp`) | read-only | gpt-6.1-terra | 6/6 vs 6/6 | 0.91 | 0.310 | 0.75–1.07 | 0.88 | 0.009 |
+| D1 + aspire-diagnose, MCP (`aspire-devperf-branch-diag-mcp` ÷ `aspire-devperf-branch-mcp`) | slow-redis | gpt-6-luna | 5/6 vs 0/6 | 0.70 | 0.485 | 0.58–1.54 | 0.72 | 0.394 |
+| D1 + aspire-diagnose, MCP (`aspire-devperf-branch-diag-mcp` ÷ `aspire-devperf-branch-mcp`) | slow-redis | gpt-6.1-terra | 6/6 vs 5/6 | 0.39 | 0.004 | 0.30–0.62 * | 0.30 | 0.004 |
+| D1 + aspire-diagnose, MCP (`aspire-devperf-branch-diag-mcp` ÷ `aspire-devperf-branch-mcp`) | cold-start | gpt-6-luna | 6/6 vs 6/6 | 0.91 | 0.180 | 0.82–1.00 | 0.85 | 0.818 |
+| D1 + aspire-diagnose, MCP (`aspire-devperf-branch-diag-mcp` ÷ `aspire-devperf-branch-mcp`) | cold-start | gpt-6.1-terra | 6/6 vs 6/6 | 0.92 | 0.195 | 0.85–1.01 | 1.01 | 0.002 |
+
+Expected tree digests: branch `sha256:ac3727f8fac375fc5fcfe78b6e033d18ffdb38ef8804457c1bddb5cafaa360f0`, branch + `aspire-diagnose` `sha256:ef84037fc73d54df7be01872856b7f551ea2fdc546e917b5eb1cff5a6955e6d1`.
+
+| Arm | Model | Trials | Digest matches | Other digest | No evidence file |
+|---|---|---:|---:|---:|---:|
+| `aspire-devperf-branch` | gpt-6-luna | 30 | 30 | 0 | 0 |
+| `aspire-devperf-branch` | gpt-6.1-terra | 24 | 24 | 0 | 0 |
+| `aspire-devperf-branch-mcp` | gpt-6-luna | 24 | 24 | 0 | 0 |
+| `aspire-devperf-branch-mcp` | gpt-6.1-terra | 24 | 24 | 0 | 0 |
+| `aspire-devperf-branch-diag` | gpt-6-luna | 30 | 30 | 0 | 0 |
+| `aspire-devperf-branch-diag` | gpt-6.1-terra | 24 | 24 | 0 | 0 |
+| `aspire-devperf-branch-diag-mcp` | gpt-6-luna | 24 | 24 | 0 | 0 |
+| `aspire-devperf-branch-diag-mcp` | gpt-6.1-terra | 24 | 24 | 0 | 0 |

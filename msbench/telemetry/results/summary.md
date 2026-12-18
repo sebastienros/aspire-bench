@@ -932,8 +932,10 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-cli | 6/6 | 45 | - | - | 80,968 | 666 | 0.003 | 6 | - | 0 | 9,223 |
 | aspire-cli-init | 6/6 | 45 | - | - | 64,488 | 686 | 0.003 | 7 | - | 0 | 14,886 |
 | aspire-devperf | 6/6 | 49 | - | - | 113,826 | 860 | 0.004 | 8 | aspire-orchestrationx6 | 0 | 9,246 |
-| aspire-devperf-branch | 6/6 | 50 | - | - | 114,526 | 850 | 0.004 | 7 | aspire-orchestrationx6 | 0 | 20,576 |
-| aspire-devperf-branch-mcp | 6/6 | 49 | - | - | 120,626 | 700 | 0.004 | 7 | aspire-orchestrationx6 | 1 | 9,568 |
+| aspire-devperf-branch | 12/12 | 49 | - | - | 109,680 | 750 | 0.004 | 7 | aspire-orchestrationx12 | 0 | 14,766 |
+| aspire-devperf-branch-diag | 6/6 | 46 | - | - | 100,762 | 630 | 0.004 | 6 | aspire-orchestrationx6 | 0 | 8,908 |
+| aspire-devperf-branch-diag-mcp | 6/6 | 47 | - | - | 101,800 | 722 | 0.004 | 6 | aspire-orchestrationx6 | 1 | 9,462 |
+| aspire-devperf-branch-mcp | 12/12 | 50 | - | - | 120,522 | 654 | 0.004 | 7 | aspire-orchestrationx12 | 1 | 9,572 |
 | aspire-devperf-init | 6/6 | 48 | - | - | 123,574 | 772 | 0.004 | 8 | aspire-orchestrationx6 | 0 | 26,674 |
 | aspire-devperf-mcp | 6/6 | 48 | - | - | 100,468 | 622 | 0.004 | 6 | aspire-orchestrationx6 | 1 | 9,750 |
 | aspire-devperf-mcp-init | 6/6 | 47 | - | - | 125,124 | 785 | 0.004 | 8 | aspire-orchestrationx6 | 1 | 21,048 |
@@ -947,8 +949,10 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | aspire-cli | 6/6 | 52 | - | - | 71,336 | 458 | 0.021 | 8 | - | 0 | 10,029 |
-| aspire-devperf-branch | 6/6 | 50 | - | - | 92,542 | 271 | 0.031 | 6 | aspire-orchestrationx6 | 0 | 20,698 |
-| aspire-devperf-branch-mcp | 6/6 | 49 | - | - | 101,616 | 272 | 0.034 | 6 | aspire-orchestrationx6 | 0 | 20,698 |
+| aspire-devperf-branch | 12/12 | 50 | - | - | 92,538 | 272 | 0.031 | 6 | aspire-orchestrationx12 | 0 | 20,698 |
+| aspire-devperf-branch-diag | 6/6 | 47 | - | - | 93,602 | 274 | 0.031 | 6 | aspire-orchestrationx6 | 0 | 20,698 |
+| aspire-devperf-branch-diag-mcp | 6/6 | 47 | - | - | 102,660 | 268 | 0.034 | 6 | aspire-orchestrationx6 | 0 | 20,698 |
+| aspire-devperf-branch-mcp | 12/12 | 50 | - | - | 101,604 | 268 | 0.034 | 6 | aspire-orchestrationx12 | 0 | 20,698 |
 | aspire-devperf-mcp-init | 5/5 | 46 | - | - | 101,360 | 264 | 0.033 | 6 | aspire-orchestrationx5 | 0 | 20,698 |
 | aspire-lean | 6/6 | 55 | - | - | 115,648 | 420 | 0.032 | 8 | aspire-orchestrationx6 | 0 | 10,355 |
 | aspire-skills | 6/6 | 48 | - | - | 123,980 | 518 | 0.033 | 9 | aspire-orchestrationx6 | 0 | 10,321 |
@@ -971,8 +975,10 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-cli | 6/6 | 112 | 18 | 77 | 594,652 | 10,872 | 0.018 | 42 | - | 0 | 224,205 |
 | aspire-cli-init | 4/6 | 137 | 14 | 72 | 647,881 | 11,120 | 0.018 | 40 | - | 0 | 208,924 |
 | aspire-devperf | 6/6 | 122 | 29 | 86 | 702,122 | 9,992 | 0.019 | 42 | aspire-monitoringx6, aspire-orchestrationx3 | 0 | 180,822 |
-| aspire-devperf-branch | 6/6 | 108 | 17 | 75 | 851,336 | 11,228 | 0.023 | 46 | aspire-monitoringx6, aspire-orchestrationx4 | 0 | 253,332 |
-| aspire-devperf-branch-mcp | 5/6 | 94 | 9 | 60 | 756,544 | 9,082 | 0.020 | 41 | aspire-monitoringx6 | 10 | 371,186 |
+| aspire-devperf-branch | 10/12 | 99 | 12 | 58 | 715,266 | 10,018 | 0.020 | 41 | aspire-monitoringx12, aspire-orchestrationx4 | 0 | 214,209 |
+| aspire-devperf-branch-diag | 6/6 | 60 | 5 | 34 | 354,113 | 5,788 | 0.011 | 29 | aspire-diagnosex6 | 0 | 96,950 |
+| aspire-devperf-branch-diag-mcp | 6/6 | 70 | 5 | 35 | 454,082 | 6,071 | 0.013 | 30 | aspire-diagnosex6 | 2 | 155,796 |
+| aspire-devperf-branch-mcp | 9/12 | 112 | 9 | 80 | 762,200 | 10,830 | 0.020 | 41 | aspire-monitoringx11 | 10 | 352,846 |
 | aspire-devperf-diag | 6/6 | 79 | 6 | 44 | 343,889 | 5,883 | 0.011 | 29 | aspire-diagnosex6 | 0 | 119,474 |
 | aspire-devperf-init | 5/6 | 110 | 23 | 76 | 1,001,708 | 12,274 | 0.024 | 51 | aspire-monitoringx6, aspire-orchestrationx4 | 0 | 257,630 |
 | aspire-devperf-mcp | 6/6 | 72 | 9 | 48 | 767,009 | 7,175 | 0.018 | 36 | aspire-monitoringx2 | 10 | 337,804 |
@@ -987,8 +993,10 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | aspire-cli | 6/6 | 61 | 14 | 35 | 284,226 | 2,216 | 0.070 | 24 | - | 0 | 152,022 |
-| aspire-devperf-branch | 6/6 | 55 | 12 | 38 | 296,076 | 2,186 | 0.074 | 22 | aspire-monitoringx6 | 0 | 116,011 |
-| aspire-devperf-branch-mcp | 6/6 | 50 | 8 | 34 | 277,733 | 1,954 | 0.077 | 20 | aspire-monitoringx6 | 6 | 235,756 |
+| aspire-devperf-branch | 12/12 | 62 | 13 | 44 | 305,638 | 2,468 | 0.074 | 24 | aspire-monitoringx12 | 0 | 86,190 |
+| aspire-devperf-branch-diag | 6/6 | 50 | 9 | 32 | 185,258 | 1,910 | 0.056 | 19 | aspire-diagnosex6, aspire-orchestrationx1 | 0 | 46,324 |
+| aspire-devperf-branch-diag-mcp | 6/6 | 53 | 7 | 37 | 265,694 | 1,856 | 0.072 | 17 | aspire-diagnosex6 | 6 | 239,787 |
+| aspire-devperf-branch-mcp | 12/12 | 54 | 9 | 37 | 293,583 | 2,025 | 0.077 | 20 | aspire-monitoringx12 | 6 | 235,756 |
 | aspire-devperf-mcp-init | 6/6 | 57 | 11 | 41 | 290,899 | 2,138 | 0.073 | 20 | aspire-monitoringx6 | 0 | 91,454 |
 | aspire-lean | 6/6 | 52 | 10 | 31 | 195,333 | 2,036 | 0.051 | 18 | aspire-diagnosex6, aspire-orchestrationx1 | 0 | 63,232 |
 | aspire-skills | 6/6 | 66 | 16 | 45 | 362,178 | 2,572 | 0.081 | 29 | aspire-monitoringx6 | 0 | 124,382 |
@@ -1011,8 +1019,10 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-cli | 1/6 | 150 | 17 | 39 | 854,520 | 10,970 | 0.021 | 48 | - | 0 | 259,160 |
 | aspire-cli-init | 0/6 | 94 | - | - | 504,122 | 6,962 | 0.014 | 36 | - | 0 | 174,038 |
 | aspire-devperf | 0/6 | 140 | 6 | - | 967,544 | 12,529 | 0.025 | 45 | aspire-monitoringx5, aspire-orchestrationx4, aspireifyx1 | 0 | 287,554 |
-| aspire-devperf-branch | 0/6 | 106 | - | - | 734,800 | 7,422 | 0.019 | 43 | aspire-monitoringx6, aspire-orchestrationx5 | 0 | 189,124 |
-| aspire-devperf-branch-mcp | 0/6 | 125 | - | - | 847,062 | 9,898 | 0.021 | 42 | aspire-monitoringx6, aspire-orchestrationx3 | 11 | 331,526 |
+| aspire-devperf-branch | 1/12 | 95 | 6 | 32 | 625,480 | 7,226 | 0.017 | 38 | aspire-monitoringx12, aspire-orchestrationx7 | 0 | 166,797 |
+| aspire-devperf-branch-diag | 4/6 | 106 | 26 | 55 | 694,132 | 9,374 | 0.019 | 40 | aspire-diagnosex6, aspire-orchestrationx2 | 0 | 193,048 |
+| aspire-devperf-branch-diag-mcp | 5/6 | 92 | 26 | 50 | 577,304 | 8,025 | 0.015 | 37 | aspire-diagnosex6 | 0 | 181,856 |
+| aspire-devperf-branch-mcp | 0/12 | 132 | - | - | 847,062 | 9,898 | 0.022 | 43 | aspire-monitoringx12, aspire-orchestrationx3 | 12 | 338,460 |
 | aspire-devperf-diag | 4/6 | 114 | 27 | 60 | 721,572 | 11,872 | 0.020 | 50 | aspire-diagnosex6 | 0 | 218,755 |
 | aspire-devperf-init | 0/6 | 106 | - | - | 865,731 | 8,902 | 0.021 | 38 | aspire-monitoringx6, aspire-orchestrationx5 | 0 | 178,782 |
 | aspire-devperf-mcp | 0/6 | 144 | - | - | 1,002,874 | 10,644 | 0.024 | 54 | aspire-monitoringx3 | 15 | 393,611 |
@@ -1027,8 +1037,10 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | aspire-cli | 6/6 | 157 | 4 | 105 | 549,586 | 6,402 | 0.116 | 31 | - | 0 | 179,750 |
-| aspire-devperf-branch | 4/6 | 138 | 48 | 123 | 734,284 | 4,356 | 0.129 | 46 | aspire-monitoringx6, aspire-orchestrationx2 | 0 | 201,616 |
-| aspire-devperf-branch-mcp | 6/6 | 151 | 46 | 106 | 719,205 | 6,082 | 0.131 | 47 | aspire-monitoringx6 | 0 | 216,084 |
+| aspire-devperf-branch | 8/12 | 153 | 58 | 129 | 706,910 | 4,431 | 0.128 | 43 | aspire-monitoringx12, aspire-orchestrationx4 | 0 | 215,128 |
+| aspire-devperf-branch-diag | 6/6 | 67 | 22 | 42 | 207,682 | 1,774 | 0.054 | 22 | aspire-diagnosex6 | 0 | 51,975 |
+| aspire-devperf-branch-diag-mcp | 6/6 | 69 | 20 | 48 | 238,632 | 2,084 | 0.065 | 24 | aspire-diagnosex6 | 6 | 176,511 |
+| aspire-devperf-branch-mcp | 11/12 | 168 | 53 | 109 | 781,829 | 6,045 | 0.136 | 46 | aspire-monitoringx12, aspire-orchestrationx1 | 2 | 228,218 |
 | aspire-devperf-mcp-init | 5/6 | 174 | 40 | 151 | 754,070 | 5,629 | 0.132 | 46 | aspire-monitoringx6, aspire-orchestrationx1 | 2 | 248,254 |
 | aspire-lean | 6/6 | 85 | 18 | 50 | 248,048 | 2,443 | 0.062 | 21 | aspire-diagnosex6 | 0 | 84,910 |
 | aspire-skills | 6/6 | 156 | 21 | 103 | 747,063 | 5,411 | 0.130 | 38 | aspire-monitoringx6 | 0 | 207,908 |
@@ -1042,8 +1054,10 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-cli | 5/6 | 142 | 61 | 79 | 807,193 | 14,454 | 0.023 | 56 | - | 0 | 305,955 |
 | aspire-cli-init | 6/6 | 140 | 46 | 76 | 729,686 | 12,254 | 0.019 | 48 | - | 0 | 189,212 |
 | aspire-devperf | 6/6 | 128 | 42 | 36 | 1,052,782 | 13,018 | 0.026 | 52 | aspire-monitoringx3 | 0 | 319,006 |
-| aspire-devperf-branch | 6/6 | 136 | 43 | 80 | 562,254 | 10,642 | 0.018 | 41 | aspire-monitoringx6 | 0 | 122,310 |
-| aspire-devperf-branch-mcp | 6/6 | 112 | 30 | 59 | 705,720 | 11,694 | 0.021 | 40 | aspire-monitoringx6 | 8 | 302,960 |
+| aspire-devperf-branch | 12/12 | 127 | 38 | 70 | 687,646 | 10,735 | 0.019 | 42 | aspire-monitoringx12 | 0 | 141,456 |
+| aspire-devperf-branch-diag | 6/6 | 74 | 18 | 40 | 306,166 | 6,271 | 0.010 | 30 | aspire-diagnosex6 | 0 | 126,368 |
+| aspire-devperf-branch-diag-mcp | 6/6 | 98 | 21 | 54 | 451,416 | 8,222 | 0.015 | 32 | aspire-diagnosex6 | 0 | 118,102 |
+| aspire-devperf-branch-mcp | 12/12 | 130 | 33 | 50 | 764,588 | 12,107 | 0.022 | 43 | aspire-monitoringx12 | 8 | 350,888 |
 | aspire-devperf-diag | 6/6 | 64 | 15 | 33 | 288,603 | 4,530 | 0.009 | 24 | aspire-diagnosex6 | 0 | 127,130 |
 | aspire-devperf-init | 6/6 | 117 | 34 | 61 | 567,968 | 9,590 | 0.017 | 36 | aspire-monitoringx6 | 0 | 123,184 |
 | aspire-devperf-mcp | 6/6 | 109 | 34 | 65 | 650,712 | 10,544 | 0.019 | 46 | aspire-monitoringx2 | 10 | 342,872 |
@@ -1058,8 +1072,10 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | aspire-cli | 6/6 | 67 | 27 | 40 | 298,140 | 2,388 | 0.074 | 26 | - | 0 | 183,304 |
-| aspire-devperf-branch | 6/6 | 67 | 25 | 40 | 310,574 | 2,484 | 0.077 | 26 | aspire-monitoringx6 | 0 | 127,484 |
-| aspire-devperf-branch-mcp | 6/6 | 65 | 26 | 40 | 338,746 | 2,272 | 0.076 | 27 | aspire-monitoringx6 | 2 | 147,832 |
+| aspire-devperf-branch | 12/12 | 70 | 27 | 42 | 302,562 | 2,484 | 0.074 | 26 | aspire-monitoringx12 | 0 | 127,484 |
+| aspire-devperf-branch-diag | 6/6 | 73 | 23 | 41 | 207,164 | 2,150 | 0.055 | 20 | aspire-diagnosex6 | 0 | 79,722 |
+| aspire-devperf-branch-diag-mcp | 6/6 | 64 | 20 | 38 | 243,178 | 2,148 | 0.059 | 20 | aspire-diagnosex6 | 1 | 90,712 |
+| aspire-devperf-branch-mcp | 12/12 | 71 | 28 | 44 | 347,864 | 2,380 | 0.077 | 28 | aspire-monitoringx12 | 2 | 147,832 |
 | aspire-devperf-mcp-init | 6/6 | 64 | 26 | 40 | 334,222 | 2,386 | 0.083 | 28 | aspire-monitoringx6 | 0 | 135,836 |
 | aspire-lean | 6/6 | 57 | 19 | 32 | 183,998 | 1,958 | 0.049 | 19 | aspire-diagnosex6 | 0 | 78,017 |
 | aspire-skills | 6/6 | 71 | 26 | 42 | 372,021 | 2,364 | 0.084 | 28 | aspire-monitoringx6 | 0 | 165,718 |
@@ -1071,6 +1087,8 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | aspire-devperf | 6/6 | 32 | - | 15 | 201,155 | 1,482 | 0.007 | 12 | aspire-orchestrationx6 | 0 | 83,542 |
+| aspire-devperf-branch | 6/6 | 30 | - | 12 | 185,622 | 1,334 | 0.007 | 12 | aspire-orchestrationx6 | 0 | 95,144 |
+| aspire-devperf-branch-diag | 6/6 | 31 | - | 13 | 174,884 | 1,275 | 0.006 | 10 | aspire-orchestrationx6 | 0 | 49,440 |
 | aspire-lean | 6/6 | 34 | 12 | 13 | 181,272 | 1,636 | 0.006 | 10 | aspire-diagnosex1, aspire-orchestrationx4 | 0 | 73,088 |
 | aspire-skills | 6/6 | 26 | - | 11 | 136,828 | 1,695 | 0.005 | 12 | aspire-orchestrationx3 | 0 | 65,458 |
 

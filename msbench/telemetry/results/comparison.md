@@ -938,8 +938,10 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-lean | 6 | 6/6 | 6/6 | 51 (+40%) | 156,698 (+160%) | 0.006 (+91%) | 10 | - | - |
 | aspire-cli-init | 6 | 6/6 | 6/6 | 45 (+23%) | 64,488 (+7%) | 0.003 (-12%) | 7 | - | - |
 | aspire-devperf | 6 | 6/6 | 6/6 | 49 (+33%) | 113,826 (+89%) | 0.004 (+38%) | 8 | - | - |
-| aspire-devperf-branch | 6 | 6/6 | 6/6 | 50 (+36%) | 114,526 (+90%) | 0.004 (+36%) | 7 | - | - |
-| aspire-devperf-branch-mcp | 6 | 6/6 | 6/6 | 49 (+33%) | 120,626 (+100%) | 0.004 (+40%) | 7 | - | - |
+| aspire-devperf-branch | 12 | 12/12 | 12/12 | 49 (+33%) | 109,680 (+82%) | 0.004 (+29%) | 7 | - | - |
+| aspire-devperf-branch-diag | 6 | 6/6 | 6/6 | 46 (+25%) | 100,762 (+67%) | 0.004 (+24%) | 6 | - | - |
+| aspire-devperf-branch-diag-mcp | 6 | 6/6 | 6/6 | 47 (+29%) | 101,800 (+69%) | 0.004 (+35%) | 6 | - | - |
+| aspire-devperf-branch-mcp | 12 | 12/12 | 12/12 | 50 (+36%) | 120,522 (+100%) | 0.004 (+38%) | 7 | - | - |
 | aspire-devperf-init | 6 | 6/6 | 6/6 | 48 (+32%) | 123,574 (+105%) | 0.004 (+41%) | 8 | - | - |
 | aspire-devperf-mcp | 6 | 6/6 | 6/6 | 48 (+30%) | 100,468 (+66%) | 0.004 (+32%) | 6 | - | - |
 | aspire-devperf-mcp-init | 6 | 6/6 | 6/6 | 47 (+28%) | 125,124 (+107%) | 0.004 (+46%) | 8 | - | - |
@@ -953,8 +955,10 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-skills | 6 | 6/6 | 6/6 | 48 (+27%) | 123,980 (+128%) | 0.033 (+41%) | 9 | - | - |
 | aspire-skills-mcp | 6 | 6/6 | 6/6 | 55 (+43%) | 136,598 (+151%) | 0.035 (+52%) | 9 | - | - |
 | aspire-lean | 6 | 6/6 | 6/6 | 55 (+43%) | 115,648 (+113%) | 0.032 (+38%) | 8 | - | - |
-| aspire-devperf-branch | 6 | 6/6 | 6/6 | 50 (+30%) | 92,542 (+70%) | 0.031 (+33%) | 6 | - | - |
-| aspire-devperf-branch-mcp | 6 | 6/6 | 6/6 | 49 (+27%) | 101,616 (+87%) | 0.034 (+44%) | 6 | - | - |
+| aspire-devperf-branch | 12 | 12/12 | 12/12 | 50 (+29%) | 92,538 (+70%) | 0.031 (+33%) | 6 | - | - |
+| aspire-devperf-branch-diag | 6 | 6/6 | 6/6 | 47 (+22%) | 93,602 (+72%) | 0.031 (+34%) | 6 | - | - |
+| aspire-devperf-branch-diag-mcp | 6 | 6/6 | 6/6 | 47 (+23%) | 102,660 (+89%) | 0.034 (+45%) | 6 | - | - |
+| aspire-devperf-branch-mcp | 12 | 12/12 | 12/12 | 50 (+30%) | 101,604 (+87%) | 0.034 (+44%) | 6 | - | - |
 | aspire-devperf-mcp-init | 5 | 5/5 | 5/5 | 46 (+20%) | 101,360 (+87%) | 0.033 (+44%) | 6 | - | - |
 
 ## port-conflict / gpt-6-luna
@@ -977,8 +981,10 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-lean | 6 | 6/6 | 6/6 | 66 (-2%) | 344,088 (-10%) | 0.011 (-3%) | 30 | 6 | - |
 | aspire-cli-init | 6 | 4/6 | 6/6 | 137 (+103%) | 647,881 (+70%) | 0.018 (+66%) | 40 | 14 | - |
 | aspire-devperf | 6 | 6/6 | 6/6 | 122 (+82%) | 702,122 (+84%) | 0.019 (+72%) | 42 | 29 | - |
-| aspire-devperf-branch | 6 | 6/6 | 6/6 | 108 (+61%) | 851,336 (+124%) | 0.023 (+105%) | 46 | 17 | - |
-| aspire-devperf-branch-mcp | 6 | 5/6 | 6/6 | 94 (+39%) | 756,544 (+99%) | 0.020 (+86%) | 41 | 9 | - |
+| aspire-devperf-branch | 12 | 10/12 | 12/12 | 99 (+48%) | 715,266 (+88%) | 0.020 (+80%) | 41 | 12 | - |
+| aspire-devperf-branch-diag | 6 | 6/6 | 6/6 | 60 (-10%) | 354,113 (-7%) | 0.011 (+0%) | 29 | 5 | - |
+| aspire-devperf-branch-diag-mcp | 6 | 6/6 | 6/6 | 70 (+3%) | 454,082 (+19%) | 0.013 (+22%) | 30 | 5 | - |
+| aspire-devperf-branch-mcp | 12 | 9/12 | 12/12 | 112 (+67%) | 762,200 (+100%) | 0.020 (+86%) | 41 | 9 | - |
 | aspire-devperf-diag | 6 | 6/6 | 6/6 | 79 (+17%) | 343,889 (-10%) | 0.011 (-3%) | 29 | 6 | - |
 | aspire-devperf-init | 6 | 5/6 | 5/6 | 110 (+64%) | 1,001,708 (+163%) | 0.024 (+121%) | 51 | 23 | - |
 | aspire-devperf-mcp | 6 | 6/6 | 6/6 | 72 (+8%) | 767,009 (+101%) | 0.018 (+68%) | 36 | 9 | - |
@@ -993,8 +999,10 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-skills | 6 | 6/6 | 6/6 | 66 (+10%) | 362,178 (+103%) | 0.081 (+51%) | 29 | 16 | - |
 | aspire-skills-mcp | 6 | 6/6 | 6/6 | 60 (-0%) | 388,890 (+118%) | 0.089 (+65%) | 23 | 10 | - |
 | aspire-lean | 6 | 6/6 | 6/6 | 52 (-13%) | 195,333 (+10%) | 0.051 (-4%) | 18 | 10 | - |
-| aspire-devperf-branch | 6 | 6/6 | 6/6 | 55 (-8%) | 296,076 (+66%) | 0.074 (+37%) | 22 | 12 | - |
-| aspire-devperf-branch-mcp | 6 | 6/6 | 6/6 | 50 (-17%) | 277,733 (+56%) | 0.077 (+43%) | 20 | 8 | - |
+| aspire-devperf-branch | 12 | 12/12 | 12/12 | 62 (+4%) | 305,638 (+72%) | 0.074 (+37%) | 24 | 13 | - |
+| aspire-devperf-branch-diag | 6 | 6/6 | 6/6 | 50 (-16%) | 185,258 (+4%) | 0.056 (+4%) | 19 | 9 | - |
+| aspire-devperf-branch-diag-mcp | 6 | 6/6 | 6/6 | 53 (-12%) | 265,694 (+49%) | 0.072 (+34%) | 17 | 7 | - |
+| aspire-devperf-branch-mcp | 12 | 12/12 | 12/12 | 54 (-10%) | 293,583 (+65%) | 0.077 (+44%) | 20 | 9 | - |
 | aspire-devperf-mcp-init | 6 | 6/6 | 6/6 | 57 (-5%) | 290,899 (+63%) | 0.073 (+37%) | 20 | 11 | - |
 
 ## restart-change / gpt-6-luna
@@ -1017,8 +1025,10 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-lean | 6 | 5/6 | 5/6 | 124 (+1%) | 670,488 (+67%) | 0.019 (+32%) | 39 | 22 | - |
 | aspire-cli-init | 6 | 0/6 | 0/6 | 94 (-24%) | 504,122 (+26%) | 0.014 (-7%) | 36 | - | - |
 | aspire-devperf | 6 | 0/6 | 0/6 | 140 (+13%) | 967,544 (+142%) | 0.025 (+67%) | 45 | 6 | - |
-| aspire-devperf-branch | 6 | 0/6 | 0/6 | 106 (-14%) | 734,800 (+83%) | 0.019 (+25%) | 43 | - | - |
-| aspire-devperf-branch-mcp | 6 | 0/6 | 0/6 | 125 (+1%) | 847,062 (+112%) | 0.021 (+45%) | 42 | - | - |
+| aspire-devperf-branch | 12 | 1/12 | 1/12 | 95 (-23%) | 625,480 (+56%) | 0.017 (+14%) | 38 | 6 | - |
+| aspire-devperf-branch-diag | 6 | 4/6 | 4/6 | 106 (-14%) | 694,132 (+73%) | 0.019 (+29%) | 40 | 26 | - |
+| aspire-devperf-branch-diag-mcp | 6 | 5/6 | 5/6 | 92 (-26%) | 577,304 (+44%) | 0.015 (+4%) | 37 | 26 | - |
+| aspire-devperf-branch-mcp | 12 | 0/12 | 0/12 | 132 (+7%) | 847,062 (+112%) | 0.022 (+46%) | 43 | - | - |
 | aspire-devperf-diag | 6 | 4/6 | 4/6 | 114 (-8%) | 721,572 (+80%) | 0.020 (+32%) | 50 | 27 | - |
 | aspire-devperf-init | 6 | 0/6 | 0/6 | 106 (-14%) | 865,731 (+116%) | 0.021 (+39%) | 38 | - | - |
 | aspire-devperf-mcp | 6 | 0/6 | 0/6 | 144 (+16%) | 1,002,874 (+150%) | 0.024 (+64%) | 54 | - | - |
@@ -1033,8 +1043,10 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-skills | 6 | 6/6 | 6/6 | 156 (-11%) | 747,063 (+101%) | 0.130 (+32%) | 38 | 21 | - |
 | aspire-skills-mcp | 6 | 6/6 | 6/6 | 156 (-11%) | 904,726 (+144%) | 0.152 (+54%) | 40 | 31 | - |
 | aspire-lean | 6 | 6/6 | 6/6 | 85 (-51%) | 248,048 (-33%) | 0.062 (-37%) | 21 | 18 | - |
-| aspire-devperf-branch | 6 | 4/6 | 4/6 | 138 (-21%) | 734,284 (+98%) | 0.129 (+30%) | 46 | 48 | - |
-| aspire-devperf-branch-mcp | 6 | 6/6 | 6/6 | 151 (-14%) | 719,205 (+94%) | 0.131 (+32%) | 47 | 46 | - |
+| aspire-devperf-branch | 12 | 8/12 | 8/12 | 153 (-12%) | 706,910 (+90%) | 0.128 (+30%) | 43 | 58 | - |
+| aspire-devperf-branch-diag | 6 | 6/6 | 6/6 | 67 (-62%) | 207,682 (-44%) | 0.054 (-46%) | 22 | 22 | - |
+| aspire-devperf-branch-diag-mcp | 6 | 6/6 | 6/6 | 69 (-61%) | 238,632 (-36%) | 0.065 (-35%) | 24 | 20 | - |
+| aspire-devperf-branch-mcp | 12 | 11/12 | 11/12 | 168 (-4%) | 781,829 (+111%) | 0.136 (+37%) | 46 | 53 | - |
 | aspire-devperf-mcp-init | 6 | 5/6 | 5/6 | 174 (-0%) | 754,070 (+103%) | 0.132 (+33%) | 46 | 40 | - |
 
 ## slow-sql / gpt-6-luna
@@ -1048,8 +1060,10 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-lean | 6 | 6/6 | 6/6 | 71 (-22%) | 296,926 (-31%) | 0.009 (-31%) | 26 | 19 | - |
 | aspire-cli-init | 6 | 6/6 | 6/6 | 140 (+53%) | 729,686 (+69%) | 0.019 (+40%) | 48 | 46 | - |
 | aspire-devperf | 6 | 6/6 | 6/6 | 128 (+40%) | 1,052,782 (+143%) | 0.026 (+85%) | 52 | 42 | - |
-| aspire-devperf-branch | 6 | 6/6 | 6/6 | 136 (+48%) | 562,254 (+30%) | 0.018 (+30%) | 41 | 43 | - |
-| aspire-devperf-branch-mcp | 6 | 6/6 | 6/6 | 112 (+22%) | 705,720 (+63%) | 0.021 (+51%) | 40 | 30 | - |
+| aspire-devperf-branch | 12 | 12/12 | 12/12 | 127 (+39%) | 687,646 (+59%) | 0.019 (+41%) | 42 | 38 | - |
+| aspire-devperf-branch-diag | 6 | 6/6 | 6/6 | 74 (-20%) | 306,166 (-29%) | 0.010 (-26%) | 30 | 18 | - |
+| aspire-devperf-branch-diag-mcp | 6 | 6/6 | 6/6 | 98 (+7%) | 451,416 (+4%) | 0.015 (+12%) | 32 | 21 | - |
+| aspire-devperf-branch-mcp | 12 | 12/12 | 12/12 | 130 (+41%) | 764,588 (+77%) | 0.022 (+56%) | 43 | 33 | - |
 | aspire-devperf-diag | 6 | 6/6 | 6/6 | 64 (-30%) | 288,603 (-33%) | 0.009 (-36%) | 24 | 15 | - |
 | aspire-devperf-init | 6 | 6/6 | 6/6 | 117 (+28%) | 567,968 (+31%) | 0.017 (+23%) | 36 | 34 | - |
 | aspire-devperf-mcp | 6 | 6/6 | 6/6 | 109 (+19%) | 650,712 (+50%) | 0.019 (+38%) | 46 | 34 | - |
@@ -1064,8 +1078,10 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-skills | 6 | 6/6 | 6/6 | 71 (+20%) | 372,021 (+125%) | 0.084 (+52%) | 28 | 26 | - |
 | aspire-skills-mcp | 6 | 6/6 | 6/6 | 70 (+18%) | 424,158 (+157%) | 0.102 (+83%) | 28 | 26 | - |
 | aspire-lean | 6 | 6/6 | 6/6 | 57 (-3%) | 183,998 (+11%) | 0.049 (-12%) | 19 | 19 | - |
-| aspire-devperf-branch | 6 | 6/6 | 6/6 | 67 (+13%) | 310,574 (+88%) | 0.077 (+38%) | 26 | 25 | - |
-| aspire-devperf-branch-mcp | 6 | 6/6 | 6/6 | 65 (+10%) | 338,746 (+105%) | 0.076 (+37%) | 27 | 26 | - |
+| aspire-devperf-branch | 12 | 12/12 | 12/12 | 70 (+17%) | 302,562 (+83%) | 0.074 (+32%) | 26 | 27 | - |
+| aspire-devperf-branch-diag | 6 | 6/6 | 6/6 | 73 (+22%) | 207,164 (+25%) | 0.055 (-1%) | 20 | 23 | - |
+| aspire-devperf-branch-diag-mcp | 6 | 6/6 | 6/6 | 64 (+8%) | 243,178 (+47%) | 0.059 (+6%) | 20 | 20 | - |
+| aspire-devperf-branch-mcp | 12 | 12/12 | 12/12 | 71 (+19%) | 347,864 (+111%) | 0.077 (+38%) | 28 | 28 | - |
 | aspire-devperf-mcp-init | 6 | 6/6 | 6/6 | 64 (+8%) | 334,222 (+102%) | 0.083 (+48%) | 28 | 26 | - |
 
 ## stuck-db / gpt-6-luna
@@ -1075,6 +1091,8 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-skills | 6 | 6/6 | 6/6 | 26 | 136,828 | 0.005 | 12 | - | - |
 | aspire-lean | 6 | 6/6 | 6/6 | 34 | 181,272 | 0.006 | 10 | 12 | - |
 | aspire-devperf | 6 | 6/6 | 6/6 | 32 | 201,155 | 0.007 | 12 | - | - |
+| aspire-devperf-branch | 6 | 6/6 | 6/6 | 30 | 185,622 | 0.007 | 12 | - | - |
+| aspire-devperf-branch-diag | 6 | 6/6 | 6/6 | 31 | 174,884 | 0.006 | 10 | - | - |
 
 # Skill references read
 
@@ -1204,7 +1222,7 @@ tool calls' arguments; search results are not reads). Later pins only; cells whe
 | cold-start | gpt-6-luna | aspire-skills | 6 | 2/6 | 0 | `aspire-orchestration/references/app-commands.md` 2, `aspire-orchestration/references/safety-guardrails.md` 2 |
 | cold-start | gpt-6-luna | aspire-lean | 6 | 6/6 | 2.5 | `aspire-orchestration/references/app-commands.md` 5, `aspire-orchestration/references/detection.md` 5, `aspire-orchestration/references/safety-guardrails.md` 3, `aspire-orchestration/references/agent-workflows.md` 2 |
 | cold-start | gpt-6-luna | aspire-devperf | 6 | 1/6 | 0 | `aspire-orchestration/references/app-commands.md` 1 |
-| cold-start | gpt-6-luna | aspire-devperf-branch | 6 | 1/6 | 0 | `aspire-orchestration/references/app-commands.md` 1 |
+| cold-start | gpt-6-luna | aspire-devperf-branch | 12 | 1/12 | 0 | `aspire-orchestration/references/app-commands.md` 1 |
 | cold-start | gpt-6-luna | aspire-devperf-init | 6 | 3/6 | 0.5 | `aspire-orchestration/references/safety-guardrails.md` 2, `aspire-orchestration/references/agent-workflows.md` 1, `aspire-orchestration/references/app-commands.md` 1 |
 | cold-start | gpt-6-luna | aspire-devperf-mcp | 6 | 2/6 | 0 | `aspire-orchestration/references/app-commands.md` 1, `aspire-orchestration/references/detection.md` 1 |
 | cold-start | gpt-6-luna | aspire-devperf-mcp-init | 6 | 2/6 | 0 | `aspire-orchestration/references/app-commands.md` 2 |
@@ -1213,25 +1231,28 @@ tool calls' arguments; search results are not reads). Later pins only; cells whe
 | read-only | gpt-6-luna | aspire-skills | 6 | 1/6 | 0 | `aspire-orchestration/references/app-commands.md` 1, `aspire-orchestration/references/resource-management.md` 1, `aspire-orchestration/references/safety-guardrails.md` 1 |
 | read-only | gpt-6-luna | aspire-skills-mcp | 6 | 1/6 | 0 | `aspire-monitoring/references/monitoring.md` 1 |
 | read-only | gpt-6-luna | aspire-lean | 6 | 1/6 | 0 | `aspire-orchestration/references/resource-management.md` 1 |
-| read-only | gpt-6-luna | aspire-devperf-branch | 6 | 1/6 | 0 | `aspire-orchestration/references/resource-management.md` 1 |
+| read-only | gpt-6-luna | aspire-devperf-branch | 12 | 1/12 | 0 | `aspire-orchestration/references/resource-management.md` 1 |
 | read-only | gpt-6-luna | aspire-devperf-init | 6 | 4/6 | 1 | `aspire-monitoring/references/diagnostics-bridge.md` 3, `aspire-monitoring/references/monitoring.md` 2, `aspire-orchestration/references/resource-management.md` 1 |
 | read-only | gpt-6-luna | aspire-devperf-mcp-init | 6 | 3/6 | 0.5 | `aspire-monitoring/references/monitoring.md` 3, `aspire-monitoring/references/diagnostics-bridge.md` 2 |
 | restart-change | gpt-6-luna | aspire-skills | 6 | 5/6 | 1 | `aspire-orchestration/references/resource-management.md` 5, `aspire-orchestration/references/safety-guardrails.md` 1 |
 | restart-change | gpt-6-luna | aspire-devperf | 6 | 6/6 | 1.5 | `aspire-orchestration/references/resource-management.md` 6, `aspire-orchestration/references/app-commands.md` 1, `aspire-orchestration/references/detection.md` 1, `aspire-orchestration/references/safety-guardrails.md` 1 |
 | slow-redis | gpt-6-luna | aspire-skills | 6 | 2/6 | 0 | `aspire-orchestration/references/resource-management.md` 2, `aspire-monitoring/references/monitoring.md` 1, `aspire-orchestration/references/agent-workflows.md` 1 |
 | slow-redis | gpt-6-luna | aspire-devperf | 6 | 3/6 | 0.5 | `aspire-monitoring/references/monitoring.md` 2, `aspire-monitoring/references/diagnostics-bridge.md` 1, `aspire-orchestration/references/resource-management.md` 1 |
-| slow-redis | gpt-6-luna | aspire-devperf-branch | 6 | 3/6 | 0.5 | `aspire-monitoring/references/monitoring.md` 3, `aspire-orchestration/references/resource-management.md` 2 |
+| slow-redis | gpt-6-luna | aspire-devperf-branch | 12 | 6/12 | 0.5 | `aspire-monitoring/references/monitoring.md` 5, `aspire-orchestration/references/resource-management.md` 3, `aspire-monitoring/references/diagnostics-bridge.md` 1 |
+| slow-redis | gpt-6-luna | aspire-devperf-branch-mcp | 12 | 2/12 | 0 | `aspire-monitoring/references/monitoring.md` 2 |
 | slow-redis | gpt-6-luna | aspire-devperf-init | 6 | 4/6 | 1 | `aspire-monitoring/references/monitoring.md` 3, `aspire-orchestration/references/resource-management.md` 1 |
 | slow-redis | gpt-6-luna | aspire-devperf-mcp | 6 | 1/6 | 0 | `aspire-monitoring/references/monitoring.md` 1 |
 | slow-redis | gpt-6-luna | aspire-devperf-mcp-init | 6 | 1/6 | 0 | `aspire-monitoring/references/diagnostics-bridge.md` 1, `aspire-monitoring/references/monitoring.md` 1 |
 | slow-sql | gpt-6-luna | aspire-skills-mcp | 6 | 1/6 | 0 | `aspire-monitoring/references/monitoring.md` 1 |
 | slow-sql | gpt-6-luna | aspire-devperf | 6 | 3/6 | 0.5 | `aspire-monitoring/references/monitoring.md` 3 |
-| slow-sql | gpt-6-luna | aspire-devperf-branch | 6 | 2/6 | 0 | `aspire-monitoring/references/monitoring.md` 2 |
-| slow-sql | gpt-6-luna | aspire-devperf-branch-mcp | 6 | 1/6 | 0 | `aspire-monitoring/references/monitoring.md` 1 |
+| slow-sql | gpt-6-luna | aspire-devperf-branch | 12 | 5/12 | 0 | `aspire-monitoring/references/monitoring.md` 5, `aspire-monitoring/references/diagnostics-bridge.md` 1 |
+| slow-sql | gpt-6-luna | aspire-devperf-branch-mcp | 12 | 4/12 | 0 | `aspire-monitoring/references/monitoring.md` 4, `aspire-monitoring/references/diagnostics-bridge.md` 1 |
 | slow-sql | gpt-6-luna | aspire-devperf-init | 6 | 3/6 | 0.5 | `aspire-monitoring/references/monitoring.md` 3 |
 | slow-sql | gpt-6-luna | aspire-devperf-mcp | 6 | 1/6 | 0 | `aspire-monitoring/references/diagnostics-bridge.md` 1, `aspire-monitoring/references/monitoring.md` 1 |
 | slow-sql | gpt-6-luna | aspire-devperf-mcp-init | 6 | 4/6 | 1 | `aspire-monitoring/references/monitoring.md` 4, `aspire-monitoring/references/diagnostics-bridge.md` 1 |
 | stuck-db | gpt-6-luna | aspire-skills | 6 | 3/6 | 1 | `aspire-orchestration/references/resource-management.md` 3, `aspire-orchestration/references/safety-guardrails.md` 3, `aspire-orchestration/references/agent-workflows.md` 1, `aspire-orchestration/references/detection.md` 1 |
 | stuck-db | gpt-6-luna | aspire-lean | 6 | 4/6 | 2 | `aspire-orchestration/references/resource-management.md` 4, `aspire-orchestration/references/safety-guardrails.md` 3, `aspire-orchestration/references/app-commands.md` 1, `aspire-orchestration/references/detection.md` 1 |
 | stuck-db | gpt-6-luna | aspire-devperf | 6 | 6/6 | 2 | `aspire-orchestration/references/resource-management.md` 6, `aspire-orchestration/references/safety-guardrails.md` 5, `aspire-orchestration/references/agent-workflows.md` 1 |
+| stuck-db | gpt-6-luna | aspire-devperf-branch | 6 | 6/6 | 2 | `aspire-orchestration/references/resource-management.md` 6, `aspire-orchestration/references/safety-guardrails.md` 6 |
+| stuck-db | gpt-6-luna | aspire-devperf-branch-diag | 6 | 6/6 | 2 | `aspire-orchestration/references/resource-management.md` 6, `aspire-orchestration/references/safety-guardrails.md` 3, `aspire-orchestration/references/agent-workflows.md` 1 |
 
