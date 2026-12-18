@@ -68,6 +68,22 @@ exactly what a developer gets, not a copy assembled by the benchmark:
   `common/skills/devperf` apart from the 9 `evals/` files that snapshot drops. Not delivered: the plugin's three
   `extensions/` (interactive canvas UIs). Probe `dpprobe2` checks that skills given this way are loaded.
 
+- **Probes `dpprobe2` and `dpprobe3` (2026-12-17/18, luna, Copilot CLI 1.0.99, ledger `excluded`): no plugin route
+  reaches the agent on this harness.**
+  - Skills only in the task's `skills_dir` (`dpprobe2`, 2 `cold-start` + 2 `slow-sql`): present on disk
+    (digests equal to the branch), never loaded. Every skill load the program ever recorded reports
+    `"skillSource":"project"` (read from `/app/.github/skills`).
+  - Plugin installed by Copilot CLI 1.0.99's own installer at user scope (`dpprobe3`, `copilot plugin marketplace add
+    /opt/aspire-skills` + `copilot plugin install aspire@aspire-skills` as root at build; `/root/.copilot/settings.json`
+    registers the checkout and enables `aspire@aspire-skills`): 0 skill loads in 4 trials. The runner starts Copilot
+    with `COPILOT_HOME` set to a fresh `/tmp/eval-copilot-home-…` (`cpd-bench-runner.log`) and fixed flags (no
+    `--plugin-dir`), so user-level installs are never seen; the program already found that the workspace is trusted
+    for MCP sources only (repository hooks not loaded, PLAN T3.9).
+  - Control in the same round: the same files copied into `.github/skills` (`aspire-devperf`, `cold-start`, 2 trials):
+    `aspire-orchestration` loaded in 2 of 2, `skillSource` `project`.
+  - So on MSBench's Copilot runner the only delivery that reaches the agent is the workspace copy. The plugin arms
+    as built measure "plugin registered, `AGENTS.md` present, no skills" and are not reported as plugin delivery.
+
 `stable` has none of this. The baseline is the program's own pin, not `stable`: every earlier number is on it,
 all the fixes merged after it, and it is the same 17.1 line.
 
