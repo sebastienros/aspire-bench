@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Card DP (DEVPERF.md): the dev-channel CLI with aspire-skills dev-perf, against the program's pin.
+
+Reads results/trials.jsonl (rounds dp, dpc, dp-terra, dpc-terra) and writes results/dp.md:
+  1. every cell of both runs (n, passes, median agent seconds and input tokens, x raw of its own run, skill loads)
+  2. within-run comparisons in `dp` (E2, E3, E4, delivery): ratio of median agent seconds, exact two-sided
+     Mann-Whitney p (stats.py), bootstrap 90 % interval of the ratio; same for input tokens
+  3. cross-run comparisons (E1, E5): (arm / raw in dp) / (arm / raw in dpc), bootstrap 90 % interval with the four
+     samples resampled independently
+  4. branch-arm delivery evidence: every aspire-devperf-branch* trial's skills tree digest must equal the dev-perf
+     7669d87a tree, from /logs/verifier/plugin-evidence.txt in the extracted artifacts
+
+  dp_report.py [--out results/dp.md]
+"""
+import argparse
+import glob
+import json
+import os
+import random
+import statistics
+import sys
+import zlib
+from collections import defaultdict
+from pathlib import Path
+
+SUITE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(SUITE / "tools"))
+from stats import mann_whitney, bootstrap_ratio  # noqa: E402
+
+EXPECTED_TREE = "ac3727f8fac375fc5fcfe78b6e033d18ffdb38ef8804457c1bddb5cafaa360f0"
+EXTRACTED = Path(os.environ.get("TELEMETRY_DATA_DIR", Path.home() / ".aspire-bench/telemetry-runs")) / "extracted"
+ROUNDS = {"dp": ("dp", "gpt-6-luna"), "dpc": ("dpc", "gpt-6-luna"),
+          "dp-terra": ("dp", "gpt-6.1-terra"), "dpc-terra": ("dpc", "gpt-6.1-terra")}
+SCENARIOS = ["slow-sql", "read-only", "slow-redis", "cold-start", "stuck-db", "restart-change", "port-conflict"]
+ARM_ORDER = ["raw", "aspire-cli", "aspire-cli-init", "aspire-skills", "aspire-skills-mcp", "aspire-lean",
+             "aspire-devperf", "aspire-devperf-mcp", "aspire-devperf-diag", "aspire-devperf-init",
+             "aspire-devperf-mcp-init", "aspire-devperf-branch", "aspire-devperf-branch-mcp"]
+WITHIN = [  # (label, A, B): A / B inside dp
+    ("E2 dev-perf vs v0.0.6", "aspire-devperf", "aspire-skills"),
+    ("E2 dev-perf vs v0.0.6, MCP", "aspire-devperf-mcp", "aspire-skills-mcp"),
+    ("E3 AGENTS.md, no skills", "aspire-cli-init", "aspire-cli"),
+    ("E3 AGENTS.md, dev-perf", "aspire-devperf-init", "aspire-devperf"),
+    ("E4 dev-perf vs lean", "aspire-devperf", "aspire-lean"),
+    ("E4 + aspire-diagnose", "aspire-devperf-diag", "aspire-devperf"),
+    ("E4 + aspire-diagnose vs lean", "aspire-devperf-diag", "aspire-lean"),
+    ("Delivery: branch vs copy + AGENTS.md", "aspire-devperf-branch", "aspire-devperf-init"),
+    ("Delivery: branch vs copy + AGENTS.md, MCP", "aspire-devperf-branch-mcp", "aspire-devperf-mcp-init"),
+    ("Branch vs v0.0.6 (same CLI)", "aspire-devperf-branch", "aspire-skills"),
+    ("Branch vs v0.0.6 (same CLI), MCP", "aspire-devperf-branch-mcp", "aspire-skills-mcp"),
+    ("Branch vs lean", "aspire-devperf-branch", "aspire-lean"),
+]
+CROSS = [  # (label, arm in dp, arm in dpc): each divided by its own run's raw
+    ("E1 CLI alone", "aspire-cli", "aspire-cli"),
+    ("E1 CLI with v0.0.6 skills", "aspire-skills", "aspire-skills"),
+    ("E1 CLI with v0.0.6 skills + MCP", "aspire-skills-mcp", "aspire-skills-mcp"),
+    ("E1 CLI with lean skills", "aspire-lean", "aspire-lean"),
+    ("E5 headline: branch vs shipped then", "aspire-devperf-branch", "aspire-skills"),
+    ("E5 headline: branch + MCP vs shipped + MCP then", "aspire-devperf-branch-mcp", "aspire-skills-mcp"),
+]
+
+
+def load():
+    cells = defaultdict(list)
+    for line in open(SUITE / "results/trials.jsonl"):
+        t = json.loads(line)
+        if t.get("round") not in ROUNDS or t.get("excluded") or t.get("infrastructure_failure"):
+            continue
+        if t.get("agent_seconds") is None:
+            continue
+        run, model = ROUNDS[t["round"]]
+        cells[(run, t["scenario"], model, t["arm"])].append(t)
+    return cells
+
+
+def med(trials, key):
+    values = [t.get(key) or 0 for t in trials]
+    return statistics.median(values) if values else None
+
+
+def passes(trials):
+    return sum(1 for t in trials if t.get("reward") == 1)
+
+
+def fmt(x, digits=2):
+    return "–" if x is None else f"{x:.{digits}f}"
+
+
+def compare(a, b, key, seed):
+    va, vb = [t.get(key) or 0 for t in a], [t.get(key) or 0 for t in b]
+    if not va or not vb or not statistics.median(vb):
+        return None
+    ratio = statistics.median(va) / statistics.median(vb)
+    interval = bootstrap_ratio(va, vb, seed)
+    return ratio, mann_whitney(va, vb), interval
+
+
+def cross(a, ar, b, br, key, seed, reps=10000):
+    """(median a / median ar) / (median b / median br) and its percentile bootstrap 90 % interval."""
+    v = [[t.get(key) or 0 for t in s] for s in (a, ar, b, br)]
+    if not all(v) or not statistics.median(v[1]) or not statistics.median(v[2]):
+        return None
+    point = (statistics.median(v[0]) / statistics.median(v[1])) / (statistics.median(v[2]) / statistics.median(v[3]))
+    rng, out = random.Random(seed), []
+    for _ in range(reps):
+        m = [statistics.median(rng.choices(s, k=len(s))) for s in v]
+        if not m[1] or not m[2] or not m[3]:
+            continue
+        out.append((m[0] / m[1]) / (m[2] / m[3]))
+    out.sort()
+    return point, (out[int(0.05 * len(out))], out[int(0.95 * len(out)) - 1]) if out else None
+
+
+def evidence(trials):
+    """(matching, total, missing) tree digests of branch-arm trials."""
+    good = bad = missing = 0
+    for t in trials:
+        files = glob.glob(str(EXTRACTED / t["run_id"] / "**/plugin-evidence.txt"), recursive=True)
+        text = open(files[0]).read() if files else ""
+        if f"tree sha256:{EXPECTED_TREE}" in text:
+            good += 1
+        elif text:
+            bad += 1
+        else:
+            missing += 1
+    return good, bad, missing
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", default=str(SUITE / "results/dp.md"))
+    args = parser.parse_args()
+    cells = load()
+    models = sorted({k[2] for k in cells}, key=lambda m: (m != "gpt-6-luna", m))
+    lines = ["# DP results: dev-channel CLI + aspire-skills dev-perf vs the program's pin", "",
+             "Generated by `tools/dp_report.py` from `results/trials.jsonl` (rounds `dp`, `dpc`, `dp-terra`, `dpc-terra`).",
+             "Design and decision rules: [DEVPERF.md](../DEVPERF.md). Medians over graded trials; infrastructure failures",
+             "and excluded rounds left out. `× raw` divides by the same run's `raw` median (time / input tokens).", ""]
+    lines += ["## 1. Cells", ""]
+    for scenario in SCENARIOS:
+        for model in models:
+            rows = [(run, arm) for run in ("dpc", "dp") for arm in ARM_ORDER if cells.get((run, scenario, model, arm))]
+            if not rows:
+                continue
+            lines += [f"### {scenario} / {model}", "",
+                      "| Run | Arm | n | Pass | Median s | × raw | Median input tok | × raw | Skill loaded | Tool chars (med) | $ (med) |",
+                      "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+            for run, arm in rows:
+                trials = cells[(run, scenario, model, arm)]
+                raw = cells.get((run, scenario, model, "raw"), [])
+                s, tok = med(trials, "agent_seconds"), med(trials, "input_tokens")
+                rs, rt = med(raw, "agent_seconds"), med(raw, "input_tokens")
+                loaded = sum(1 for t in trials if t.get("skills_loaded"))
+                lines.append(f"| {run} | `{arm}` | {len(trials)} | {passes(trials)}/{len(trials)} | {s:.0f} | "
+                             f"{fmt(s / rs if rs else None)} | {tok:,.0f} | {fmt(tok / rt if rt else None)} | "
+                             f"{loaded}/{len(trials)} | {med(trials, 'tool_result_content_chars'):,.0f} | "
+                             f"{med(trials, 'cost_usd'):.3f} |")
+            lines.append("")
+    lines += ["## 2. Within `dp` (same CLI, same window)", "",
+              "| Comparison | Scenario | Model | Pass A / B | Time A÷B | p | 90 % CI | Tokens A÷B | p |",
+              "|---|---|---|---|---:|---:|---|---:|---:|"]
+    for label, a, b in WITHIN:
+        for scenario in SCENARIOS:
+            for model in models:
+                ta, tb = cells.get(("dp", scenario, model, a)), cells.get(("dp", scenario, model, b))
+                if not ta or not tb:
+                    continue
+                time = compare(ta, tb, "agent_seconds", zlib.crc32(repr((label, scenario, model)).encode()))
+                tok = compare(ta, tb, "input_tokens", zlib.crc32(repr((label, scenario, model, 1)).encode()))
+                ci = f"{time[2][0]:.2f}–{time[2][1]:.2f}" if time and time[2] else "–"
+                lines.append(f"| {label} (`{a}` ÷ `{b}`) | {scenario} | {model} | {passes(ta)}/{len(ta)} vs "
+                             f"{passes(tb)}/{len(tb)} | {fmt(time and time[0])} | {fmt(time and time[1], 3)} | {ci} | "
+                             f"{fmt(tok and tok[0])} | {fmt(tok and tok[1], 3)} |")
+    lines += ["", "## 3. Across runs (`× raw` in `dp` ÷ `× raw` in `dpc`)", "",
+              "| Comparison | Scenario | Model | Pass dp / dpc | Time | 90 % CI | Tokens | 90 % CI |",
+              "|---|---|---|---|---:|---|---:|---|"]
+    for label, a, b in CROSS:
+        for scenario in SCENARIOS:
+            for model in models:
+                parts = [cells.get(k) for k in (("dp", scenario, model, a), ("dp", scenario, model, "raw"),
+                                                 ("dpc", scenario, model, b), ("dpc", scenario, model, "raw"))]
+                if not all(parts):
+                    continue
+                time = cross(*parts, "agent_seconds", zlib.crc32(repr((label, scenario, model)).encode()))
+                tok = cross(*parts, "input_tokens", zlib.crc32(repr((label, scenario, model, 1)).encode()))
+                ci = lambda r: f"{r[1][0]:.2f}–{r[1][1]:.2f}" if r and r[1] else "–"
+                lines.append(f"| {label} (`{a}` vs `{b}`) | {scenario} | {model} | {passes(parts[0])}/{len(parts[0])} vs "
+                             f"{passes(parts[2])}/{len(parts[2])} | {fmt(time and time[0])} | {ci(time)} | "
+                             f"{fmt(tok and tok[0])} | {ci(tok)} |")
+    lines += ["", "## 4. Branch-arm delivery evidence", "",
+              f"Expected `/app/.github/skills` tree digest (dev-perf `7669d87a`, `evals/` included): `sha256:{EXPECTED_TREE}`.", "",
+              "| Arm | Model | Trials | Digest matches | Other digest | No evidence file |", "|---|---|---:|---:|---:|---:|"]
+    for arm in ("aspire-devperf-branch", "aspire-devperf-branch-mcp"):
+        for model in models:
+            trials = [t for (run, _, m, a), ts in cells.items() if run == "dp" and m == model and a == arm for t in ts]
+            if trials:
+                good, bad, missing = evidence(trials)
+                lines.append(f"| `{arm}` | {model} | {len(trials)} | {good} | {bad} | {missing} |")
+    Path(args.out).write_text("\n".join(lines) + "\n")
+    print(f"wrote {args.out}: {sum(len(v) for v in cells.values())} trials in {len(cells)} cells")
+
+
+if __name__ == "__main__":
+    main()
