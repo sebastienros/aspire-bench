@@ -426,7 +426,7 @@ export const coreMatrix = ["slow-sql", "slow-redis", "cold-start"].flatMap(scena
 // template byte for byte): \`aspire agent init --skills aspire\` as a developer runs it, the marketplace ref set to the
 // branch, then the plugin repository cloned at the branch (build fails unless HEAD is PLUGIN_COMMIT) and its skills/
 // folder given to the runner's skills_dir.
-function pluginBranch(dockerfile) {
+function pluginBranch(dockerfile, add) {
     const anchor = '    if [ "$SKILLS" = "plugin" ]; then \\\n';
     const arg = "ARG PLUGIN_REF=v0.0.6\n";
     if (!dockerfile.includes(anchor) || !dockerfile.includes(arg)) throw new Error("template's plugin block moved");
@@ -438,7 +438,8 @@ function pluginBranch(dockerfile) {
             --scope project --mcp=false \\
         && jq --arg ref "$PLUGIN_REF" '.extraKnownMarketplaces["aspire-skills"].source.ref = $ref' \\
             .github/copilot/settings.json > /tmp/settings.json && mv /tmp/settings.json .github/copilot/settings.json \\
-        && mkdir -p /app/.github/skills && cp -R /tmp/aspire-skills/skills/. /app/.github/skills/ \\
+        && mkdir -p /app/.github/skills && cp -R /tmp/aspire-skills/skills/. /app/.github/skills/ \\${add ? `
+        && cp -R /mnt/skills/${add}/. /app/.github/skills/ \\` : ""}
         && rm -rf /tmp/aspire-skills && ls /app/.github/skills; \\
     elif [ "$SKILLS" = "plugin" ]; then \\
 `);
@@ -478,6 +479,13 @@ export const matrices = {
             ["raw", "aspire-cli", "aspire-skills", "aspire-devperf"].map(arm => [scenario, arm])),
     ],
 };
+// DPD (confirming run): devperf plus the branch + aspire-diagnose arms, so every devperf task stays byte-identical.
+matrices.devperf2 = [
+    ...matrices.devperf,
+    ...["slow-sql", "slow-redis", "read-only", "cold-start"].flatMap(scenario =>
+        ["aspire-devperf-branch-diag", "aspire-devperf-branch-diag-mcp"].map(arm => [scenario, arm])),
+    ["stuck-db", "aspire-devperf-branch"], ["stuck-db", "aspire-devperf-branch-diag"],
+];
 
 export const arms = {
     "raw": { kind: "raw", skills: "none", mcp: false },
@@ -601,6 +609,13 @@ export const arms = {
         pluginCommit: "7669d87a2b35d1469aed2568fc983036631cd84e", mcp: false, evidence: "plugin" },
     "aspire-devperf-branch-mcp": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
         pluginCommit: "7669d87a2b35d1469aed2568fc983036631cd84e", mcp: true, evidence: "plugin" },
+    // DPD run (DEVPERF.md, confirming run): the same branch delivery plus the suite's aspire-diagnose
+    // (common/skills/new) copied next to the branch's skills, nothing else changed: the proposed next change as a
+    // developer would get it.
+    "aspire-devperf-branch-diag": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
+        pluginCommit: "7669d87a2b35d1469aed2568fc983036631cd84e", pluginAdd: "new", mcp: false, evidence: "plugin" },
+    "aspire-devperf-branch-diag-mcp": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
+        pluginCommit: "7669d87a2b35d1469aed2568fc983036631cd84e", pluginAdd: "new", mcp: true, evidence: "plugin" },
 };
 // Phase 3 audit (PLAN §7, ruling 1): per audited skill, `skill-only` = aspire-skill-<short> (that shipped skill
 // alone, set skill-<short>) and `bundle-minus` = aspire-skills-no<short> (v0.0.6 without it, set no<short>), each
@@ -638,7 +653,8 @@ const onlyIn = {
 };
 for (const short of auditedSkills) onlyIn[`aspire-skill-${short}`] = onlyIn[`aspire-skills-no${short}`] = [];
 for (const arm of ["aspire-devperf", "aspire-devperf-mcp", "aspire-devperf-diag", "aspire-cli-init", "aspire-devperf-init",
-    "aspire-devperf-mcp-init", "aspire-devperf-branch", "aspire-devperf-branch-mcp"]) onlyIn[arm] = [];
+    "aspire-devperf-mcp-init", "aspire-devperf-branch", "aspire-devperf-branch-mcp", "aspire-devperf-branch-diag",
+    "aspire-devperf-branch-diag-mcp"]) onlyIn[arm] = [];
 onlyIn["aspire-skills-noaspireify"] = ["slow-sql"]; // T3.2 guard (slow-redis lists it in its arms)
 onlyIn["aspire-skills-noorchestration"] = ["slow-sql"]; // T3.1 guard (slow-redis lists it in its arms)
 
@@ -893,7 +909,7 @@ node /opt/benchmark/bench.mjs solve
         for (const sub of ["environment", "tests", "solution"]) mkdirSync(join(dir, sub), { recursive: true });
         writeFileSync(join(dir, "task.toml"), taskToml(scenario, arm, definition, config));
         writeFileSync(join(dir, "instruction.md"), definition.instruction);
-        writeFileSync(join(dir, "environment/Dockerfile"), config.skills === "plugin-branch" ? pluginBranch(dockerfile) : dockerfile);
+        writeFileSync(join(dir, "environment/Dockerfile"), config.skills === "plugin-branch" ? pluginBranch(dockerfile, config.pluginAdd) : dockerfile);
         writeFileSync(join(dir, "environment/docker-compose.yaml"),
             compose(definition.fault ?? scenario, config, suiteSha, "bingo", "msbench/telemetry/track/common"));
         // An arm with no task under tasks/ (the DP arms) takes the scenario's shipped-skills verifier and reference,
