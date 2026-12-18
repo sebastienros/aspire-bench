@@ -450,3 +450,19 @@ Rules W1–W2 in [DEVPERF.md](../DEVPERF.md#dpw-aspire-wait---all-first-in-aspir
 |---|---|---|---:|---:|---|---:|---:|
 | W2 `aspire-devperf-pr265` ÷ `aspire-devperf-branch` | gpt-6-luna | 6/6 vs 6/6 | 0.99 | 0.937 | 0.93–1.10 | 0.86 | 0.818 |
 | W2 `aspire-devperf-pr265` ÷ `aspire-devperf-branch` | gpt-6.1-terra | 6/6 vs 6/6 | 1.04 | 0.258 | 0.98–1.17 | 1.00 | 0.065 |
+
+## 7. DPW2: the same cells, README without per-resource waits (rounds `dpw2`, `dpw2-terra`)
+
+Rules W1–W2 in [DEVPERF.md](../DEVPERF.md#dpw-aspire-wait---all-first-in-aspire-orchestration-aspire-skills265). Wait forms count trials that ran at least one such call; `calls` is the median number of `aspire wait` calls.
+
+| Model | Arm | n | Pass | Median s | Median input tok | `--all` | several names | one name only | calls (med) | Digest ok |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| gpt-6-luna | `aspire-devperf-branch` | 6 | 6/6 | 51 | 101,530 | 6/6 | 0/6 | 0/6 | 1 | 6/6 |
+| gpt-6-luna | `aspire-devperf-pr265` | 6 | 6/6 | 48 | 112,160 | 6/6 | 0/6 | 0/6 | 1 | 6/6 |
+| gpt-6.1-terra | `aspire-devperf-branch` | 6 | 6/6 | 50 | 92,556 | 6/6 | 0/6 | 0/6 | 1 | 6/6 |
+| gpt-6.1-terra | `aspire-devperf-pr265` | 6 | 6/6 | 49 | 92,716 | 6/6 | 0/6 | 0/6 | 1 | 6/6 |
+
+| Comparison | Model | Pass A / B | Time A÷B | p | 90 % CI | Tokens A÷B | p |
+|---|---|---|---:|---:|---|---:|---:|
+| W2 `aspire-devperf-pr265` ÷ `aspire-devperf-branch` | gpt-6-luna | 6/6 vs 6/6 | 0.95 | 0.513 | 0.86–1.09 | 1.10 | 0.180 |
+| W2 `aspire-devperf-pr265` ÷ `aspire-devperf-branch` | gpt-6.1-terra | 6/6 vs 6/6 | 0.98 | 0.974 | 0.91–1.12 | 1.00 | 0.002 |

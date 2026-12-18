@@ -938,14 +938,14 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-lean | 6 | 6/6 | 6/6 | 51 (+40%) | 156,698 (+160%) | 0.006 (+91%) | 10 | - | - |
 | aspire-cli-init | 6 | 6/6 | 6/6 | 45 (+23%) | 64,488 (+7%) | 0.003 (-12%) | 7 | - | - |
 | aspire-devperf | 6 | 6/6 | 6/6 | 49 (+33%) | 113,826 (+89%) | 0.004 (+38%) | 8 | - | - |
-| aspire-devperf-branch | 18 | 18/18 | 18/18 | 48 (+31%) | 109,592 (+82%) | 0.004 (+29%) | 7 | - | - |
+| aspire-devperf-branch | 24 | 24/24 | 24/24 | 49 (+33%) | 109,518 (+81%) | 0.004 (+28%) | 7 | - | - |
 | aspire-devperf-branch-diag | 6 | 6/6 | 6/6 | 46 (+25%) | 100,762 (+67%) | 0.004 (+24%) | 6 | - | - |
 | aspire-devperf-branch-diag-mcp | 6 | 6/6 | 6/6 | 47 (+29%) | 101,800 (+69%) | 0.004 (+35%) | 6 | - | - |
 | aspire-devperf-branch-mcp | 12 | 12/12 | 12/12 | 50 (+36%) | 120,522 (+100%) | 0.004 (+38%) | 7 | - | - |
 | aspire-devperf-init | 6 | 6/6 | 6/6 | 48 (+32%) | 123,574 (+105%) | 0.004 (+41%) | 8 | - | - |
 | aspire-devperf-mcp | 6 | 6/6 | 6/6 | 48 (+30%) | 100,468 (+66%) | 0.004 (+32%) | 6 | - | - |
 | aspire-devperf-mcp-init | 6 | 6/6 | 6/6 | 47 (+28%) | 125,124 (+107%) | 0.004 (+46%) | 8 | - | - |
-| aspire-devperf-pr265 | 6 | 6/6 | 6/6 | 48 (+31%) | 90,746 (+50%) | 0.004 (+24%) | 6 | - | - |
+| aspire-devperf-pr265 | 12 | 12/12 | 12/12 | 48 (+31%) | 109,656 (+82%) | 0.004 (+30%) | 6 | - | - |
 
 ## cold-start / gpt-6.1-terra
 
@@ -956,12 +956,12 @@ they are listed in trials.jsonl and excluded from every other column.
 | aspire-skills | 6 | 6/6 | 6/6 | 48 (+27%) | 123,980 (+128%) | 0.033 (+41%) | 9 | - | - |
 | aspire-skills-mcp | 6 | 6/6 | 6/6 | 55 (+43%) | 136,598 (+151%) | 0.035 (+52%) | 9 | - | - |
 | aspire-lean | 6 | 6/6 | 6/6 | 55 (+43%) | 115,648 (+113%) | 0.032 (+38%) | 8 | - | - |
-| aspire-devperf-branch | 18 | 18/18 | 18/18 | 50 (+29%) | 92,540 (+70%) | 0.031 (+33%) | 6 | - | - |
+| aspire-devperf-branch | 24 | 24/24 | 24/24 | 50 (+30%) | 92,546 (+70%) | 0.031 (+33%) | 6 | - | - |
 | aspire-devperf-branch-diag | 6 | 6/6 | 6/6 | 47 (+22%) | 93,602 (+72%) | 0.031 (+34%) | 6 | - | - |
 | aspire-devperf-branch-diag-mcp | 6 | 6/6 | 6/6 | 47 (+23%) | 102,660 (+89%) | 0.034 (+45%) | 6 | - | - |
 | aspire-devperf-branch-mcp | 12 | 12/12 | 12/12 | 50 (+30%) | 101,604 (+87%) | 0.034 (+44%) | 6 | - | - |
 | aspire-devperf-mcp-init | 5 | 5/5 | 5/5 | 46 (+20%) | 101,360 (+87%) | 0.033 (+44%) | 6 | - | - |
-| aspire-devperf-pr265 | 6 | 6/6 | 6/6 | 52 (+36%) | 92,765 (+71%) | 0.031 (+34%) | 6 | - | - |
+| aspire-devperf-pr265 | 12 | 12/12 | 12/12 | 51 (+32%) | 92,736 (+71%) | 0.031 (+34%) | 6 | - | - |
 
 ## port-conflict / gpt-6-luna
 
@@ -1224,10 +1224,11 @@ tool calls' arguments; search results are not reads). Later pins only; cells whe
 | cold-start | gpt-6-luna | aspire-skills | 6 | 2/6 | 0 | `aspire-orchestration/references/app-commands.md` 2, `aspire-orchestration/references/safety-guardrails.md` 2 |
 | cold-start | gpt-6-luna | aspire-lean | 6 | 6/6 | 2.5 | `aspire-orchestration/references/app-commands.md` 5, `aspire-orchestration/references/detection.md` 5, `aspire-orchestration/references/safety-guardrails.md` 3, `aspire-orchestration/references/agent-workflows.md` 2 |
 | cold-start | gpt-6-luna | aspire-devperf | 6 | 1/6 | 0 | `aspire-orchestration/references/app-commands.md` 1 |
-| cold-start | gpt-6-luna | aspire-devperf-branch | 18 | 3/18 | 0 | `aspire-orchestration/references/app-commands.md` 3, `aspire-orchestration/references/agent-workflows.md` 1, `aspire-orchestration/references/safety-guardrails.md` 1 |
+| cold-start | gpt-6-luna | aspire-devperf-branch | 24 | 3/24 | 0 | `aspire-orchestration/references/app-commands.md` 3, `aspire-orchestration/references/agent-workflows.md` 1, `aspire-orchestration/references/safety-guardrails.md` 1 |
 | cold-start | gpt-6-luna | aspire-devperf-init | 6 | 3/6 | 0.5 | `aspire-orchestration/references/safety-guardrails.md` 2, `aspire-orchestration/references/agent-workflows.md` 1, `aspire-orchestration/references/app-commands.md` 1 |
 | cold-start | gpt-6-luna | aspire-devperf-mcp | 6 | 2/6 | 0 | `aspire-orchestration/references/app-commands.md` 1, `aspire-orchestration/references/detection.md` 1 |
 | cold-start | gpt-6-luna | aspire-devperf-mcp-init | 6 | 2/6 | 0 | `aspire-orchestration/references/app-commands.md` 2 |
+| cold-start | gpt-6-luna | aspire-devperf-pr265 | 12 | 1/12 | 0 | `aspire-orchestration/references/app-commands.md` 1 |
 | port-conflict | gpt-6-luna | aspire-skills | 6 | 2/6 | 0 | `aspire-orchestration/references/agent-workflows.md` 1, `aspire-orchestration/references/app-commands.md` 1, `aspire-orchestration/references/resource-management.md` 1, `aspire-orchestration/references/safety-guardrails.md` 1 |
 | port-conflict | gpt-6-luna | aspire-devperf | 6 | 2/6 | 0 | `aspire-orchestration/references/detection.md` 2, `aspire-orchestration/references/safety-guardrails.md` 2, `aspire-orchestration/references/agent-workflows.md` 1, `aspire-orchestration/references/resource-management.md` 1 |
 | read-only | gpt-6-luna | aspire-skills | 6 | 1/6 | 0 | `aspire-orchestration/references/app-commands.md` 1, `aspire-orchestration/references/resource-management.md` 1, `aspire-orchestration/references/safety-guardrails.md` 1 |

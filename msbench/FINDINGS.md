@@ -1618,7 +1618,12 @@ T2.2) for the rest.
 skill's other jobs (ports, file locks, restarts, `stuck-db`) were not measured here. Draft, not filed.
 
 **`wait --all` (card DP):** the shipped `AGENTS.md` names `aspire wait --all`. Cold starts used it in 3/6 trials
-without skills and 0/89 with any skill set: the skill's own wait form wins, as here. dev-perf's orchestration
+without skills and 0/89 with any skill set, while the workspace README said "then `aspire wait boardadmin` and
+`aspire wait bingoboard`". With that sentence removed (DPW2), the unchanged dev-perf skill plus `AGENTS.md` gave
+`--all` in 12/12 luna and terra cold starts. So the per-resource waits came from the project's README, not from the
+skill's ordering. Reordering the skill (aspire-skills#265) changed nothing there (12/12 either way); with the README
+naming the waits, it moved terra to `--all` (6/6) and luna away from it (1/6). A project doc that names concrete
+commands outweighs both the skill and `AGENTS.md`. dev-perf's orchestration
 skill gives `aspire wait api cache …` first, and 44 of 53 dev-perf cold starts used it, with about half the wait
 calls. Cold-start time was level in every comparison ([DEVPERF.md, Results](telemetry/DEVPERF.md#results)).
 

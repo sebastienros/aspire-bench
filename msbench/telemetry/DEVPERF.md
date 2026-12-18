@@ -253,7 +253,7 @@ so the pin's pooled control is 4/12.
   - The skill it loads is `aspire-monitoring`, whose description now claims "slow or failing requests" (32 of 36 diagnosis trials of `aspire-devperf` and the branch arm). It is not the fast path. With it the agent reached the duration filter in 3/18 trials, against 12/18 with `aspire-diagnose`.
 - **`AGENTS.md` meets the skills.**
   - Its "When it is slow" line is followed (11–12 of 18), but time does not follow (F33 replicated on the shipped file).
-  - Its `aspire wait --all` was used in 3/6 cold starts without skills and in **0 of 89 with any skill set**.
+  - Its `aspire wait --all` was used in 3/6 cold starts without skills and in **0 of 89 with any skill set**. The workspace README then named per-resource waits; with that sentence removed, 12/12 control cold starts used `--all` (DPW2).
   - dev-perf's orchestration skill gives `aspire wait api cache …` first; 44 of 53 dev-perf cold starts used it, with about half the wait calls of v0.0.6 (13 against 24 per 12 trials).
   - Cold-start time was level whatever the wait form (F21: the time is the AppHost's own start-up).
 - **`port-conflict` is F55, unchanged in the dev build.** All five failing dev-perf trials, and two of the three failing
@@ -448,3 +448,27 @@ and `dpw2-terra`: 24 trials. Both cells were gated again on the new suite.
 - `-pr265` uses `--all` in ≥ 5/6 on both models.
 - The control keeps the named-resources form, as its skill leads with it.
 - Time is level on both models.
+
+#### DPW2 results
+
+Rounds `dpw2` and `dpw2-terra`, 2026-12-18; tables in [results/dp.md §7](results/dp.md).
+- **Data:** 24 of 24 graded, all passed.
+- **Digests:** all match their arm.
+- **Oracle gate:** `dpw2-gate` 2/2.
+
+| Model | Arm | `--all` | wait calls (median) | Median s | Tokens |
+|---|---|---:|---:|---:|---:|
+| luna | branch (control) | **6/6** | 1 | 51 | 101,530 |
+| luna | #265 | 6/6 | 1 | 48 | 112,160 |
+| terra | branch (control) | **6/6** | 1 | 50 | 92,556 |
+| terra | #265 | 6/6 | 1 | 49 | 92,716 |
+
+- **W1 holds and W2 holds**: time 0.95× (CI 0.86–1.09) and 0.98× (CI 0.91–1.12). But the control also used `--all` in 12 of 12
+  trials, so **#265 makes no measurable difference once the README stops naming the resources.** Every control trial
+  loaded the unchanged `aspire-orchestration`, read the README, and ran `aspire wait --all --apphost apphost.cs`.
+- **The prediction that the control would keep naming resources was wrong.** So was the mechanism written for DP, that agents
+  take the first form a skill shows. The named waits in DP, DPD and DPW came from the workspace README, which spelled out
+  `aspire wait boardadmin` and `aspire wait bingoboard`. The "0 of 89 cold starts used `--all`" above was measured with that README.
+- **For the PR:** #265 is harmless (level time, tokens and passes) and makes the skill agree with `AGENTS.md`. On this
+  fixture it changes behavior only where a project doc lists the resources, and there it moved terra to `--all` and
+  luna away from it (DPW).

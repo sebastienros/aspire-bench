@@ -932,14 +932,14 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-cli | 6/6 | 45 | - | - | 80,968 | 666 | 0.003 | 6 | - | 0 | 9,223 |
 | aspire-cli-init | 6/6 | 45 | - | - | 64,488 | 686 | 0.003 | 7 | - | 0 | 14,886 |
 | aspire-devperf | 6/6 | 49 | - | - | 113,826 | 860 | 0.004 | 8 | aspire-orchestrationx6 | 0 | 9,246 |
-| aspire-devperf-branch | 18/18 | 48 | - | - | 109,592 | 750 | 0.004 | 7 | aspire-orchestrationx18 | 0 | 14,878 |
+| aspire-devperf-branch | 24/24 | 49 | - | - | 109,518 | 750 | 0.004 | 7 | aspire-orchestrationx24 | 0 | 10,732 |
 | aspire-devperf-branch-diag | 6/6 | 46 | - | - | 100,762 | 630 | 0.004 | 6 | aspire-orchestrationx6 | 0 | 8,908 |
 | aspire-devperf-branch-diag-mcp | 6/6 | 47 | - | - | 101,800 | 722 | 0.004 | 6 | aspire-orchestrationx6 | 1 | 9,462 |
 | aspire-devperf-branch-mcp | 12/12 | 50 | - | - | 120,522 | 654 | 0.004 | 7 | aspire-orchestrationx12 | 1 | 9,572 |
 | aspire-devperf-init | 6/6 | 48 | - | - | 123,574 | 772 | 0.004 | 8 | aspire-orchestrationx6 | 0 | 26,674 |
 | aspire-devperf-mcp | 6/6 | 48 | - | - | 100,468 | 622 | 0.004 | 6 | aspire-orchestrationx6 | 1 | 9,750 |
 | aspire-devperf-mcp-init | 6/6 | 47 | - | - | 125,124 | 785 | 0.004 | 8 | aspire-orchestrationx6 | 1 | 21,048 |
-| aspire-devperf-pr265 | 6/6 | 48 | - | - | 90,746 | 774 | 0.004 | 6 | aspire-orchestrationx6 | 0 | 9,671 |
+| aspire-devperf-pr265 | 12/12 | 48 | - | - | 109,656 | 774 | 0.004 | 6 | aspire-orchestrationx12 | 0 | 10,948 |
 | aspire-lean | 6/6 | 51 | - | - | 156,698 | 982 | 0.006 | 10 | aspire-orchestrationx6 | 0 | 93,396 |
 | aspire-skills | 6/6 | 56 | - | - | 152,884 | 982 | 0.005 | 10 | aspirex2, aspire-orchestrationx6 | 0 | 13,877 |
 | aspire-skills-mcp | 6/6 | 49 | - | - | 167,288 | 784 | 0.005 | 9 | aspirex6, aspire-orchestrationx6 | 1 | 12,721 |
@@ -950,12 +950,12 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | aspire-cli | 6/6 | 52 | - | - | 71,336 | 458 | 0.021 | 8 | - | 0 | 10,029 |
-| aspire-devperf-branch | 18/18 | 50 | - | - | 92,540 | 272 | 0.031 | 6 | aspire-orchestrationx18 | 0 | 20,698 |
+| aspire-devperf-branch | 24/24 | 50 | - | - | 92,546 | 272 | 0.031 | 6 | aspire-orchestrationx24 | 0 | 20,698 |
 | aspire-devperf-branch-diag | 6/6 | 47 | - | - | 93,602 | 274 | 0.031 | 6 | aspire-orchestrationx6 | 0 | 20,698 |
 | aspire-devperf-branch-diag-mcp | 6/6 | 47 | - | - | 102,660 | 268 | 0.034 | 6 | aspire-orchestrationx6 | 0 | 20,698 |
 | aspire-devperf-branch-mcp | 12/12 | 50 | - | - | 101,604 | 268 | 0.034 | 6 | aspire-orchestrationx12 | 0 | 20,698 |
 | aspire-devperf-mcp-init | 5/5 | 46 | - | - | 101,360 | 264 | 0.033 | 6 | aspire-orchestrationx5 | 0 | 20,698 |
-| aspire-devperf-pr265 | 6/6 | 52 | - | - | 92,765 | 273 | 0.031 | 6 | aspire-orchestrationx6 | 0 | 22,035 |
+| aspire-devperf-pr265 | 12/12 | 51 | - | - | 92,736 | 273 | 0.031 | 6 | aspire-orchestrationx12 | 0 | 22,012 |
 | aspire-lean | 6/6 | 55 | - | - | 115,648 | 420 | 0.032 | 8 | aspire-orchestrationx6 | 0 | 10,355 |
 | aspire-skills | 6/6 | 48 | - | - | 123,980 | 518 | 0.033 | 9 | aspire-orchestrationx6 | 0 | 10,321 |
 | aspire-skills-mcp | 6/6 | 55 | - | - | 136,598 | 486 | 0.035 | 9 | aspire-orchestrationx6 | 0 | 10,151 |
