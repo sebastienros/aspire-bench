@@ -434,3 +434,19 @@ Expected tree digests: branch `sha256:ac3727f8fac375fc5fcfe78b6e033d18ffdb38ef88
 | `aspire-devperf-branch-diag` | gpt-6.1-terra | 24 | 24 | 0 | 0 |
 | `aspire-devperf-branch-diag-mcp` | gpt-6-luna | 24 | 24 | 0 | 0 |
 | `aspire-devperf-branch-diag-mcp` | gpt-6.1-terra | 24 | 24 | 0 | 0 |
+
+## 6. DPW: `aspire wait --all` first (aspire-skills#265, rounds `dpw`, `dpw-terra`)
+
+Rules W1–W2 in [DEVPERF.md](../DEVPERF.md#dpw-aspire-wait---all-first-in-aspire-orchestration-aspire-skills265). Wait forms count trials that ran at least one such call; `calls` is the median number of `aspire wait` calls.
+
+| Model | Arm | n | Pass | Median s | Median input tok | `--all` | several names | one name only | calls (med) | Digest ok |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| gpt-6-luna | `aspire-devperf-branch` | 6 | 6/6 | 48 | 105,828 | 0/6 | 6/6 | 0/6 | 1 | 6/6 |
+| gpt-6-luna | `aspire-devperf-pr265` | 6 | 6/6 | 48 | 90,746 | 1/6 | 1/6 | 4/6 | 2 | 6/6 |
+| gpt-6.1-terra | `aspire-devperf-branch` | 6 | 6/6 | 50 | 92,545 | 0/6 | 6/6 | 0/6 | 1 | 6/6 |
+| gpt-6.1-terra | `aspire-devperf-pr265` | 6 | 6/6 | 52 | 92,765 | 6/6 | 0/6 | 0/6 | 1 | 6/6 |
+
+| Comparison | Model | Pass A / B | Time A÷B | p | 90 % CI | Tokens A÷B | p |
+|---|---|---|---:|---:|---|---:|---:|
+| W2 `aspire-devperf-pr265` ÷ `aspire-devperf-branch` | gpt-6-luna | 6/6 vs 6/6 | 0.99 | 0.937 | 0.93–1.10 | 0.86 | 0.818 |
+| W2 `aspire-devperf-pr265` ÷ `aspire-devperf-branch` | gpt-6.1-terra | 6/6 vs 6/6 | 1.04 | 0.258 | 0.98–1.17 | 1.00 | 0.065 |

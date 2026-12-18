@@ -402,4 +402,30 @@ byte-identical):
 
 ### DPW results
 
-Pending.
+Rounds `dpw` (luna) and `dpw-terra`, 2026-12-18; tables in [results/dp.md §6](results/dp.md).
+- **Data:** 24 of 24 graded, all passed.
+- **Digests:** every trial's skills tree matches its arm.
+- **Oracle gate:** `dpw-gate` 1/1.
+
+| Model | Arm | `--all` | several names in one call | one name per call only | wait calls (median) | Median s | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|
+| luna | branch (control) | 0/6 | 6/6 | 0/6 | 1 | 48 | 105,828 |
+| luna | #265 | 1/6 | 1/6 | 4/6 | 2 | 48 | 90,746 |
+| terra | branch (control) | 0/6 | 6/6 | 0/6 | 1 | 50 | 92,545 |
+| terra | #265 | **6/6** | 0/6 | 0/6 | 1 | 52 | 92,765 |
+
+- **W1 adoption: holds on terra (6/6), fails on luna (1/6).** All six luna trials loaded the #265 `aspire-orchestration`
+  and then read the workspace `README.md`. That file says "Start with `aspire start … --isolated`, then
+  `aspire wait boardadmin` and `aspire wait bingoboard`". Four luna trials ran exactly those two waits.
+  - With the control's skill, luna used the combined form (`aspire wait boardadmin bingoboard`) in 6/6, despite the README.
+  - #265's "name resources only when the task needs just those" seems to have let luna treat the README's list as the
+    task's subset.
+  - The README is the same for both arms. A repository whose own docs name per-resource waits will keep getting
+    them from the cheapest model.
+- **W2 guard: holds.** Time ratios 0.99 (CI 0.93–1.10) on luna and 1.04 (CI 0.98–1.17) on terra; tokens 0.86 and 1.00;
+  no pass lost.
+- **Verdict by the rule: not "merge"**, because W1 fails on luna. The change is harmless (W2), it makes the strong model
+  follow `--all`, and it aligns the skill with `AGENTS.md`. It does not override a README that names the waits. The
+  time prediction held; the adoption prediction (5–6/6 on both models) did not.
+- **What would settle luna:** say in the skill that `--all` applies even when the project's docs list resources one
+  by one; or run luna on a README that gives only the start command.
