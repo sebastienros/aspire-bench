@@ -486,6 +486,8 @@ matrices.devperf2 = [
         ["aspire-devperf-branch-diag", "aspire-devperf-branch-diag-mcp"].map(arm => [scenario, arm])),
     ["stuck-db", "aspire-devperf-branch"], ["stuck-db", "aspire-devperf-branch-diag"],
 ];
+// DPW (aspire-skills#265): devperf2 plus cold-start on the PR head; its control is cold-start/aspire-devperf-branch.
+matrices.devperf3 = [...matrices.devperf2, ["cold-start", "aspire-devperf-pr265"]];
 
 export const arms = {
     "raw": { kind: "raw", skills: "none", mcp: false },
@@ -616,6 +618,10 @@ export const arms = {
         pluginCommit: "7669d87a2b35d1469aed2568fc983036631cd84e", pluginAdd: "new", mcp: false, evidence: "plugin" },
     "aspire-devperf-branch-diag-mcp": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
         pluginCommit: "7669d87a2b35d1469aed2568fc983036631cd84e", pluginAdd: "new", mcp: true, evidence: "plugin" },
+    // DPW run (DEVPERF.md): microsoft/aspire-skills#265 (dev-perf + aspire-orchestration leading with
+    // `aspire wait --all` after a start), delivered as the branch arms are, pinned to the PR head.
+    "aspire-devperf-pr265": { kind: "aspire", skills: "plugin-branch", pluginRef: "sebros/orchestration-wait-all-first",
+        pluginCommit: "2e40898b9f020a1e6fe724df358d63eae3de6509", mcp: false, evidence: "plugin" },
 };
 // Phase 3 audit (PLAN §7, ruling 1): per audited skill, `skill-only` = aspire-skill-<short> (that shipped skill
 // alone, set skill-<short>) and `bundle-minus` = aspire-skills-no<short> (v0.0.6 without it, set no<short>), each
@@ -654,7 +660,7 @@ const onlyIn = {
 for (const short of auditedSkills) onlyIn[`aspire-skill-${short}`] = onlyIn[`aspire-skills-no${short}`] = [];
 for (const arm of ["aspire-devperf", "aspire-devperf-mcp", "aspire-devperf-diag", "aspire-cli-init", "aspire-devperf-init",
     "aspire-devperf-mcp-init", "aspire-devperf-branch", "aspire-devperf-branch-mcp", "aspire-devperf-branch-diag",
-    "aspire-devperf-branch-diag-mcp"]) onlyIn[arm] = [];
+    "aspire-devperf-branch-diag-mcp", "aspire-devperf-pr265"]) onlyIn[arm] = [];
 onlyIn["aspire-skills-noaspireify"] = ["slow-sql"]; // T3.2 guard (slow-redis lists it in its arms)
 onlyIn["aspire-skills-noorchestration"] = ["slow-sql"]; // T3.1 guard (slow-redis lists it in its arms)
 

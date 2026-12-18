@@ -371,3 +371,35 @@ other 4 (terra `slow-sql` on both arms, and terra `read-only` and `slow-redis` w
 - `aspire-diagnose` is the suite's version, with the Redis port-probe recipe of 2026-11-20. It names PostgreSQL and
   Redis only in its dependency step.
 - Authoring scenarios are not measured.
+
+## DPW: `aspire wait --all` first in `aspire-orchestration` (aspire-skills#265)
+
+Opened 2026-12-18 (user request). In DP and DPD, none of 89 cold starts with any skill set used `aspire wait --all`. The
+dev-perf skills offered it last, behind a condition, and agents followed the skill over `AGENTS.md`.
+[microsoft/aspire-skills#265](https://github.com/microsoft/aspire-skills/pull/265) reorders the guidance: `--all` after
+a start, and named resources only when the task needs just those.
+
+**Arms** (same CLI pin and suite `03301964`, matrix `devperf3` = `devperf2` + one cell; every earlier task regenerated
+byte-identical):
+- `aspire-devperf-branch`: the control, as in DP and DPD.
+- `aspire-devperf-pr265`: the same delivery (`agent init --skills aspire`, then the clone and copy), from branch
+  `sebros/orchestration-wait-all-first`, build refused unless HEAD is `2e40898b`. Only `aspire-orchestration/SKILL.md`
+  and `references/agent-workflows.md` differ from `7669d87a`. Expected tree digest:
+  `sha256:1495d952e96ea5e029e29ac6d629f766f42d2d753f294fb88b901bd286fb5e31`.
+
+**Cells:** `cold-start` on both arms, luna (round `dpw`) and terra (round `dpw-terra`), 6 trials each: 24 trials.
+
+### Decision rules (written 2026-12-18, before any `dpw` trial)
+
+- **W1, adoption:** `aspire wait --all` used in ≥ 4 of 6 `-pr265` trials on each model, against the control's count.
+- **W2, guard:** time `-pr265` ÷ control < 1.20 on each model, with no pass lost. DP's thresholds apply.
+- **Verdict:** "merge" if W1 and W2 hold on both models.
+
+### Predictions
+
+- W1: `--all` in 5–6 of 6 on both models; the control stays at 0. Wait calls drop to about one per trial (control about two).
+- W2: time level (0.90–1.10×), because cold-start time is the AppHost's own start-up (F21). Tokens level.
+
+### DPW results
+
+Pending.
