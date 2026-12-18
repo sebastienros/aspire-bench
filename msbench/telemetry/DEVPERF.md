@@ -429,3 +429,22 @@ Rounds `dpw` (luna) and `dpw-terra`, 2026-12-18; tables in [results/dp.md §6](r
   time prediction held; the adoption prediction (5–6/6 on both models) did not.
 - **What would settle luna:** say in the skill that `--all` applies even when the project's docs list resources one
   by one; or run luna on a README that gives only the start command.
+
+### DPW2: the same cells with a README that gives only the start command
+
+Opened 2026-12-18 (user decision: remove the per-resource waits from the README rather than add a tie-breaker to the skill).
+- **The change:** `common/aspire-overlay/README.md` now says only "Start with `aspire start --apphost apphost.cs
+  --non-interactive --isolated`." The sentence "then `aspire wait boardadmin` and `aspire wait bingoboard`" is gone.
+- **The re-pin:** `track/` was re-pinned with `tools/track.sh repin --matrix devperf3`, giving suite `08c4cd8`, tasks `42c1745`,
+  dataset `ed5b473`. Against suite `03301964`, only `PIN.json` and this README differ.
+- **Reach:** every `track/` Aspire task's workspace changes. Earlier rounds keep their own pins.
+
+**Cells:** the same as DPW. `cold-start` × (`aspire-devperf-branch`, `aspire-devperf-pr265`) × (luna, terra) × 6, in rounds `dpw2`
+and `dpw2-terra`: 24 trials. Both cells were gated again on the new suite.
+
+**Rules:** W1 and W2 as written for DPW, judged on `dpw2` alone.
+
+**Predictions:**
+- `-pr265` uses `--all` in ≥ 5/6 on both models.
+- The control keeps the named-resources form, as its skill leads with it.
+- Time is level on both models.
