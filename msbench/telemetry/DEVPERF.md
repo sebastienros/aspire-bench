@@ -137,9 +137,9 @@ scenarios (`adoption`, `add-dependency`, `migration`) use the vendored-package t
 re-pin does not cover yet; they are a second step (Aspireify and migration changes are therefore not measured
 in this round).
 
-Models and n: luna × 6 in every cell of both runs; terra × 6 in the diagnosis and cold-start cells of the main
-arms (`raw`, `aspire-cli`, `aspire-skills-mcp`, `aspire-lean`, `aspire-devperf-mcp`, `aspire-devperf-mcp-init`)
-of both runs. Oracle gates first, round `dp-gate`: every `dp` cell must fail before and pass after its reference
+Models and n: luna × 6 in every cell of both runs (rounds `dp`, `dpc`); terra × 6 (rounds `dp-terra`, `dpc-terra`)
+in the diagnosis and cold-start cells of `raw`, `aspire-cli`, `aspire-skills`, `aspire-skills-mcp`, `aspire-lean`
+(both runs) and `aspire-devperf-branch`, `aspire-devperf-branch-mcp`, `aspire-devperf-mcp-init` (`dp`). Oracle gates first, round `dp-gate`: every `dp` cell must fail before and pass after its reference
 repair.
 
 ## Decision rules (written 2026-12-17, before any `dp` or `dpc` trial)
