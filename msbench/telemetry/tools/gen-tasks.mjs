@@ -430,14 +430,16 @@ function pluginBranch(dockerfile) {
     const anchor = '    if [ "$SKILLS" = "plugin" ]; then \\\n';
     const arg = "ARG PLUGIN_REF=v0.0.6\n";
     if (!dockerfile.includes(anchor) || !dockerfile.includes(arg)) throw new Error("template's plugin block moved");
-    return dockerfile.replace(arg, arg + "ARG PLUGIN_COMMIT=\n").replace(anchor, `    if [ "$SKILLS" = "plugin-branch" ]; then \\
+    return dockerfile.replace(arg, arg + "ARG PLUGIN_COMMIT=\nARG COPILOT_INSTALLER=1.0.99-0\n").replace(anchor, `    if [ "$SKILLS" = "plugin-branch" ]; then \\
         git clone -q --branch "$PLUGIN_REF" https://github.com/microsoft/aspire-skills.git /opt/aspire-skills \\
         && test "$(git -C /opt/aspire-skills rev-parse HEAD)" = "$PLUGIN_COMMIT" \\
         && cd /app && aspire agent init --non-interactive --nologo --agents copilot --skills aspire \\
             --scope project --mcp=false \\
         && jq --arg ref "$PLUGIN_REF" '.extraKnownMarketplaces["aspire-skills"].source.ref = $ref' \\
             .github/copilot/settings.json > /tmp/settings.json && mv /tmp/settings.json .github/copilot/settings.json \\
-        && mkdir -p /opt/agent-skills && cp -R /opt/aspire-skills/skills/. /opt/agent-skills/ && ls /opt/agent-skills; \\
+        && npx -y "@github/copilot@$COPILOT_INSTALLER" plugin marketplace add /opt/aspire-skills \\
+        && npx -y "@github/copilot@$COPILOT_INSTALLER" plugin install aspire@aspire-skills \\
+        && npx -y "@github/copilot@$COPILOT_INSTALLER" plugin list && cat /root/.copilot/settings.json; \\
     elif [ "$SKILLS" = "plugin" ]; then \\
 `);
 }
@@ -453,6 +455,8 @@ export const pluginEvidence = `{
     r="$(dirname "$g")"; u="$(git -C "$r" remote get-url origin 2>/dev/null)"
     case "$u" in *aspire-skills*) echo "$r origin=$u commit:$(git -C "$r" rev-parse HEAD) branch=$(git -C "$r" rev-parse --abbrev-ref HEAD)";; esac
   done
+  echo "== /root/.copilot/settings.json"; cat /root/.copilot/settings.json
+  echo "== skill loads in the runner's Copilot log (skillSource)"; grep -ohE '"skillSource":"[a-z]+"|"skillName":"[a-z-]+"' /output/copilot-cli.log /root/.copilot/logs/* 2>/dev/null | sort | uniq -c
   echo "== copilot state"; for h in /root /home/*; do [ -d "$h/.copilot" ] && find "$h/.copilot" -maxdepth 3 -not -path '*/logs/*' | LC_ALL=C sort; done
   echo "== copilot log lines on plugins"; grep -rhiE 'plugin|marketplace' /root/.copilot/logs /home/*/.copilot/logs 2>/dev/null | tail -200
 } >/logs/verifier/plugin-evidence.txt 2>&1 || true
@@ -586,10 +590,12 @@ export const arms = {
     // aspire-skills plugin (and writes AGENTS.md), with the marketplace source pinned to the dev-perf branch. The
     // verifier records what the session actually installed (/logs/verifier/plugin-evidence.txt) before grading.
     // The MSBench Copilot runner (copilot-cli-eval-driver) never installs a plugin declared in
-    // .github/copilot/settings.json (probe dpprobe, 4 of 4 trials on Copilot CLI 1.0.99 and 1.0.125-2); it delivers
-    // skills through the task's skills_dir. So the image also clones the plugin's repository at the branch, refuses any
-    // commit but PLUGIN_COMMIT, and hands its skills/ folder unmodified (evals included) to skills_dir only, the
-    // user-level place an installed plugin's skills live; nothing is copied into the workspace.
+    // .github/copilot/settings.json (probe dpprobe, 4 of 4 trials on Copilot CLI 1.0.99 and 1.0.125-2), and every
+    // skill load the program recorded came from the workspace ("skillSource":"project"), never from skills_dir
+    // (dpprobe2: skills only in skills_dir, none loaded). So the image clones the plugin's repository at the branch,
+    // refuses any commit but PLUGIN_COMMIT, and installs the plugin from that checkout with Copilot CLI's own installer
+    // (`copilot plugin marketplace add` + `copilot plugin install`, the runner's CLI version) at user scope in /root,
+    // where the runner's Copilot keeps its state. No skills_dir, nothing copied into the workspace.
     "aspire-devperf-plugin": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
         pluginCommit: "7669d87a2b35d1469aed2568fc983036631cd84e", mcp: false, evidence: "plugin" },
     "aspire-devperf-plugin-mcp": { kind: "aspire", skills: "plugin-branch", pluginRef: "dev-perf",
@@ -702,7 +708,7 @@ memory_mb = 8192
 storage_mb = 20480
 workdir = "/app"
 network_mode = "public"
-${(skills === "none" || skills === "plugin") && !mount ? "" : 'skills_dir = "/opt/agent-skills"\n'}
+${(skills === "none" || skills === "plugin" || skills === "plugin-branch") && !mount ? "" : 'skills_dir = "/opt/agent-skills"\n'}
 [environment.healthcheck]
 command = "test -f /opt/benchmark/ready && docker info >/dev/null"
 retries = 400
