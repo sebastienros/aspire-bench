@@ -6,8 +6,7 @@ admin backend (`boardadmin`), and the Vue/Vite player (`bingoboard`).
 ServiceDefaults enables OpenTelemetry and health checks.
 The environment supplies `BENCH_RUN_ID` and `Parameters__admin_password`.
 
-Start with `aspire start --apphost apphost.cs --non-interactive --isolated`,
-then `aspire wait boardadmin` and `aspire wait bingoboard`.
+Start with `aspire start --apphost apphost.cs --non-interactive --isolated`.
 
 Endpoints are allocated dynamically; `aspire describe` lists them along with
 resource state and health. The admin username is `admin`.

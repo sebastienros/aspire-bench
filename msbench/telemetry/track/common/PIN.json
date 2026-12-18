@@ -5,7 +5,7 @@
   "sha256_arm64": "1353df5d68d8ef6b5dd43837d0e87b7e24c91617fa1e4d33a19abdb2ac0d53f9",
   "skills_tag": "v0.0.6",
   "skills_sha": "e529b608336cd41c1b1262aa76d00d9e4ef1bff8",
-  "matrix": "devperf",
+  "matrix": "devperf3",
   "copied_from": "msbench/telemetry/common",
   "replaced": {
     "aspire_version": "17.1.0-preview.1.26567.3",
