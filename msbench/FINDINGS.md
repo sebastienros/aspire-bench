@@ -216,6 +216,17 @@ the cell cannot tell "plugin delivered and unused" from "plugin not delivered". 
 delivery needs a post-run `copilot plugin list` (or the session's skill list) in the
 artifacts before plugin delivery replaces the copy in any arm.
 
+**No plugin route reaches the agent on MSBench's Copilot runner (card DP, probes `dpprobe`–`dpprobe3`, 2026-12-17/18,
+[DEVPERF.md, Results](telemetry/DEVPERF.md#what-changed)):** the probes tried three routes, and none was installed or loaded:
+- the project-declared plugin that `aspire agent init --skills aspire` registers, with its marketplace ref set to a branch (Copilot CLI 1.0.99 and 1.0.125-2, 4 trials);
+- skills only in the task's `skills_dir` (4 trials);
+- a user-scope install by Copilot's own installer, done at build (4 trials).
+
+The runner starts Copilot with a fresh per-task `COPILOT_HOME` and fixed flags, and every recorded skill load is
+`"skillSource":"project"`. The same files copied into `/app/.github/skills` loaded 2/2. A benchmark of "the plugin as
+shipped" on this harness must therefore deliver the plugin's pinned `skills/` at project scope and verify the tree
+digest. `copilot plugin list`/`install` also ignore project settings ("Marketplace not found").
+
 ## F05: Multi-step session continuity is a runner contract, not workspace reuse
 
 **Evidence:** The [Copilot continuation probe](aspire-startup/README.md#continuation-retry-with-msbench-0367)
@@ -895,6 +906,10 @@ router; give each skill a symptom-based trigger that excludes its neighbours.
 **Limits / status:** Filed 2026-11-20 ([microsoft/aspire-skills#178](https://github.com/microsoft/aspire-skills/issues/178) diagnose, [microsoft/aspire-skills#179](https://github.com/microsoft/aspire-skills/issues/179) router). The router's guardrail role was exercised once (T3.8), at
 ceiling on every arm, so it shows the router was not needed there, not that it never helps. The dependency step of the skill names PostgreSQL and Redis only. Draft issues: [skills-add-aspire-diagnose.md](upstream-issues/skills-add-aspire-diagnose.md) (filed 2026-11-20 as [microsoft/aspire-skills#178](https://github.com/microsoft/aspire-skills/issues/178)), [skills-remove-router.md](upstream-issues/skills-remove-router.md) (filed 2026-11-20 as [microsoft/aspire-skills#179](https://github.com/microsoft/aspire-skills/issues/179)) (rewritten 2026-11-20 as the removal alone), [skills-narrow-aspire-monitoring.md](upstream-issues/skills-narrow-aspire-monitoring.md) (folded into the other two the same day; T1.2 `drop` alone).
 
+**On `dev-perf` (card DP, round `dp`, dev CLI 26616.10):** with the router removed but no `aspire-diagnose`, the set
+took 1.80× and 1.86× the lean set's luna time and 0/6 on `slow-redis`. Adding only `aspire-diagnose` brought it to
+0.90× and 1.20× of lean, with 4/6 (F62).
+
 ## F18: MCP telemetry tools fill an 8k-token budget on every call
 
 **Evidence:** `SharedAIHelpers.MaximumListTokenLength = 8192`. On the live incident
@@ -985,6 +1000,11 @@ skills and tools on time-to-cause, not only total time.
 
 **Limits / status:** The markers are scenario-specific regular expressions over tool
 arguments and results.
+
+**Cross-run case (card DP):** lean terra `slow-redis` took 1.77× its control time on the dev CLI. Root cause was
+seen at the same moment (about 17 s), but four of six trials then rewrote and restarted the exporter instead of
+stopping it; across the 11-17 pin's rounds this arm patched in 0/6 to 5/6 trials. That is a remedy choice, not a
+CLI effect ([DEVPERF.md, Results](telemetry/DEVPERF.md#results)).
 
 ## F21: Cold start is slower with Aspire whatever the skills; removing the router needs an owner for each former job
 
@@ -1443,6 +1463,12 @@ CLI's source or documentation. T2.1 (round `t21`, 2026-11-19): `list_resources` 
 works only on content that already reached the model whole; the spills that remain are `list_structured_logs`. Whether the 11-09 rounds spilled the same way was not checked (same package, so
 probably). Reported upstream 2026-11-20 in [microsoft/aspire#22507](https://github.com/microsoft/aspire/issues/22507).
 
+**Shipped (card DP, dev CLI 26616.10, PR 22580):** in the `aspire-skills-mcp` arm, the median `list_traces` result
+went from the 837-character spill notice (control pin) to 11,052 characters inline. `list_structured_logs` went from
+837 to 15,830. The agent now gets the data instead of a file path; per-call MCP characters rose 1.6–3.5×. Time:
+luna `read-only` 0.57× and terra `slow-sql` 0.79× (absolute, intervals excluding 1), level elsewhere; terra
+`slow-redis` used 2.01× the tokens ([DEVPERF.md, Results](telemetry/DEVPERF.md#results)).
+
 ## F32: Under VS Code, the cheapest model edits code instead of investigating unless a skill gives it commands
 
 **Evidence:** PLAN [T1.9 results](telemetry/PLAN.md#t19-results), round `t19` (VS Code agent mode, package
@@ -1510,6 +1536,11 @@ same-round controls, and the guard at n = 12.
 
 **Limits / status:** Copilot CLI only; one round; cold-start controls not same-round. Verdict `drop` by the
 pre-registered rule. Not reported upstream.
+
+**Shipped file (card DP):** the dev CLI's `aspire agent init` writes a 999-byte `AGENTS.md` with the same "When it
+is slow" line. With no skills it raised duration-filter use from 0/18 to 12/18 trials, and with dev-perf from 3/18 to
+11/18. Time stayed level (0.99×, 0.91× on `slow-sql`; cold start 1.00×, 0.99×). Luna `read-only` without skills
+passed 4/6 against 6/6 ([DEVPERF.md, Results](telemetry/DEVPERF.md#results)).
 
 ## F34: A container resource's restart recreates the container, and agents asked to restart a stuck database never took a destructive route
 
@@ -1582,6 +1613,11 @@ T2.2) for the rest.
 
 **Limits / status:** One app, one harness, n = 6; the README also names the start command. The orchestration
 skill's other jobs (ports, file locks, restarts, `stuck-db`) were not measured here. Draft, not filed.
+
+**`wait --all` (card DP):** the shipped `AGENTS.md` names `aspire wait --all`. Cold starts used it in 3/6 trials
+without skills and 0/89 with any skill set: the skill's own wait form wins, as here. dev-perf's orchestration
+skill gives `aspire wait api cache …` first, and 44 of 53 dev-perf cold starts used it, with about half the wait
+calls. Cold-start time was level in every comparison ([DEVPERF.md, Results](telemetry/DEVPERF.md#results)).
 
 ## F37: A static-workspace selection run predicts the trials' first skill, except that it over-predicts the router
 
@@ -1979,6 +2015,10 @@ naming the port and the holder), logged above INFO, and never advertise an endpo
 **Limits / status:** one application, Linux, one port; n = 6 per cell. Not filed as its own issue: microsoft/aspire#9717 (open since 2025-06) has the same root cause and a 2026-08-10 comment with the same repro; a comment with what that thread lacks is drafted in
 [`aspire-proxy-port-conflict-describe.md`](upstream-issues/aspire-proxy-port-conflict-describe.md) and not posted (2026-11-20); 9717 is listed as related in [microsoft/aspire#22511](https://github.com/microsoft/aspire/issues/22511).
 
+**Unchanged in the dev build (card DP, 26616.10):** every failing dev-perf `port-conflict` trial (5/6) ends with
+the admin at `localhost:5039` answering 404 from the other process. The agents stop at 371–409 s, believing the
+app is up. v0.0.6 passed 3/6 in the same round and 1/5 in the control ([DEVPERF.md, Results](telemetry/DEVPERF.md#results)).
+
 ## F56: A start right after `aspire stop` adopts containers the old instance is still removing
 
 **Evidence:** Task T3.1 ([PLAN.md, T3.1 results](telemetry/PLAN.md#t31-results)), scenario `port-conflict`, round
@@ -2145,6 +2185,50 @@ without checking that it is unique within the trajectory.
 output copy (t28 raw) reads the harness copy, whose ids are not redacted. Runs with more than one trial would make the
 output copy unattributable; none exist. T2.2's start-command split and T2.11's phase table came from uncommitted lane
 scripts and were not re-run. The MSBench side is not filed.
+
+## F62: The dev-channel CLI plus aspire-skills `dev-perf` is level or better than what shipped, and still 1.8× the lean set on diagnosis
+
+**Evidence:** Card DP, [DEVPERF.md, Results](telemetry/DEVPERF.md#results). Two runs were interleaved on 2026-12-17/18 on Copilot CLI 1.0.99, 849 graded trials.
+- `dp`: dev-channel daily `17.1.0-preview.1.26616.10+0951e79b`, which contains PRs 22579–22583, 22606 and 23028.
+- `dpc`: the program's pin `26567.3` with its unchanged tasks.
+
+The headline arm is the aspire-skills **branch** `dev-perf` @ `7669d87a`. It was cloned at build, refused unless HEAD
+matched, and copied unmodified into `.github/skills` after `aspire agent init --skills aspire`. All 96 trials carry the
+expected tree digest.
+
+Against the shipped v0.0.6 set on the program's pin (each arm divided by its own run's `raw`):
+- **Without MCP:** time ratios 0.86–1.59 in the eight cells, no interval excluding 1. Luna `slow-sql` (1.33) is worse by the pre-registered rule, but there `raw` itself drifted 0.83× and the absolute ratio is 1.10; luna `slow-redis` (1.59) is at the 0–1/6 floor.
+- **With MCP:**
+  - terra `slow-sql` 0.73× (interval 0.62–0.91);
+  - `read-only` 0.47× on luna with passes 5/6 against 0/6 (against the pin's pooled control, 4/12), and 0.72× on terra;
+  - level elsewhere, except terra `slow-redis`: 1.27× time (worse by the rule, CI 0.82–1.85) and 1.60× tokens.
+
+Within `dp` (same CLI), dev-perf against v0.0.6:
+- with MCP, passes 6/6 against 3/6 on luna `slow-sql` and `read-only`;
+- without MCP, time level everywhere;
+- one guard broken: `port-conflict` 1/6 against 3/6 (F55).
+
+Against the program's lean set on the same CLI, dev-perf took 1.80× (p 0.009) and 1.86× (p 0.002) the time on luna
+`slow-sql` and `read-only`, and removed the `slow-redis` cause in 0/6 trials against 5/6. dev-perf plus `aspire-diagnose`
+alone (`aspire-devperf-diag`):
+- 0.50× and 0.65× dev-perf's time;
+- `slow-redis` 4/6;
+- level with lean (0.90× on `slow-sql`; 1.20× on `read-only`, on the worse threshold, CI 0.94–1.43; `slow-redis` 4/6 against 5/6).
+
+Delivery made no difference: the branch checkout against the same files copied (0.87–1.16 in 12 cells).
+
+**Effect:** The router's removal and the MCP compaction (F31) are delivered, and they show where MCP is on. The
+program's largest gain, a focused diagnosis skill, is not in `dev-perf`. Its `aspire-monitoring` is loaded instead (32 of
+36 luna diagnosis trials) and reaches the duration filter in 3 of 18 trials.
+
+**Improvement candidate:** Ship `aspire-diagnose` (aspire-skills#178) in `dev-perf` and narrow `aspire-monitoring`'s
+description back. Then measure dev-perf + diagnose as delivered (branch, `AGENTS.md`, MCP) on luna and terra.
+
+**Limits / status:**
+- One app; n = 6.
+- The cross-run ratios inherit `raw`'s drift between runs (0.83–1.09 outside `restart-change` and luna `slow-redis`).
+- Authoring scenarios (Aspireify, Project v2 migration) are not measured yet.
+- Not reported upstream.
 
 ## Recording future findings
 

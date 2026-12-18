@@ -85,6 +85,14 @@ def fmt(x, digits=2):
     return "–" if x is None else f"{x:.{digits}f}"
 
 
+def span(interval):
+    """A 90 % interval as text, starred when it excludes 1."""
+    if not interval:
+        return "–"
+    low, high = interval
+    return f"{low:.2f}–{high:.2f}" + (" *" if low > 1 or high < 1 else "")
+
+
 def compare(a, b, key, seed):
     va, vb = [t.get(key) or 0 for t in a], [t.get(key) or 0 for t in b]
     if not va or not vb or not statistics.median(vb):
@@ -156,6 +164,8 @@ def main():
                              f"{med(trials, 'cost_usd'):.3f} |")
             lines.append("")
     lines += ["## 2. Within `dp` (same CLI, same window)", "",
+              f"About {len(WITHIN) * 8} tests in this table: read a lone p < 0.05 with that in mind. `*` marks a 90 %",
+              "interval that excludes 1.", "",
               "| Comparison | Scenario | Model | Pass A / B | Time A÷B | p | 90 % CI | Tokens A÷B | p |",
               "|---|---|---|---|---:|---:|---|---:|---:|"]
     for label, a, b in WITHIN:
@@ -166,13 +176,28 @@ def main():
                     continue
                 time = compare(ta, tb, "agent_seconds", zlib.crc32(repr((label, scenario, model)).encode()))
                 tok = compare(ta, tb, "input_tokens", zlib.crc32(repr((label, scenario, model, 1)).encode()))
-                ci = f"{time[2][0]:.2f}–{time[2][1]:.2f}" if time and time[2] else "–"
+                ci = span(time and time[2])
                 lines.append(f"| {label} (`{a}` ÷ `{b}`) | {scenario} | {model} | {passes(ta)}/{len(ta)} vs "
                              f"{passes(tb)}/{len(tb)} | {fmt(time and time[0])} | {fmt(time and time[1], 3)} | {ci} | "
                              f"{fmt(tok and tok[0])} | {fmt(tok and tok[1], 3)} |")
     lines += ["", "## 3. Across runs (`× raw` in `dp` ÷ `× raw` in `dpc`)", "",
-              "| Comparison | Scenario | Model | Pass dp / dpc | Time | 90 % CI | Tokens | 90 % CI |",
-              "|---|---|---|---|---:|---|---:|---|"]
+              "The registered measure (Time, Tokens) divides each arm by its own run's `raw`, so it inherits `raw`'s own",
+              "drift between the runs. The noise-floor rows show that drift (`raw` in `dp` ÷ `raw` in `dpc`, absolute), and",
+              "`Abs time` gives each arm's absolute `dp` ÷ `dpc` median seconds (not pre-registered). `*` marks a 90 %",
+              "interval that excludes 1. Where both cells pass at most 1 of 6, times are times to a wrong answer: read the",
+              "pass counts only.", "",
+              "| Comparison | Scenario | Model | Pass dp / dpc | Time | 90 % CI | Tokens | 90 % CI | Abs time | 90 % CI |",
+              "|---|---|---|---|---:|---|---:|---|---:|---|"]
+    for scenario in SCENARIOS:
+        for model in models:
+            a, b = cells.get(("dp", scenario, model, "raw")), cells.get(("dpc", scenario, model, "raw"))
+            if not a or not b:
+                continue
+            time = compare(a, b, "agent_seconds", zlib.crc32(repr(("floor", scenario, model)).encode()))
+            tok = compare(a, b, "input_tokens", zlib.crc32(repr(("floor", scenario, model, 1)).encode()))
+            lines.append(f"| Noise floor: `raw` vs `raw`, absolute | {scenario} | {model} | {passes(a)}/{len(a)} vs "
+                         f"{passes(b)}/{len(b)} | {fmt(time and time[0])} | {span(time and time[2])} | "
+                         f"{fmt(tok and tok[0])} | {span(tok and tok[2])} | | |")
     for label, a, b in CROSS:
         for scenario in SCENARIOS:
             for model in models:
@@ -182,10 +207,11 @@ def main():
                     continue
                 time = cross(*parts, "agent_seconds", zlib.crc32(repr((label, scenario, model)).encode()))
                 tok = cross(*parts, "input_tokens", zlib.crc32(repr((label, scenario, model, 1)).encode()))
-                ci = lambda r: f"{r[1][0]:.2f}–{r[1][1]:.2f}" if r and r[1] else "–"
+                absolute = compare(parts[0], parts[2], "agent_seconds", zlib.crc32(repr(("abs", label, scenario, model)).encode()))
                 lines.append(f"| {label} (`{a}` vs `{b}`) | {scenario} | {model} | {passes(parts[0])}/{len(parts[0])} vs "
-                             f"{passes(parts[2])}/{len(parts[2])} | {fmt(time and time[0])} | {ci(time)} | "
-                             f"{fmt(tok and tok[0])} | {ci(tok)} |")
+                             f"{passes(parts[2])}/{len(parts[2])} | {fmt(time and time[0])} | {span(time and time[1])} | "
+                             f"{fmt(tok and tok[0])} | {span(tok and tok[1])} | {fmt(absolute and absolute[0])} | "
+                             f"{span(absolute and absolute[2])} |")
     lines += ["", "## 4. Branch-arm delivery evidence", "",
               f"Expected `/app/.github/skills` tree digest (dev-perf `7669d87a`, `evals/` included): `sha256:{EXPECTED_TREE}`.", "",
               "| Arm | Model | Trials | Digest matches | Other digest | No evidence file |", "|---|---|---:|---:|---:|---:|"]

@@ -14,6 +14,8 @@ and [PLAN.md](PLAN.md) for the proposed next work with a benchmark attached to e
 then [RESULTS.md](RESULTS.md) for what was found and
 [SKILLS-PROPOSAL.md](SKILLS-PROPOSAL.md) for the new, updated and removed skills.
 The two Aspire product patches are in [upstream/](upstream/).
+[DEVPERF.md](DEVPERF.md) (card DP, 2026-12-17) measures what landed: the dev-channel CLI and aspire-skills
+`dev-perf` against the program's pin ([results/dp.md](results/dp.md), FINDINGS F62).
 
 ## What is compared
 

@@ -234,11 +234,11 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| aspire-cli | 30/30 | 50 | - | - | 79,762 | 806 | 0.003 | 7 | - | 0 | 21,787 |
+| aspire-cli | 36/36 | 50 | - | - | 80,692 | 822 | 0.003 | 7 | - | 0 | 22,069 |
 | aspire-cli-agents | 6/6 | 53 | - | - | 71,086 | 694 | 0.003 | 6 | - | 0 | 32,104 |
 | aspire-cli-src | 6/6 | 51 | - | - | 73,766 | 764 | 0.003 | 8 | - | 0 | 22,010 |
 | aspire-cli-wait | 6/6 | 51 | - | - | 71,445 | 688 | 0.003 | 6 | - | 0 | 15,773 |
-| aspire-lean (tasks 1479041e) | 18/18 | 60 | - | - | 165,514 | 1,230 | 0.005 | 12 | aspire-orchestrationx18 | 0 | 71,326 |
+| aspire-lean (tasks 1479041e) | 24/24 | 57 | - | - | 153,902 | 1,218 | 0.005 | 12 | aspire-orchestrationx24 | 0 | 66,035 |
 | aspire-lean (tasks 916a57ce) | 6/6 | 63 | - | - | 153,198 | 1,216 | 0.005 | 12 | aspire-orchestrationx6 | 0 | 73,676 |
 | aspire-lean-agents | 6/6 | 53 | - | - | 133,974 | 972 | 0.005 | 10 | aspire-orchestrationx6 | 0 | 54,357 |
 | aspire-lean-agents-v2 | 6/6 | 58 | - | - | 180,892 | 1,164 | 0.006 | 11 | aspire-orchestrationx6 | 0 | 60,088 |
@@ -249,22 +249,22 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-lean-start | 12/12 | 52 | - | - | 117,044 | 811 | 0.003 | 10 | aspire-startx12 | 0 | 29,794 |
 | aspire-lean-start-wait | 6/6 | 52 | - | - | 84,124 | 680 | 0.003 | 8 | aspire-startx6 | 0 | 7,194 |
 | aspire-skill-orchestration | 6/6 | 65 | - | - | 183,098 | 1,458 | 0.006 | 12 | aspire-orchestrationx6 | 0 | 60,586 |
-| aspire-skills | 18/18 | 61 | - | - | 166,896 | 1,204 | 0.005 | 10 | aspirex11, aspire-orchestrationx18 | 0 | 27,143 |
+| aspire-skills | 24/24 | 60 | - | - | 156,483 | 1,008 | 0.005 | 10 | aspirex12, aspire-orchestrationx22 | 0 | 22,915 |
 | aspire-skills-agents | 6/6 | 52 | - | - | 158,850 | 743 | 0.005 | 9 | aspirex6, aspire-orchestrationx6 | 0 | 32,451 |
-| aspire-skills-mcp | 6/6 | 57 | - | - | 151,693 | 1,008 | 0.005 | 8 | aspirex5, aspire-orchestrationx6 | 1 | 22,250 |
+| aspire-skills-mcp | 12/12 | 52 | - | - | 164,786 | 1,008 | 0.005 | 9 | aspirex11, aspire-orchestrationx12 | 1 | 25,052 |
 | aspire-skills-noorchestration | 6/6 | 51 | - | - | 115,625 | 832 | 0.004 | 8 | aspirex5, aspire-orchestrationx3 | 0 | 26,230 |
 | aspire-skills-norouter | 6/6 | 78 | - | - | 259,268 | 1,757 | 0.007 | 14 | aspire-orchestrationx6 | 0 | 62,832 |
-| raw | 30/30 | 41 | - | - | 56,818 | 660 | 0.003 | 6 | - | 0 | 20,561 |
+| raw | 36/36 | 40 | - | - | 64,248 | 789 | 0.003 | 6 | - | 0 | 22,051 |
 
 ## cold-start / gpt-6.1-terra
 
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| aspire-cli | 24/24 | 53 | - | - | 71,991 | 459 | 0.022 | 8 | - | 0 | 21,825 |
+| aspire-cli | 30/30 | 52 | - | - | 72,026 | 461 | 0.022 | 8 | - | 0 | 21,825 |
 | aspire-cli-agents | 6/6 | 50 | - | - | 77,354 | 422 | 0.023 | 8 | - | 0 | 32,475 |
 | aspire-cli-src | 6/6 | 51 | - | - | 71,918 | 452 | 0.021 | 8 | - | 0 | 21,783 |
 | aspire-cli-wait | 6/6 | 55 | - | - | 48,986 | 376 | 0.020 | 5 | - | 0 | 24,887 |
-| aspire-lean (tasks 1479041e) | 18/18 | 51 | - | - | 114,046 | 402 | 0.032 | 8 | aspire-orchestrationx18 | 0 | 21,986 |
+| aspire-lean (tasks 1479041e) | 24/24 | 51 | - | - | 104,064 | 381 | 0.031 | 8 | aspire-orchestrationx24 | 0 | 21,866 |
 | aspire-lean (tasks 916a57ce) | 6/6 | 58 | - | - | 124,017 | 453 | 0.033 | 9 | aspire-orchestrationx6 | 0 | 22,115 |
 | aspire-lean-agents | 6/6 | 46 | - | - | 113,873 | 332 | 0.033 | 8 | aspire-orchestrationx6 | 0 | 32,460 |
 | aspire-lean-agents-v2 | 6/6 | 44 | - | - | 114,199 | 334 | 0.033 | 8 | aspire-orchestrationx6 | 0 | 26,737 |
@@ -273,12 +273,12 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-lean-start | 12/12 | 51 | - | - | 94,050 | 440 | 0.026 | 8 | aspire-startx12 | 0 | 30,373 |
 | aspire-lean-start-wait | 6/6 | 50 | - | - | 69,880 | 368 | 0.023 | 6 | aspire-startx6 | 0 | 8,160 |
 | aspire-skill-orchestration | 6/6 | 53 | - | - | 96,228 | 389 | 0.029 | 7 | aspire-orchestrationx6 | 0 | 21,966 |
-| aspire-skills | 18/18 | 55 | - | - | 107,847 | 382 | 0.032 | 8 | aspire-orchestrationx18 | 0 | 22,084 |
+| aspire-skills | 24/24 | 55 | - | - | 124,398 | 444 | 0.033 | 9 | aspire-orchestrationx24 | 0 | 22,112 |
 | aspire-skills-agents | 6/6 | 46 | - | - | 114,166 | 332 | 0.033 | 8 | aspire-orchestrationx6 | 0 | 32,357 |
-| aspire-skills-mcp | 6/6 | 52 | - | - | 123,183 | 406 | 0.034 | 8 | aspire-orchestrationx6 | 0 | 21,864 |
+| aspire-skills-mcp | 12/12 | 52 | - | - | 123,155 | 404 | 0.034 | 8 | aspire-orchestrationx12 | 0 | 21,835 |
 | aspire-skills-noorchestration | 6/6 | 49 | - | - | 95,272 | 405 | 0.031 | 6 | aspirex6 | 0 | 16,815 |
 | aspire-skills-norouter | 6/6 | 58 | - | - | 102,822 | 376 | 0.031 | 7 | aspire-orchestrationx6 | 0 | 21,816 |
-| raw | 24/24 | 37 | - | - | 50,412 | 313 | 0.021 | 4 | - | 0 | 18,705 |
+| raw | 30/30 | 37 | - | - | 50,494 | 331 | 0.021 | 4 | - | 0 | 18,741 |
 
 ## cold-start / gpt-6.2-sol
 
@@ -467,11 +467,11 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| aspire-cli | 5/6 | 277 | - | - | 535,662 | 8,150 | 0.015 | 38 | - | 0 | 150,294 |
+| aspire-cli | 11/12 | 265 | - | - | 550,240 | 7,523 | 0.014 | 38 | - | 0 | 171,668 |
 | aspire-skill-orchestration | 3/6 | 456 | - | - | 1,353,094 | 12,850 | 0.028 | 63 | aspire-orchestrationx6 | 0 | 242,692 |
-| aspire-skills | 3/6 | 550 | - | - | 1,555,186 | 16,688 | 0.033 | 68 | aspirex3, aspire-monitoringx4, aspire-orchestrationx6, aspireifyx1 | 0 | 209,564 |
+| aspire-skills | 4/11 | 476 | - | - | 1,116,760 | 16,056 | 0.030 | 55 | aspirex8, aspire-monitoringx9, aspire-orchestrationx11, aspireifyx1 | 0 | 196,972 |
 | aspire-skills-noorchestration | 4/6 | 382 | - | - | 791,499 | 12,088 | 0.020 | 56 | aspirex5, aspire-monitoringx4, aspire-orchestrationx1 | 0 | 202,160 |
-| raw | 6/6 | 62 | - | - | 124,762 | 2,032 | 0.005 | 13 | - | 0 | 46,274 |
+| raw | 12/12 | 60 | - | - | 124,762 | 1,976 | 0.005 | 14 | - | 0 | 50,843 |
 
 ## port-conflict / gpt-6.1-terra
 
@@ -515,36 +515,38 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| aspire-cli | 4/6 | 131 | 28 | 90 | 654,302 | 10,212 | 0.018 | 43 | - | 0 | 245,006 |
-| aspire-lean | 6/6 | 90 | 8 | 48 | 372,064 | 5,674 | 0.010 | 30 | aspire-diagnosex6 | 0 | 152,352 |
+| aspire-cli | 9/12 | 129 | 26 | 85 | 740,940 | 10,212 | 0.018 | 46 | - | 0 | 248,362 |
+| aspire-lean (tasks 1479041e) | 6/6 | 72 | 5 | 33 | 323,454 | 5,944 | 0.010 | 26 | aspire-diagnosex6 | 0 | 146,694 |
+| aspire-lean (tasks 916a57ce) | 6/6 | 90 | 8 | 48 | 372,064 | 5,674 | 0.010 | 30 | aspire-diagnosex6 | 0 | 152,352 |
 | aspire-lean-mcp-compact | 6/6 | 86 | 8 | 48 | 567,038 | 5,971 | 0.015 | 34 | aspire-diagnosex6, aspire-orchestrationx1 | 11 | 279,866 |
 | aspire-lean-mcp-src | 6/6 | 101 | 10 | 56 | 489,986 | 6,761 | 0.013 | 37 | aspire-diagnosex6 | 8 | 281,460 |
 | aspire-mcp-compact | 10/12 | 107 | 10 | 71 | 752,371 | 8,168 | 0.018 | 42 | - | 12 | 398,164 |
 | aspire-mcp-compact2 | 6/6 | 118 | 8 | 72 | 717,923 | 8,613 | 0.018 | 44 | - | 12 | 318,639 |
 | aspire-mcp-src | 11/12 | 143 | 11 | 82 | 836,696 | 10,274 | 0.021 | 53 | - | 12 | 433,078 |
 | aspire-mcp-tools8 | 3/6 | 126 | 14 | 74 | 733,787 | 8,740 | 0.018 | 40 | - | 10 | 420,266 |
-| aspire-skills | 10/12 | 255 | 47 | 155 | 947,120 | 13,748 | 0.024 | 50 | aspirex4, aspire-monitoringx7, aspire-orchestrationx4 | 0 | 244,607 |
-| aspire-skills-mcp | 4/6 | 193 | 22 | 108 | 1,229,662 | 15,768 | 0.029 | 55 | aspirex3, aspire-monitoringx3, aspire-orchestrationx2 | 18 | 653,782 |
+| aspire-skills | 15/18 | 210 | 34 | 108 | 869,226 | 12,424 | 0.022 | 48 | aspirex5, aspire-monitoringx9, aspire-orchestrationx5 | 0 | 244,607 |
+| aspire-skills-mcp | 4/12 | 193 | 15 | 97 | 1,229,662 | 16,794 | 0.029 | 55 | aspirex8, aspire-monitoringx9, aspire-orchestrationx5 | 16 | 609,162 |
 | aspire-skills-mon | 4/6 | 246 | 41 | 136 | 778,000 | 11,985 | 0.022 | 49 | aspirex1, aspire-monitoringx2, aspire-orchestrationx2 | 0 | 227,764 |
 | aspire-skills-norouter | 4/6 | 157 | 23 | 114 | 660,382 | 8,617 | 0.017 | 40 | aspire-monitoringx2, aspire-orchestrationx1 | 0 | 271,709 |
-| raw | 17/17 | 106 | 8 | 63 | 452,286 | 7,528 | 0.013 | 32 | - | 0 | 175,765 |
+| raw | 23/23 | 88 | 7 | 52 | 370,547 | 6,521 | 0.013 | 31 | - | 0 | 175,765 |
 
 ## read-only / gpt-6.1-terra
 
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| aspire-cli | 6/6 | 74 | 19 | 50 | 338,297 | 2,662 | 0.073 | 25 | - | 0 | 159,288 |
-| aspire-lean | 6/6 | 51 | 13 | 33 | 206,492 | 1,953 | 0.051 | 18 | aspire-diagnosex6 | 0 | 101,368 |
+| aspire-cli | 12/12 | 61 | 18 | 45 | 300,032 | 2,341 | 0.068 | 25 | - | 0 | 140,888 |
+| aspire-lean (tasks 1479041e) | 6/6 | 49 | 10 | 29 | 203,534 | 1,775 | 0.050 | 16 | aspire-diagnosex6, aspire-orchestrationx1 | 0 | 106,485 |
+| aspire-lean (tasks 916a57ce) | 6/6 | 51 | 13 | 33 | 206,492 | 1,953 | 0.051 | 18 | aspire-diagnosex6 | 0 | 101,368 |
 | aspire-lean-mcp-compact | 6/6 | 48 | 10 | 32 | 291,492 | 1,664 | 0.068 | 20 | aspire-diagnosex6 | 10 | 240,413 |
 | aspire-lean-mcp-src | 6/6 | 55 | 12 | 38 | 235,159 | 1,812 | 0.060 | 18 | aspire-diagnosex6 | 4 | 211,602 |
 | aspire-mcp-compact | 12/12 | 54 | 8 | 38 | 356,084 | 2,230 | 0.080 | 25 | - | 10 | 290,348 |
 | aspire-mcp-compact2 | 6/6 | 49 | 7 | 34 | 307,499 | 2,202 | 0.076 | 25 | - | 10 | 254,421 |
 | aspire-mcp-src | 6/6 | 80 | 8 | 46 | 471,537 | 3,055 | 0.087 | 31 | - | 11 | 376,543 |
-| aspire-skills | 12/12 | 108 | 26 | 70 | 389,326 | 3,068 | 0.081 | 28 | aspire-monitoringx12 | 0 | 107,884 |
-| aspire-skills-mcp | 6/6 | 76 | 10 | 42 | 467,234 | 3,184 | 0.091 | 30 | aspire-monitoringx6 | 10 | 367,606 |
+| aspire-skills | 18/18 | 94 | 20 | 65 | 384,404 | 2,956 | 0.078 | 28 | aspire-monitoringx18 | 0 | 112,420 |
+| aspire-skills-mcp | 12/12 | 69 | 10 | 40 | 467,234 | 3,017 | 0.091 | 28 | aspire-monitoringx12 | 8 | 378,258 |
 | aspire-skills-mon | 6/6 | 94 | 27 | 67 | 371,989 | 2,380 | 0.081 | 24 | aspirex3, aspire-monitoringx6, aspire-orchestrationx1 | 0 | 108,149 |
 | aspire-skills-norouter | 6/6 | 89 | 20 | 56 | 349,958 | 2,832 | 0.075 | 28 | aspire-monitoringx6 | 0 | 106,319 |
-| raw | 18/18 | 54 | 7 | 27 | 197,170 | 2,129 | 0.059 | 19 | - | 0 | 118,376 |
+| raw | 24/24 | 55 | 7 | 27 | 198,816 | 2,307 | 0.059 | 20 | - | 0 | 118,376 |
 
 ## read-only / gpt-6.2-sol
 
@@ -558,11 +560,11 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| aspire-cli | 6/6 | 47 | - | - | 130,103 | 1,512 | 0.004 | 20 | - | 0 | 85,408 |
+| aspire-cli | 12/12 | 47 | - | - | 160,486 | 1,740 | 0.005 | 20 | - | 0 | 90,763 |
 | aspire-skill-orchestration | 6/6 | 100 | - | - | 342,500 | 4,404 | 0.010 | 26 | aspire-orchestrationx6 | 0 | 90,634 |
-| aspire-skills | 6/6 | 72 | - | - | 354,501 | 4,326 | 0.010 | 22 | aspirex4, aspire-orchestrationx6 | 0 | 90,247 |
+| aspire-skills | 12/12 | 68 | - | - | 358,282 | 4,727 | 0.011 | 24 | aspirex7, aspire-orchestrationx12 | 0 | 95,585 |
 | aspire-skills-noorchestration | 6/6 | 86 | - | - | 347,279 | 4,350 | 0.009 | 26 | aspirex6, aspire-monitoringx1, aspire-orchestrationx4 | 0 | 85,478 |
-| raw | 6/6 | 139 | - | - | 270,520 | 11,097 | 0.012 | 22 | - | 0 | 62,932 |
+| raw | 12/12 | 119 | - | - | 249,933 | 10,170 | 0.011 | 22 | - | 0 | 64,583 |
 
 ## restart-change / gpt-6.1-terra
 
@@ -594,11 +596,11 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| aspire-cli | 1/12 | 134 | 9 | 40 | 544,304 | 9,000 | 0.016 | 40 | - | 0 | 259,219 |
+| aspire-cli | 1/18 | 134 | 8 | 40 | 745,423 | 9,000 | 0.019 | 44 | - | 0 | 259,219 |
 | aspire-cli-redishint | 0/6 | 132 | 7 | - | 759,700 | 8,540 | 0.019 | 44 | - | 0 | 293,702 |
 | aspire-cli-src | 0/6 | 179 | 8 | - | 831,472 | 11,478 | 0.020 | 47 | - | 0 | 257,437 |
 | aspire-cli-traced | 2/6 | 135 | 6 | 47 | 842,834 | 7,397 | 0.019 | 43 | - | 0 | 235,462 |
-| aspire-lean (tasks 1479041e) | 25/30 | 120 | 40 | 69 | 504,857 | 6,736 | 0.014 | 36 | aspire-diagnosex30, aspire-orchestrationx2 | 0 | 187,784 |
+| aspire-lean (tasks 1479041e) | 30/36 | 113 | 36 | 61 | 490,140 | 6,954 | 0.014 | 36 | aspire-diagnosex36, aspire-orchestrationx2 | 0 | 187,784 |
 | aspire-lean (tasks 916a57ce) | 4/6 | 150 | 37 | 66 | 555,040 | 8,366 | 0.015 | 40 | aspire-diagnosex6 | 0 | 193,400 |
 | aspire-lean-agents | 2/6 | 194 | 30 | 64 | 865,599 | 14,711 | 0.022 | 48 | aspire-diagnosex6, aspire-orchestrationx2 | 0 | 210,902 |
 | aspire-lean-connect | 6/6 | 100 | 41 | 72 | 497,937 | 6,940 | 0.014 | 38 | aspire-diagnosex6 | 0 | 234,786 |
@@ -618,8 +620,8 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-lean-src | 12/12 | 110 | 31 | 57 | 497,670 | 7,436 | 0.015 | 38 | aspire-diagnosex12 | 0 | 212,880 |
 | aspire-lean-traced | 11/12 | 94 | 22 | 44 | 418,824 | 5,405 | 0.013 | 30 | aspire-diagnosex12 | 0 | 191,455 |
 | aspire-lean-tracetable | 4/6 | 119 | 35 | 59 | 692,303 | 8,284 | 0.018 | 44 | aspire-diagnosex6 | 0 | 212,107 |
-| aspire-skills | 1/24 | 185 | 60 | 358 | 854,230 | 10,432 | 0.021 | 46 | aspire-monitoringx11, aspire-orchestrationx8 | 0 | 266,454 |
-| aspire-skills-mcp | 0/24 | 154 | 4 | - | 1,052,296 | 9,207 | 0.024 | 47 | aspirex15, aspire-monitoringx16, aspire-orchestrationx5 | 11 | 448,490 |
+| aspire-skills | 2/30 | 172 | 26 | 207 | 858,268 | 10,340 | 0.021 | 46 | aspirex1, aspire-monitoringx13, aspire-orchestrationx10 | 0 | 267,968 |
+| aspire-skills-mcp | 0/30 | 150 | 4 | - | 1,013,608 | 9,090 | 0.024 | 47 | aspirex17, aspire-monitoringx19, aspire-orchestrationx5 | 10 | 448,490 |
 | aspire-skills-mcp-all | 0/6 | 163 | - | - | 812,372 | 9,598 | 0.020 | 42 | aspirex2, aspire-monitoringx3, aspire-orchestrationx1 | 13 | 329,727 |
 | aspire-skills-mcp-all-conn | 1/6 | 216 | 50 | 472 | 1,198,576 | 11,935 | 0.027 | 50 | aspirex6, aspire-monitoringx6, aspire-orchestrationx2 | 15 | 398,368 |
 | aspire-skills-mcp-all-hint | 0/6 | 164 | 56 | - | 913,775 | 9,570 | 0.022 | 46 | aspirex5, aspire-monitoringx4, aspire-orchestrationx5 | 12 | 324,767 |
@@ -630,28 +632,28 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-skills-norouter | 0/6 | 202 | 9 | - | 966,487 | 11,128 | 0.023 | 48 | aspire-monitoringx3, aspire-orchestrationx4 | 0 | 304,307 |
 | aspire-skills-redishint | 0/6 | 148 | 24 | - | 749,502 | 9,146 | 0.019 | 48 | aspire-orchestrationx1 | 0 | 267,248 |
 | aspire-skills-src | 0/6 | 134 | 11 | 162 | 768,760 | 9,070 | 0.019 | 44 | aspire-monitoringx1, aspire-orchestrationx1 | 0 | 257,647 |
-| raw | 8/54 | 237 | 30 | 169 | 610,781 | 13,649 | 0.019 | 42 | - | 0 | 207,970 |
+| raw | 9/60 | 232 | 28 | 169 | 638,373 | 13,686 | 0.020 | 42 | - | 0 | 206,168 |
 | raw-otel | 0/6 | 127 | - | 191 | 401,687 | 7,761 | 0.014 | 30 | - | 0 | 161,940 |
 
 ## slow-redis / gpt-6.1-terra
 
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| aspire-cli | 12/12 | 165 | 4 | 90 | 530,017 | 6,366 | 0.109 | 32 | - | 0 | 187,794 |
+| aspire-cli | 18/18 | 168 | 4 | 101 | 595,466 | 6,561 | 0.124 | 34 | - | 0 | 206,824 |
 | aspire-cli-redishint | 6/6 | 137 | 3 | 87 | 413,888 | 4,721 | 0.095 | 30 | - | 0 | 177,741 |
 | aspire-cli-src | 6/6 | 168 | 3 | 107 | 578,373 | 6,078 | 0.112 | 33 | - | 0 | 170,192 |
 | aspire-cli-traced | 6/6 | 131 | 3 | 99 | 485,836 | 6,096 | 0.116 | 29 | - | 0 | 205,790 |
-| aspire-lean (tasks 1479041e) | 6/6 | 67 | 15 | 44 | 307,060 | 2,958 | 0.069 | 22 | aspire-diagnosex6 | 0 | 139,794 |
+| aspire-lean (tasks 1479041e) | 12/12 | 50 | 16 | 34 | 216,910 | 1,664 | 0.055 | 20 | aspire-diagnosex12 | 0 | 129,164 |
 | aspire-lean (tasks 916a57ce) | 6/6 | 56 | 19 | 41 | 207,126 | 1,788 | 0.054 | 20 | aspire-diagnosex6 | 0 | 119,720 |
 | aspire-lean-mcp-all | 6/6 | 59 | 18 | 42 | 300,741 | 2,435 | 0.074 | 28 | aspire-diagnosex6 | 8 | 210,138 |
 | aspire-lean-mcp-all-traced | 6/6 | 48 | 16 | 34 | 287,644 | 1,666 | 0.072 | 22 | aspire-diagnosex6 | 6 | 218,235 |
 | aspire-lean-traced | 6/6 | 101 | 15 | 67 | 485,392 | 4,655 | 0.094 | 30 | aspire-diagnosex6 | 0 | 158,026 |
-| aspire-skills | 6/6 | 235 | 48 | 159 | 767,409 | 6,989 | 0.140 | 41 | aspire-monitoringx6 | 0 | 192,548 |
-| aspire-skills-mcp | 12/12 | 142 | 4 | 95 | 640,451 | 5,466 | 0.125 | 37 | aspire-monitoringx12 | 6 | 313,757 |
+| aspire-skills | 11/12 | 172 | 6 | 97 | 717,690 | 6,178 | 0.133 | 40 | aspire-monitoringx12, aspire-orchestrationx1 | 0 | 181,615 |
+| aspire-skills-mcp | 18/18 | 136 | 4 | 95 | 612,682 | 5,270 | 0.124 | 35 | aspire-monitoringx18 | 6 | 327,068 |
 | aspire-skills-mon | 6/6 | 190 | 20 | 122 | 710,991 | 5,405 | 0.130 | 40 | aspirex2, aspire-monitoringx6 | 0 | 195,703 |
 | aspire-skills-redishint | 6/6 | 132 | 16 | 82 | 622,943 | 5,908 | 0.124 | 39 | aspire-monitoringx6 | 0 | 175,388 |
 | aspire-skills-src | 6/6 | 162 | 3 | 101 | 701,537 | 6,778 | 0.139 | 38 | aspire-monitoringx6 | 0 | 200,368 |
-| raw | 24/24 | 169 | 3 | 91 | 454,245 | 7,086 | 0.106 | 28 | - | 0 | 110,204 |
+| raw | 30/30 | 172 | 4 | 94 | 454,245 | 6,982 | 0.106 | 28 | - | 0 | 113,326 |
 | raw-otel | 6/6 | 165 | 3 | 71 | 460,280 | 7,933 | 0.113 | 30 | - | 0 | 110,662 |
 
 ## slow-redis / gpt-6.2-sol
@@ -682,11 +684,11 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| aspire-cli | 6/6 | 159 | 70 | 117 | 871,645 | 10,686 | 0.021 | 52 | - | 0 | 325,473 |
+| aspire-cli | 10/12 | 139 | 51 | 82 | 871,645 | 10,685 | 0.021 | 50 | - | 0 | 284,390 |
 | aspire-cli-agents | 6/6 | 151 | 50 | 73 | 680,115 | 11,274 | 0.018 | 46 | - | 0 | 231,158 |
 | aspire-cli-redishint | 4/6 | 118 | 55 | 88 | 644,350 | 7,520 | 0.017 | 50 | - | 0 | 254,611 |
 | aspire-cli-src | 6/6 | 136 | 62 | 87 | 772,410 | 8,480 | 0.019 | 46 | - | 0 | 252,663 |
-| aspire-lean (tasks 1479041e) | 18/18 | 94 | 21 | 57 | 346,814 | 6,000 | 0.011 | 30 | aspire-diagnosex18 | 0 | 132,138 |
+| aspire-lean (tasks 1479041e) | 24/24 | 97 | 21 | 52 | 363,869 | 6,406 | 0.012 | 30 | aspire-diagnosex24 | 0 | 157,808 |
 | aspire-lean (tasks 916a57ce) | 6/6 | 112 | 26 | 59 | 383,232 | 7,168 | 0.012 | 30 | aspire-diagnosex6 | 0 | 165,044 |
 | aspire-lean-agents | 6/6 | 117 | 18 | 64 | 433,843 | 7,924 | 0.013 | 34 | aspire-diagnosex6 | 0 | 147,125 |
 | aspire-lean-connect | 6/6 | 79 | 22 | 32 | 271,195 | 4,512 | 0.009 | 26 | aspire-diagnosex6 | 0 | 130,210 |
@@ -705,9 +707,9 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-mcp-compact2 | 6/6 | 166 | 37 | 78 | 968,271 | 11,259 | 0.023 | 52 | - | 14 | 351,326 |
 | aspire-mcp-src | 9/12 | 155 | 49 | 66 | 769,480 | 11,788 | 0.021 | 49 | - | 8 | 442,759 |
 | aspire-mcp-tools8 | 6/6 | 188 | 55 | 91 | 1,013,270 | 13,162 | 0.025 | 54 | - | 10 | 489,284 |
-| aspire-skills | 29/33 | 193 | 69 | 123 | 853,122 | 12,928 | 0.022 | 51 | aspirex1, aspire-monitoringx12, aspire-orchestrationx2 | 0 | 262,850 |
+| aspire-skills | 34/39 | 188 | 68 | 107 | 853,122 | 12,657 | 0.022 | 50 | aspirex1, aspire-monitoringx14, aspire-orchestrationx3 | 0 | 262,850 |
 | aspire-skills-agents | 6/6 | 235 | 77 | 135 | 1,202,770 | 17,634 | 0.031 | 53 | aspirex6, aspire-monitoringx6 | 0 | 194,927 |
-| aspire-skills-mcp | 17/18 | 200 | 77 | 112 | 1,213,908 | 15,352 | 0.029 | 56 | aspirex10, aspire-monitoringx15, aspire-orchestrationx1 | 10 | 527,560 |
+| aspire-skills-mcp | 23/24 | 196 | 76 | 110 | 1,238,146 | 14,585 | 0.029 | 56 | aspirex12, aspire-monitoringx18, aspire-orchestrationx1 | 10 | 532,674 |
 | aspire-skills-mcp-all | 6/6 | 186 | 62 | 119 | 806,122 | 11,484 | 0.021 | 41 | aspirex3, aspire-monitoringx4, aspire-orchestrationx2 | 10 | 325,764 |
 | aspire-skills-mcp-all-conn | 6/6 | 174 | 31 | 58 | 671,415 | 11,838 | 0.021 | 40 | aspirex3, aspire-monitoringx4 | 11 | 320,620 |
 | aspire-skills-mcp-all-hint | 6/6 | 154 | 46 | 91 | 658,180 | 8,845 | 0.018 | 38 | aspirex3, aspire-monitoringx4 | 9 | 298,046 |
@@ -717,7 +719,7 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-skills-noorchestration | 5/6 | 155 | 66 | 91 | 685,162 | 11,984 | 0.020 | 51 | aspirex1, aspire-monitoringx2 | 0 | 228,380 |
 | aspire-skills-norouter | 6/6 | 136 | 53 | 75 | 565,650 | 7,923 | 0.016 | 38 | aspire-monitoringx3, aspire-orchestrationx1 | 0 | 218,722 |
 | aspire-skills-plugin | 3/3 | 146 | 49 | 77 | 688,677 | 10,198 | 0.019 | 48 | - | 0 | 261,552 |
-| raw | 41/42 | 117 | 25 | 47 | 438,509 | 7,825 | 0.014 | 35 | - | 0 | 181,761 |
+| raw | 47/48 | 117 | 24 | 46 | 447,432 | 8,244 | 0.014 | 35 | - | 0 | 186,534 |
 
 ## slow-sql / gpt-6.1-sol
 
@@ -730,9 +732,9 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| aspire-cli | 6/6 | 80 | 28 | 46 | 359,980 | 2,812 | 0.075 | 30 | - | 0 | 171,798 |
+| aspire-cli | 12/12 | 70 | 27 | 44 | 312,678 | 2,562 | 0.075 | 28 | - | 0 | 197,798 |
 | aspire-cli-agents | 6/6 | 59 | 25 | 36 | 259,972 | 2,436 | 0.068 | 28 | - | 0 | 210,118 |
-| aspire-lean (tasks 1479041e) | 6/6 | 55 | 17 | 31 | 207,038 | 1,968 | 0.051 | 18 | aspire-diagnosex6 | 0 | 112,997 |
+| aspire-lean (tasks 1479041e) | 12/12 | 58 | 19 | 33 | 209,020 | 1,968 | 0.052 | 18 | aspire-diagnosex12 | 0 | 113,720 |
 | aspire-lean (tasks 916a57ce) | 6/6 | 68 | 25 | 37 | 217,600 | 1,998 | 0.057 | 20 | aspire-diagnosex6 | 0 | 131,055 |
 | aspire-lean-agents | 6/6 | 59 | 20 | 33 | 219,862 | 2,202 | 0.057 | 22 | aspire-diagnosex6 | 0 | 137,124 |
 | aspire-lean-mcp-compact | 6/6 | 67 | 27 | 40 | 259,740 | 1,958 | 0.065 | 22 | aspire-diagnosex6 | 6 | 198,272 |
@@ -742,12 +744,12 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | aspire-mcp-compact | 12/12 | 61 | 19 | 35 | 264,566 | 2,052 | 0.077 | 25 | - | 6 | 258,800 |
 | aspire-mcp-compact2 | 6/6 | 58 | 22 | 36 | 268,108 | 2,199 | 0.070 | 27 | - | 6 | 187,930 |
 | aspire-mcp-src | 6/6 | 94 | 40 | 58 | 414,001 | 3,178 | 0.087 | 36 | - | 8 | 347,735 |
-| aspire-skills | 18/18 | 97 | 41 | 60 | 435,331 | 2,766 | 0.090 | 30 | aspire-monitoringx18 | 0 | 164,433 |
+| aspire-skills | 24/24 | 83 | 37 | 53 | 430,967 | 2,768 | 0.090 | 30 | aspire-monitoringx24 | 0 | 164,228 |
 | aspire-skills-agents | 6/6 | 63 | 26 | 40 | 343,328 | 2,621 | 0.079 | 32 | aspire-monitoringx6 | 0 | 204,341 |
-| aspire-skills-mcp | 12/12 | 90 | 32 | 47 | 492,280 | 2,766 | 0.097 | 34 | aspire-monitoringx12 | 8 | 408,864 |
+| aspire-skills-mcp | 18/18 | 90 | 32 | 47 | 500,714 | 2,848 | 0.098 | 34 | aspire-monitoringx18 | 8 | 426,488 |
 | aspire-skills-mon | 6/6 | 99 | 45 | 66 | 464,779 | 2,756 | 0.091 | 31 | aspirex4, aspire-monitoringx6 | 0 | 151,387 |
 | aspire-skills-norouter | 6/6 | 97 | 41 | 59 | 374,909 | 2,804 | 0.085 | 32 | aspire-monitoringx5 | 0 | 144,821 |
-| raw | 30/30 | 55 | 13 | 26 | 190,218 | 1,938 | 0.057 | 20 | - | 0 | 115,314 |
+| raw | 36/36 | 56 | 13 | 26 | 189,654 | 1,926 | 0.057 | 20 | - | 0 | 118,628 |
 
 ## slow-sql / gpt-6.2-sol
 
@@ -762,8 +764,8 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 
 | Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
-| aspire-lean | 6/6 | 54 | - | 25 | 213,395 | 2,304 | 0.007 | 14 | aspire-diagnosex1, aspire-orchestrationx5 | 0 | 69,278 |
-| aspire-skills | 12/12 | 59 | - | 30 | 197,240 | 1,682 | 0.006 | 14 | aspirex3, aspire-orchestrationx9 | 0 | 48,784 |
+| aspire-lean | 12/12 | 47 | 20 | 22 | 204,014 | 2,321 | 0.007 | 15 | aspire-diagnosex4, aspire-orchestrationx7 | 0 | 75,264 |
+| aspire-skills | 18/18 | 41 | - | 23 | 194,671 | 1,680 | 0.006 | 14 | aspirex3, aspire-orchestrationx13 | 0 | 56,953 |
 | aspire-skills-norouter | 12/12 | 55 | - | 28 | 197,565 | 1,721 | 0.006 | 14 | aspire-monitoringx1, aspire-orchestrationx9 | 0 | 84,275 |
 
 ## stuck-db / gpt-6.1-terra
@@ -922,4 +924,153 @@ Each pin (toolchain) has its own section; rows of different pins are never poole
 | raw | 5/5 | 62 | 14 | 32 | 206,944 | 2,258 | 0.058 | 19 | - | 0 | 123,941 |
 
 # Pin 2026-12-16: Aspire 17.1.0-preview.1.26616.10+0951e79b, aspire-skills v0.0.6 (e529b608)
+
+## cold-start / gpt-6-luna
+
+| Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| aspire-cli | 6/6 | 45 | - | - | 80,968 | 666 | 0.003 | 6 | - | 0 | 9,223 |
+| aspire-cli-init | 6/6 | 45 | - | - | 64,488 | 686 | 0.003 | 7 | - | 0 | 14,886 |
+| aspire-devperf | 6/6 | 49 | - | - | 113,826 | 860 | 0.004 | 8 | aspire-orchestrationx6 | 0 | 9,246 |
+| aspire-devperf-branch | 6/6 | 50 | - | - | 114,526 | 850 | 0.004 | 7 | aspire-orchestrationx6 | 0 | 20,576 |
+| aspire-devperf-branch-mcp | 6/6 | 49 | - | - | 120,626 | 700 | 0.004 | 7 | aspire-orchestrationx6 | 1 | 9,568 |
+| aspire-devperf-init | 6/6 | 48 | - | - | 123,574 | 772 | 0.004 | 8 | aspire-orchestrationx6 | 0 | 26,674 |
+| aspire-devperf-mcp | 6/6 | 48 | - | - | 100,468 | 622 | 0.004 | 6 | aspire-orchestrationx6 | 1 | 9,750 |
+| aspire-devperf-mcp-init | 6/6 | 47 | - | - | 125,124 | 785 | 0.004 | 8 | aspire-orchestrationx6 | 1 | 21,048 |
+| aspire-lean | 6/6 | 51 | - | - | 156,698 | 982 | 0.006 | 10 | aspire-orchestrationx6 | 0 | 93,396 |
+| aspire-skills | 6/6 | 56 | - | - | 152,884 | 982 | 0.005 | 10 | aspirex2, aspire-orchestrationx6 | 0 | 13,877 |
+| aspire-skills-mcp | 6/6 | 49 | - | - | 167,288 | 784 | 0.005 | 9 | aspirex6, aspire-orchestrationx6 | 1 | 12,721 |
+| raw | 6/6 | 37 | - | - | 60,358 | 778 | 0.003 | 6 | - | 0 | 28,489 |
+
+## cold-start / gpt-6.1-terra
+
+| Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| aspire-cli | 6/6 | 52 | - | - | 71,336 | 458 | 0.021 | 8 | - | 0 | 10,029 |
+| aspire-devperf-branch | 6/6 | 50 | - | - | 92,542 | 271 | 0.031 | 6 | aspire-orchestrationx6 | 0 | 20,698 |
+| aspire-devperf-branch-mcp | 6/6 | 49 | - | - | 101,616 | 272 | 0.034 | 6 | aspire-orchestrationx6 | 0 | 20,698 |
+| aspire-devperf-mcp-init | 5/5 | 46 | - | - | 101,360 | 264 | 0.033 | 6 | aspire-orchestrationx5 | 0 | 20,698 |
+| aspire-lean | 6/6 | 55 | - | - | 115,648 | 420 | 0.032 | 8 | aspire-orchestrationx6 | 0 | 10,355 |
+| aspire-skills | 6/6 | 48 | - | - | 123,980 | 518 | 0.033 | 9 | aspire-orchestrationx6 | 0 | 10,321 |
+| aspire-skills-mcp | 6/6 | 55 | - | - | 136,598 | 486 | 0.035 | 9 | aspire-orchestrationx6 | 0 | 10,151 |
+| raw | 6/6 | 38 | - | - | 54,338 | 329 | 0.023 | 4 | - | 0 | 32,417 |
+
+## port-conflict / gpt-6-luna
+
+| Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| aspire-cli | 6/6 | 218 | - | - | 334,285 | 3,942 | 0.008 | 28 | - | 0 | 98,777 |
+| aspire-devperf | 1/6 | 394 | - | - | 971,458 | 15,480 | 0.024 | 47 | aspire-monitoringx5, aspire-orchestrationx6 | 0 | 225,092 |
+| aspire-skills | 3/6 | 270 | - | - | 772,924 | 10,926 | 0.020 | 44 | aspirex3, aspire-monitoringx2, aspire-orchestrationx4 | 0 | 170,764 |
+| raw | 6/6 | 46 | - | - | 102,628 | 1,707 | 0.004 | 12 | - | 0 | 57,085 |
+
+## read-only / gpt-6-luna
+
+| Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| aspire-cli | 6/6 | 112 | 18 | 77 | 594,652 | 10,872 | 0.018 | 42 | - | 0 | 224,205 |
+| aspire-cli-init | 4/6 | 137 | 14 | 72 | 647,881 | 11,120 | 0.018 | 40 | - | 0 | 208,924 |
+| aspire-devperf | 6/6 | 122 | 29 | 86 | 702,122 | 9,992 | 0.019 | 42 | aspire-monitoringx6, aspire-orchestrationx3 | 0 | 180,822 |
+| aspire-devperf-branch | 6/6 | 108 | 17 | 75 | 851,336 | 11,228 | 0.023 | 46 | aspire-monitoringx6, aspire-orchestrationx4 | 0 | 253,332 |
+| aspire-devperf-branch-mcp | 5/6 | 94 | 9 | 60 | 756,544 | 9,082 | 0.020 | 41 | aspire-monitoringx6 | 10 | 371,186 |
+| aspire-devperf-diag | 6/6 | 79 | 6 | 44 | 343,889 | 5,883 | 0.011 | 29 | aspire-diagnosex6 | 0 | 119,474 |
+| aspire-devperf-init | 5/6 | 110 | 23 | 76 | 1,001,708 | 12,274 | 0.024 | 51 | aspire-monitoringx6, aspire-orchestrationx4 | 0 | 257,630 |
+| aspire-devperf-mcp | 6/6 | 72 | 9 | 48 | 767,009 | 7,175 | 0.018 | 36 | aspire-monitoringx2 | 10 | 337,804 |
+| aspire-devperf-mcp-init | 5/6 | 99 | 7 | 62 | 828,072 | 10,632 | 0.022 | 40 | aspire-monitoringx5, aspire-orchestrationx1 | 11 | 337,192 |
+| aspire-lean | 6/6 | 66 | 6 | 37 | 344,088 | 5,916 | 0.011 | 30 | aspire-diagnosex6, aspire-orchestrationx1 | 0 | 114,336 |
+| aspire-skills | 5/6 | 117 | 19 | 86 | 812,901 | 9,964 | 0.020 | 44 | aspire-monitoringx3, aspire-orchestrationx1 | 0 | 186,696 |
+| aspire-skills-mcp | 3/6 | 106 | 13 | 61 | 872,683 | 10,210 | 0.024 | 36 | aspirex5, aspire-monitoringx5 | 12 | 392,451 |
+| raw | 6/6 | 67 | 5 | 40 | 380,864 | 6,554 | 0.011 | 34 | - | 0 | 121,008 |
+
+## read-only / gpt-6.1-terra
+
+| Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| aspire-cli | 6/6 | 61 | 14 | 35 | 284,226 | 2,216 | 0.070 | 24 | - | 0 | 152,022 |
+| aspire-devperf-branch | 6/6 | 55 | 12 | 38 | 296,076 | 2,186 | 0.074 | 22 | aspire-monitoringx6 | 0 | 116,011 |
+| aspire-devperf-branch-mcp | 6/6 | 50 | 8 | 34 | 277,733 | 1,954 | 0.077 | 20 | aspire-monitoringx6 | 6 | 235,756 |
+| aspire-devperf-mcp-init | 6/6 | 57 | 11 | 41 | 290,899 | 2,138 | 0.073 | 20 | aspire-monitoringx6 | 0 | 91,454 |
+| aspire-lean | 6/6 | 52 | 10 | 31 | 195,333 | 2,036 | 0.051 | 18 | aspire-diagnosex6, aspire-orchestrationx1 | 0 | 63,232 |
+| aspire-skills | 6/6 | 66 | 16 | 45 | 362,178 | 2,572 | 0.081 | 29 | aspire-monitoringx6 | 0 | 124,382 |
+| aspire-skills-mcp | 6/6 | 60 | 10 | 42 | 388,890 | 2,188 | 0.089 | 23 | aspire-monitoringx6, aspire-orchestrationx1 | 7 | 256,755 |
+| raw | 6/6 | 60 | 8 | 30 | 178,004 | 2,346 | 0.054 | 18 | - | 0 | 104,736 |
+
+## restart-change / gpt-6-luna
+
+| Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| aspire-cli | 6/6 | 41 | - | - | 173,294 | 2,504 | 0.006 | 18 | - | 0 | 70,851 |
+| aspire-devperf | 6/6 | 41 | - | - | 308,042 | 3,169 | 0.009 | 20 | aspire-orchestrationx6 | 0 | 110,678 |
+| aspire-skills | 6/6 | 50 | - | - | 358,740 | 3,247 | 0.010 | 22 | aspirex4, aspire-orchestrationx6 | 0 | 101,564 |
+| raw | 5/6 | 119 | - | - | 273,286 | 11,916 | 0.013 | 22 | - | 0 | 84,486 |
+
+## slow-redis / gpt-6-luna
+
+| Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| aspire-cli | 1/6 | 150 | 17 | 39 | 854,520 | 10,970 | 0.021 | 48 | - | 0 | 259,160 |
+| aspire-cli-init | 0/6 | 94 | - | - | 504,122 | 6,962 | 0.014 | 36 | - | 0 | 174,038 |
+| aspire-devperf | 0/6 | 140 | 6 | - | 967,544 | 12,529 | 0.025 | 45 | aspire-monitoringx5, aspire-orchestrationx4, aspireifyx1 | 0 | 287,554 |
+| aspire-devperf-branch | 0/6 | 106 | - | - | 734,800 | 7,422 | 0.019 | 43 | aspire-monitoringx6, aspire-orchestrationx5 | 0 | 189,124 |
+| aspire-devperf-branch-mcp | 0/6 | 125 | - | - | 847,062 | 9,898 | 0.021 | 42 | aspire-monitoringx6, aspire-orchestrationx3 | 11 | 331,526 |
+| aspire-devperf-diag | 4/6 | 114 | 27 | 60 | 721,572 | 11,872 | 0.020 | 50 | aspire-diagnosex6 | 0 | 218,755 |
+| aspire-devperf-init | 0/6 | 106 | - | - | 865,731 | 8,902 | 0.021 | 38 | aspire-monitoringx6, aspire-orchestrationx5 | 0 | 178,782 |
+| aspire-devperf-mcp | 0/6 | 144 | - | - | 1,002,874 | 10,644 | 0.024 | 54 | aspire-monitoringx3 | 15 | 393,611 |
+| aspire-devperf-mcp-init | 0/6 | 112 | - | - | 873,374 | 8,790 | 0.022 | 46 | aspire-monitoringx6, aspire-orchestrationx1 | 13 | 368,434 |
+| aspire-lean | 5/6 | 124 | 22 | 38 | 670,488 | 9,900 | 0.019 | 39 | aspire-diagnosex6 | 0 | 179,344 |
+| aspire-skills | 0/6 | 133 | - | - | 857,914 | 8,749 | 0.021 | 44 | aspire-monitoringx2, aspire-orchestrationx2 | 0 | 225,795 |
+| aspire-skills-mcp | 0/6 | 110 | - | - | 814,852 | 9,020 | 0.021 | 43 | aspirex2, aspire-monitoringx6, aspire-orchestrationx3 | 13 | 360,132 |
+| raw | 1/5 | 123 | 10 | 159 | 400,446 | 10,199 | 0.015 | 37 | - | 0 | 180,093 |
+
+## slow-redis / gpt-6.1-terra
+
+| Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| aspire-cli | 6/6 | 157 | 4 | 105 | 549,586 | 6,402 | 0.116 | 31 | - | 0 | 179,750 |
+| aspire-devperf-branch | 4/6 | 138 | 48 | 123 | 734,284 | 4,356 | 0.129 | 46 | aspire-monitoringx6, aspire-orchestrationx2 | 0 | 201,616 |
+| aspire-devperf-branch-mcp | 6/6 | 151 | 46 | 106 | 719,205 | 6,082 | 0.131 | 47 | aspire-monitoringx6 | 0 | 216,084 |
+| aspire-devperf-mcp-init | 5/6 | 174 | 40 | 151 | 754,070 | 5,629 | 0.132 | 46 | aspire-monitoringx6, aspire-orchestrationx1 | 2 | 248,254 |
+| aspire-lean | 6/6 | 85 | 18 | 50 | 248,048 | 2,443 | 0.062 | 21 | aspire-diagnosex6 | 0 | 84,910 |
+| aspire-skills | 6/6 | 156 | 21 | 103 | 747,063 | 5,411 | 0.130 | 38 | aspire-monitoringx6 | 0 | 207,908 |
+| aspire-skills-mcp | 6/6 | 156 | 31 | 96 | 904,726 | 6,186 | 0.152 | 40 | aspire-monitoringx6 | 7 | 333,206 |
+| raw | 6/6 | 175 | 4 | 101 | 371,366 | 6,644 | 0.099 | 25 | - | 0 | 112,570 |
+
+## slow-sql / gpt-6-luna
+
+| Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| aspire-cli | 5/6 | 142 | 61 | 79 | 807,193 | 14,454 | 0.023 | 56 | - | 0 | 305,955 |
+| aspire-cli-init | 6/6 | 140 | 46 | 76 | 729,686 | 12,254 | 0.019 | 48 | - | 0 | 189,212 |
+| aspire-devperf | 6/6 | 128 | 42 | 36 | 1,052,782 | 13,018 | 0.026 | 52 | aspire-monitoringx3 | 0 | 319,006 |
+| aspire-devperf-branch | 6/6 | 136 | 43 | 80 | 562,254 | 10,642 | 0.018 | 41 | aspire-monitoringx6 | 0 | 122,310 |
+| aspire-devperf-branch-mcp | 6/6 | 112 | 30 | 59 | 705,720 | 11,694 | 0.021 | 40 | aspire-monitoringx6 | 8 | 302,960 |
+| aspire-devperf-diag | 6/6 | 64 | 15 | 33 | 288,603 | 4,530 | 0.009 | 24 | aspire-diagnosex6 | 0 | 127,130 |
+| aspire-devperf-init | 6/6 | 117 | 34 | 61 | 567,968 | 9,590 | 0.017 | 36 | aspire-monitoringx6 | 0 | 123,184 |
+| aspire-devperf-mcp | 6/6 | 109 | 34 | 65 | 650,712 | 10,544 | 0.019 | 46 | aspire-monitoringx2 | 10 | 342,872 |
+| aspire-devperf-mcp-init | 6/6 | 115 | 33 | 70 | 715,510 | 11,307 | 0.021 | 42 | aspire-monitoringx6 | 10 | 378,945 |
+| aspire-lean | 6/6 | 71 | 19 | 40 | 296,926 | 5,370 | 0.009 | 26 | aspire-diagnosex6 | 0 | 89,284 |
+| aspire-skills | 6/6 | 113 | 47 | 76 | 853,386 | 10,206 | 0.021 | 52 | aspire-monitoringx1 | 0 | 237,102 |
+| aspire-skills-mcp | 3/6 | 143 | 37 | 44 | 995,046 | 12,574 | 0.025 | 51 | aspirex4, aspire-monitoringx5, aspire-orchestrationx3, aspireifyx1 | 10 | 369,526 |
+| raw | 5/6 | 92 | 17 | 38 | 432,938 | 7,638 | 0.014 | 36 | - | 0 | 187,220 |
+
+## slow-sql / gpt-6.1-terra
+
+| Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| aspire-cli | 6/6 | 67 | 27 | 40 | 298,140 | 2,388 | 0.074 | 26 | - | 0 | 183,304 |
+| aspire-devperf-branch | 6/6 | 67 | 25 | 40 | 310,574 | 2,484 | 0.077 | 26 | aspire-monitoringx6 | 0 | 127,484 |
+| aspire-devperf-branch-mcp | 6/6 | 65 | 26 | 40 | 338,746 | 2,272 | 0.076 | 27 | aspire-monitoringx6 | 2 | 147,832 |
+| aspire-devperf-mcp-init | 6/6 | 64 | 26 | 40 | 334,222 | 2,386 | 0.083 | 28 | aspire-monitoringx6 | 0 | 135,836 |
+| aspire-lean | 6/6 | 57 | 19 | 32 | 183,998 | 1,958 | 0.049 | 19 | aspire-diagnosex6 | 0 | 78,017 |
+| aspire-skills | 6/6 | 71 | 26 | 42 | 372,021 | 2,364 | 0.084 | 28 | aspire-monitoringx6 | 0 | 165,718 |
+| aspire-skills-mcp | 6/6 | 70 | 26 | 43 | 424,158 | 2,376 | 0.102 | 28 | aspire-monitoringx6 | 6 | 307,240 |
+| raw | 6/6 | 59 | 14 | 29 | 165,208 | 1,944 | 0.056 | 20 | - | 0 | 109,737 |
+
+## stuck-db / gpt-6-luna
+
+| Arm | Pass | Agent s | To root cause s | To first fix s | Input tok | Output tok | Cost USD | Tools | Skills loaded | MCP calls | Tool output chars |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| aspire-devperf | 6/6 | 32 | - | 15 | 201,155 | 1,482 | 0.007 | 12 | aspire-orchestrationx6 | 0 | 83,542 |
+| aspire-lean | 6/6 | 34 | 12 | 13 | 181,272 | 1,636 | 0.006 | 10 | aspire-diagnosex1, aspire-orchestrationx4 | 0 | 73,088 |
+| aspire-skills | 6/6 | 26 | - | 11 | 136,828 | 1,695 | 0.005 | 12 | aspire-orchestrationx3 | 0 | 65,458 |
 
