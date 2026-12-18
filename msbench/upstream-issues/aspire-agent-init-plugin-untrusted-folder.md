@@ -3,8 +3,8 @@ repo: microsoft/aspire
 title: "`aspire agent init`: skills registered as a plugin are silently missing for agents in an untrusted folder (CI, fresh containers, `copilot -p`)"
 finding: DP
 labels: []
-status: draft
-issue:
+status: filed
+issue: https://github.com/microsoft/aspire/issues/23359
 ---
 
 ## Summary
