@@ -9,6 +9,8 @@ Reads results/trials.jsonl (rounds dp, dpc, dp-terra, dpc-terra) and writes resu
      samples resampled independently
   4. branch-arm delivery evidence: every aspire-devperf-branch* trial's skills tree digest must equal the dev-perf
      7669d87a tree, from /logs/verifier/plugin-evidence.txt in the extracted artifacts
+  5. DPD (confirming run, rounds dpd and dpd-terra): its cells, D1/D2 pairs, D3 (aspire-diagnose loads) and the
+     tree digest of each branch arm (the -diag arms: dev-perf 7669d87a + common/skills/new)
 
   dp_report.py [--out results/dp.md]
 """
@@ -29,8 +31,14 @@ from stats import mann_whitney, bootstrap_ratio  # noqa: E402
 
 EXPECTED_TREE = "ac3727f8fac375fc5fcfe78b6e033d18ffdb38ef8804457c1bddb5cafaa360f0"
 EXTRACTED = Path(os.environ.get("TELEMETRY_DATA_DIR", Path.home() / ".aspire-bench/telemetry-runs")) / "extracted"
+EXPECTED_TREE_DIAG = "ef84037fc73d54df7be01872856b7f551ea2fdc546e917b5eb1cff5a6955e6d1"
 ROUNDS = {"dp": ("dp", "gpt-6-luna"), "dpc": ("dpc", "gpt-6-luna"),
-          "dp-terra": ("dp", "gpt-6.1-terra"), "dpc-terra": ("dpc", "gpt-6.1-terra")}
+          "dp-terra": ("dp", "gpt-6.1-terra"), "dpc-terra": ("dpc", "gpt-6.1-terra"),
+          "dpd": ("dpd", "gpt-6-luna"), "dpd-terra": ("dpd", "gpt-6.1-terra")}
+DPD_ARMS = ["aspire-devperf-branch", "aspire-devperf-branch-mcp", "aspire-devperf-branch-diag",
+            "aspire-devperf-branch-diag-mcp"]
+DPD_PAIRS = [("D1 + aspire-diagnose", "aspire-devperf-branch-diag", "aspire-devperf-branch"),
+             ("D1 + aspire-diagnose, MCP", "aspire-devperf-branch-diag-mcp", "aspire-devperf-branch-mcp")]
 SCENARIOS = ["slow-sql", "read-only", "slow-redis", "cold-start", "stuck-db", "restart-change", "port-conflict"]
 ARM_ORDER = ["raw", "aspire-cli", "aspire-cli-init", "aspire-skills", "aspire-skills-mcp", "aspire-lean",
              "aspire-devperf", "aspire-devperf-mcp", "aspire-devperf-diag", "aspire-devperf-init",
@@ -118,13 +126,13 @@ def cross(a, ar, b, br, key, seed, reps=10000):
     return point, (out[int(0.05 * len(out))], out[int(0.95 * len(out)) - 1]) if out else None
 
 
-def evidence(trials):
+def evidence(trials, expected=EXPECTED_TREE):
     """(matching, total, missing) tree digests of branch-arm trials."""
     good = bad = missing = 0
     for t in trials:
         files = glob.glob(str(EXTRACTED / t["run_id"] / "**/plugin-evidence.txt"), recursive=True)
         text = open(files[0]).read() if files else ""
-        if f"tree sha256:{EXPECTED_TREE}" in text:
+        if f"tree sha256:{expected}" in text:
             good += 1
         elif text:
             bad += 1
@@ -221,8 +229,53 @@ def main():
             if trials:
                 good, bad, missing = evidence(trials)
                 lines.append(f"| `{arm}` | {model} | {len(trials)} | {good} | {bad} | {missing} |")
+    if any(run == "dpd" for run, *_ in cells):
+        lines += dpd_section(cells, models)
     Path(args.out).write_text("\n".join(lines) + "\n")
     print(f"wrote {args.out}: {sum(len(v) for v in cells.values())} trials in {len(cells)} cells")
+
+
+def dpd_section(cells, models):
+    lines = ["", "## 5. DPD: dev-perf branch + `aspire-diagnose` as delivered (rounds `dpd`, `dpd-terra`)", "",
+             "Rules D1–D3 in [DEVPERF.md](../DEVPERF.md#dpd-confirming-run-dev-perf--aspire-diagnose-as-delivered). "
+             "`diagnose` = trials that loaded `aspire-diagnose`; `monitoring` = trials that loaded `aspire-monitoring`.", "",
+             "| Scenario | Model | Arm | n | Pass | Median s | Median input tok | diagnose | monitoring | Tool chars (med) |",
+             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for scenario in SCENARIOS:
+        for model in models:
+            for arm in DPD_ARMS:
+                trials = cells.get(("dpd", scenario, model, arm))
+                if not trials:
+                    continue
+                loads = lambda name: sum(1 for t in trials if name in (t.get("skills_loaded") or []))
+                lines.append(f"| {scenario} | {model} | `{arm}` | {len(trials)} | {passes(trials)}/{len(trials)} | "
+                             f"{med(trials, 'agent_seconds'):.0f} | {med(trials, 'input_tokens'):,.0f} | "
+                             f"{loads('aspire-diagnose')}/{len(trials)} | {loads('aspire-monitoring')}/{len(trials)} | "
+                             f"{med(trials, 'tool_result_content_chars'):,.0f} |")
+    lines += ["", "| Comparison | Scenario | Model | Pass A / B | Time A÷B | p | 90 % CI | Tokens A÷B | p |",
+              "|---|---|---|---|---:|---:|---|---:|---:|"]
+    for label, a, b in DPD_PAIRS:
+        for scenario in SCENARIOS:
+            for model in models:
+                ta, tb = cells.get(("dpd", scenario, model, a)), cells.get(("dpd", scenario, model, b))
+                if not ta or not tb:
+                    continue
+                time = compare(ta, tb, "agent_seconds", zlib.crc32(repr(("dpd", label, scenario, model)).encode()))
+                tok = compare(ta, tb, "input_tokens", zlib.crc32(repr(("dpd", label, scenario, model, 1)).encode()))
+                lines.append(f"| {label} (`{a}` ÷ `{b}`) | {scenario} | {model} | {passes(ta)}/{len(ta)} vs "
+                             f"{passes(tb)}/{len(tb)} | {fmt(time and time[0])} | {fmt(time and time[1], 3)} | "
+                             f"{span(time and time[2])} | {fmt(tok and tok[0])} | {fmt(tok and tok[1], 3)} |")
+    lines += ["", f"Expected tree digests: branch `sha256:{EXPECTED_TREE}`, branch + `aspire-diagnose` "
+              f"`sha256:{EXPECTED_TREE_DIAG}`.", "",
+              "| Arm | Model | Trials | Digest matches | Other digest | No evidence file |", "|---|---|---:|---:|---:|---:|"]
+    for arm in DPD_ARMS:
+        expected = EXPECTED_TREE_DIAG if "-diag" in arm else EXPECTED_TREE
+        for model in models:
+            trials = [t for (run, _, m, a), ts in cells.items() if run == "dpd" and m == model and a == arm for t in ts]
+            if trials:
+                good, bad, missing = evidence(trials, expected)
+                lines.append(f"| `{arm}` | {model} | {len(trials)} | {good} | {bad} | {missing} |")
+    return lines
 
 
 if __name__ == "__main__":
