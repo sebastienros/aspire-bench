@@ -191,8 +191,8 @@ excludes 1.
 On this suite, the dev-channel CLI plus `dev-perf` is **not measurably slower than what shipped, and better in places**. Two cells are worse by the literal rule: luna `slow-sql` without MCP, explained by `raw` drift, and terra `slow-redis` with MCP, whose interval includes 1. Most of
 the gain comes with MCP on, and dev-perf passes more often there. It does **not deliver the program's diagnosis gains**.
 On luna's log-visible faults the dev-perf set still takes 1.8× the lean set's time, and it removes the `slow-redis` cause
-in 0 of 6 trials. Adding `aspire-diagnose` to dev-perf, and changing nothing else, closes both gaps. Cold start did not
-move with any change.
+in 0 of 6 trials. Terra shows the same gap on `slow-redis`: the branch passed 4/6 against 6/6 for both v0.0.6 and lean, and took 1.62× lean's time. Adding `aspire-diagnose` to dev-perf, and changing nothing else, closes the luna gaps. Cold-start time did not
+move with any change; its tokens fell (0.60–0.75×).
 
 | Rule | Prediction | Outcome | Verdict |
 |---|---|---|---|
@@ -200,15 +200,20 @@ move with any change.
 | E1 `aspire-skills-mcp` | time level, chars read down | `read-only` 0.53* (abs 0.57*); terra `slow-sql` 0.78* (abs 0.79*); `slow-sql` passes 3/6 against 6/6; terra `slow-redis` 1.31 (CI 0.79–1.75) with tokens 2.01*. MCP characters read **per call went up** 1.6–3.5× | **mixed**; the chars prediction was wrong (see mechanisms) |
 | E2 dev-perf ÷ v0.0.6, no MCP | `read-only` improved, `slow-sql` level to improved, `cold-start` level, guards held | time level (1.13, 1.05, 0.87, `restart-change` 0.83), except `stuck-db` 1.21: worse by the rule, CI 0.90–1.68, p 0.31. Guards: `stuck-db` 6/6 = 6/6 and `restart-change` 6/6 = 6/6 held; **`port-conflict` 1/6 against 3/6, broken** | **level, `stuck-db` worse by the rule, one guard broken** |
 | E2 dev-perf ÷ v0.0.6, MCP | (same) | `slow-sql` 0.76 with passes 6/6 against 3/6; `read-only` 0.68* with 6/6 against 3/6; `cold-start` tokens 0.60 (p 0.009) | **improved** |
-| E3 `AGENTS.md` | command selection fixed, `slow-sql` ≈ 0.93, `cold-start` ≈ 0.86 | duration filter 0/18 → 12/18 (no skills), 3/18 → 11/18 (dev-perf); time 0.99 and 0.91 on `slow-sql`; **`cold-start` 1.00 and 0.99**; `read-only` without skills 4/6 against 6/6 | **selection yes, time level**; the cold-start prediction failed |
+| E3 `AGENTS.md` | command selection fixed, `slow-sql` ≈ 0.93, `cold-start` ≈ 0.86 | duration filter 0/18 → 12/18 (no skills), 3/18 → 11/18 (dev-perf); time 0.99 and 0.91 on `slow-sql`; **`cold-start` 1.00 and 0.99**; `read-only` without skills 4/6 against 6/6 | **selection yes, time level**; worse by the pass rule on `read-only` without skills; the cold-start prediction failed |
 | E4 dev-perf ÷ lean | dev-perf slower; `slow-redis` dev-perf ≤ 2/6, lean and `-diag` ≥ 4/6 | 1.80 (p 0.009) and 1.86 (p 0.002); `slow-redis` 0/6, lean 5/6, `-diag` 4/6. `-diag` ÷ dev-perf 0.50 (p 0.026) and 0.65 (p 0.002); `-diag` ÷ lean 0.90 and 1.20 (1.202: on the worse threshold, CI 0.94–1.43, p 0.24) | **confirmed in full** |
 | E5 branch ÷ shipped then, no MCP | `read-only` improved, `slow-sql` level, `slow-redis` at the floor, `cold-start` improved only through `AGENTS.md` | luna 1.33 (CI 0.69–4.32; abs 1.10), 0.88, 0/6 against 1/6 (floor), 1.07; terra 0.87 (abs 0.88*), 0.86 (abs 0.89*), passes 4/6 against 5/6, 0.98 | **level**, except luna `slow-sql`, worse by the literal rule (1.33) where `raw` drifted 0.83× and the absolute ratio is 1.10 |
 | E5 branch + MCP ÷ shipped + MCP then | (same) | luna 0.92, **0.47 with 5/6 against 0/6**, 0/6 = 0/6, 1.10; terra **0.73\*** (abs 0.74\*), **0.72** (abs 0.74\*), 1.27 (CI 0.82–1.85; tokens 1.60\*), 0.99 | **improved on `read-only` and terra `slow-sql`**; worse by the rule on terra `slow-redis`; level elsewhere |
 | Delivery: branch ÷ copy + `AGENTS.md` | equal | 0.87–1.16 in 12 cells; one p 0.041 among about 130 tests | **equal** |
 
 Inside `dp` the comparison is cleaner (same CLI and window). The branch against v0.0.6:
-- without MCP: terra `read-only` 0.83 (p 0.015), and `cold-start` tokens 0.75 (terra p 0.002);
+- without MCP: terra `read-only` 0.83 (p 0.015) and `cold-start` tokens 0.75 (terra p 0.002), but **terra `slow-redis`
+  4/6 against 6/6**: worse by the pass rule. Both failures left the status call at 523 and 652 ms after their repair.
+  Against lean on the same cell: 1.62× time (p 0.015), 2.96× tokens, 4/6 against 6/6.
 - with MCP: luna passes 6/6 against 3/6 (`slow-sql`) and 5/6 against 3/6 (`read-only`), and terra tokens 0.71–0.80.
+  Read the pass counts pooled. The three dev-perf MCP arms pass 18/18 on `slow-sql` and 16/18 on `read-only`.
+  v0.0.6 + MCP's 3/6 on `slow-sql` in `dp` is atypical: that arm passed 30/35 at the 11-17 pin, and its three
+  failures here left "Adding 5 squares" at 2.2–2.4 s.
 
 The 5/6 against 0/6 in E5 rests on an unlucky control cell. The same arm at the same pin passed 4/6 in round `t01b`,
 so the pin's pooled control is 4/12.
@@ -222,12 +227,16 @@ so the pin's pooled control is 4/12.
 - Every `dp` trial reports `17.1.0-preview.1.26616.10+0951e79b`, and every `dpc` trial `17.1.0-preview.1.26567.3+30326eb8`.
 - All 96 branch-arm trials carry tree digest `ac3727f8…`.
 - Their `AGENTS.md` (1,134 bytes) is the 999-byte `cli-init-26616.md` plus one sentence: "`aspire agent init` registered the `microsoft/aspire-skills` plugin…" ([evidence/dp/agents-md-skills-aspire-26616.md](evidence/dp/agents-md-skills-aspire-26616.md), regenerated with the same CLI).
-- The two suites the runs used differ only in ways that leave these scenarios alone. The graders differ by:
-  - new faults;
-  - the Redis plain-port probe order;
-  - the version constant.
-
-  The exporter script finds the cache's plain-text port from its `--port` argument, so it works on both pins.
+- The `dpc` tasks build from four suite commits (`305a8ede` for `slow-sql`, `read-only` and `cold-start`; `c28f654e`
+  for `slow-redis` and `stuck-db`; `15f2000e` for `port-conflict`; `4b6f5a14` for `restart-change`). `dp` builds from
+  `03301964`. Diffed per scenario:
+  - **Same code:** every inject and verify function of the measured faults, comments aside, and every scenario
+    prompt.
+  - **Exporter script:** it now finds the cache's plain-text port from its `--port` argument, the one
+    microsoft/aspire#22350 swapped on 2026-11-20. It works on both pins.
+  - **The lean set's `aspire-diagnose` differs:** its Redis recipe went from a fixed `-p 6380` to a loop that
+    probes 6379 and 6380, for the same swap. So `aspire-lean` in `dp` is not the same skill text as in `dpc`.
+  - **v0.0.6 and the program's other sets:** unchanged.
 - `raw` against `raw` across the runs (the noise floor) is 0.83–1.09, with two exceptions:
   - `restart-change` 1.38, which makes that scenario's registered E1 ratios (0.71, 0.56) mostly raw drift;
   - luna `slow-redis`, which is at the floor.
@@ -251,14 +260,18 @@ so the pin's pooled control is 4/12.
   v0.0.6 trials, end with the admin at `localhost:5039` answering 404 from the other team's process. The third v0.0.6
   failure got HTTP 500 from a square. The dev-perf agents stopped at 371–409 s, well short of the 900 s limit,
   believing the app was up.
-- **Lean terra `slow-redis` 1.77\* (abs) is the remedy, not the CLI.** Time to root cause is 17 s in both runs. In `dp`, four
-  of six trials rewrote and restarted the exporter instead of stopping it. Across the 11-17 pin's rounds the same arm
-  patched 0/6 to 5/6 (F20).
+- **Lean terra `slow-redis` 1.77\* (abs) cannot be pinned on the CLI.** The CLI, the skill's Redis recipe and the
+  exporter script all differ between the runs. Time to root cause is the same (17 s); in `dp` four of six trials then
+  rewrote and restarted the exporter instead of stopping it. Across the 11-17 pin's rounds the same arm patched in 0/6
+  to 5/6 trials (F20).
 
 ### Next change
 
 - **Ship `aspire-diagnose`** (aspire-skills#178), and narrow `aspire-monitoring`'s description back to dashboards and exports.
-  - `aspire-devperf-diag` is that change alone; it brings dev-perf to the lean set's level on all three diagnosis faults.
+  - `aspire-devperf-diag` adds `aspire-diagnose` and leaves monitoring's broad description in place. It loaded
+    `aspire-diagnose` in 18 of 18 trials and `aspire-monitoring` in none. That brought dev-perf to the lean set's
+    level on luna (0.90×, 1.20×, `slow-redis` 4/6 against 5/6). On this suite, then, narrowing monitoring was not
+    needed and was not tested.
   - It was measured without MCP and `AGENTS.md`, on luna only. The confirming run is `dev-perf + aspire-diagnose` as delivered (branch, `AGENTS.md`, MCP) on luna and terra.
 - **F55 needs the product fix** (microsoft/aspire#9717). No skill text changed it.
 - **Not measured here:** the Aspireify and Project v2 migration changes (authoring scenarios, second step).

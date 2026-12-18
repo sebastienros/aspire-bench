@@ -217,7 +217,7 @@ delivery needs a post-run `copilot plugin list` (or the session's skill list) in
 artifacts before plugin delivery replaces the copy in any arm.
 
 **No plugin route reaches the agent on MSBench's Copilot runner (card DP, probes `dpprobe`–`dpprobe3`, 2026-12-17/18,
-[DEVPERF.md, Results](telemetry/DEVPERF.md#what-changed)):** the probes tried three routes, and none was installed or loaded:
+[DEVPERF.md, What changed](telemetry/DEVPERF.md#what-changed)):** the probes tried three routes, and none was installed or loaded:
 - the project-declared plugin that `aspire agent init --skills aspire` registers, with its marketplace ref set to a branch (Copilot CLI 1.0.99 and 1.0.125-2, 4 trials);
 - skills only in the task's `skills_dir` (4 trials);
 - a user-scope install by Copilot's own installer, done at build (4 trials).
@@ -1003,8 +1003,8 @@ arguments and results.
 
 **Cross-run case (card DP):** lean terra `slow-redis` took 1.77× its control time on the dev CLI. Root cause was
 seen at the same moment (about 17 s), but four of six trials then rewrote and restarted the exporter instead of
-stopping it; across the 11-17 pin's rounds this arm patched in 0/6 to 5/6 trials. That is a remedy choice, not a
-CLI effect ([DEVPERF.md, Results](telemetry/DEVPERF.md#results)).
+stopping it; across the 11-17 pin's rounds this arm patched in 0/6 to 5/6 trials. The CLI, the skill's Redis recipe and
+the exporter script also differ between the runs, so the gap is not attributed to the CLI ([DEVPERF.md, Results](telemetry/DEVPERF.md#results)).
 
 ## F21: Cold start is slower with Aspire whatever the skills; removing the router needs an owner for each former job
 
@@ -2186,7 +2186,7 @@ output copy (t28 raw) reads the harness copy, whose ids are not redacted. Runs w
 output copy unattributable; none exist. T2.2's start-command split and T2.11's phase table came from uncommitted lane
 scripts and were not re-run. The MSBench side is not filed.
 
-## F62: The dev-channel CLI plus aspire-skills `dev-perf` is level or better than what shipped, and still 1.8× the lean set on diagnosis
+## F62: The dev-channel CLI plus aspire-skills `dev-perf` is mostly level with what shipped, better with MCP, and still behind the lean set on diagnosis
 
 **Evidence:** Card DP, [DEVPERF.md, Results](telemetry/DEVPERF.md#results). Two runs were interleaved on 2026-12-17/18 on Copilot CLI 1.0.99, 849 graded trials.
 - `dp`: dev-channel daily `17.1.0-preview.1.26616.10+0951e79b`, which contains PRs 22579–22583, 22606 and 23028.
@@ -2204,13 +2204,17 @@ Against the shipped v0.0.6 set on the program's pin (each arm divided by its own
   - level elsewhere, except terra `slow-redis`: 1.27× time (worse by the rule, CI 0.82–1.85) and 1.60× tokens.
 
 Within `dp` (same CLI), dev-perf against v0.0.6:
-- with MCP, passes 6/6 against 3/6 on luna `slow-sql` and `read-only`;
-- without MCP, time level everywhere;
+- with MCP, the three dev-perf MCP arms pass 18/18 (`slow-sql`) and 16/18 (`read-only`) on luna;
+  - v0.0.6 + MCP passed 3/6 and 3/6;
+  - its `slow-sql` 3/6 is atypical (30/35 at the 11-17 pin).
+- without MCP, time level, except `stuck-db` (1.21×, worse by the rule, CI 0.90–1.68);
+- the branch passed terra `slow-redis` in 4/6 trials, against 6/6 for both v0.0.6 and lean; against lean that cell also took 1.62× the time (p 0.015);
 - one guard broken: `port-conflict` 1/6 against 3/6 (F55).
 
-Against the program's lean set on the same CLI, dev-perf took 1.80× (p 0.009) and 1.86× (p 0.002) the time on luna
+Against the program's lean set on the same CLI (whose `aspire-diagnose` Redis recipe was updated for the 2026-11-20 port swap), dev-perf took 1.80× (p 0.009) and 1.86× (p 0.002) the time on luna
 `slow-sql` and `read-only`, and removed the `slow-redis` cause in 0/6 trials against 5/6. dev-perf plus `aspire-diagnose`
 alone (`aspire-devperf-diag`):
+- `aspire-diagnose` loaded in 18/18 trials and `aspire-monitoring` in none;
 - 0.50× and 0.65× dev-perf's time;
 - `slow-redis` 4/6;
 - level with lean (0.90× on `slow-sql`; 1.20× on `read-only`, on the worse threshold, CI 0.94–1.43; `slow-redis` 4/6 against 5/6).
@@ -2221,12 +2225,15 @@ Delivery made no difference: the branch checkout against the same files copied (
 program's largest gain, a focused diagnosis skill, is not in `dev-perf`. Its `aspire-monitoring` is loaded instead (32 of
 36 luna diagnosis trials) and reaches the duration filter in 3 of 18 trials.
 
-**Improvement candidate:** Ship `aspire-diagnose` (aspire-skills#178) in `dev-perf` and narrow `aspire-monitoring`'s
-description back. Then measure dev-perf + diagnose as delivered (branch, `AGENTS.md`, MCP) on luna and terra.
+**Improvement candidate:** Ship `aspire-diagnose` (aspire-skills#178) in `dev-perf`. Here it won its selection
+against the broad monitoring description, so narrowing that description was not needed on this suite. Then measure
+dev-perf + diagnose as delivered (branch, `AGENTS.md`, MCP) on luna and terra.
 
 **Limits / status:**
 - One app; n = 6.
 - The cross-run ratios inherit `raw`'s drift between runs (0.83–1.09 outside `restart-change` and luna `slow-redis`).
+- The lean set's Redis recipe changed between the runs.
+- Cold-start time was level; its tokens fell 0.60–0.75×.
 - Authoring scenarios (Aspireify, Project v2 migration) are not measured yet.
 - Not reported upstream.
 
