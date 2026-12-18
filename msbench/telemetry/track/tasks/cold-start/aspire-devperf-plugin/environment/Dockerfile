@@ -150,6 +150,7 @@ RUN chmod +x /usr/local/lib/bingo-ops/*.sh
 # copy was taken from, so both deliveries carry the same skill content.
 ARG PLUGIN_REF=v0.0.6
 ARG PLUGIN_COMMIT=
+ARG COPILOT_INSTALLER=1.0.99-0
 RUN --mount=type=bind,from=suite,source=skills,target=/mnt/skills \
     if [ "$SKILLS" = "plugin-branch" ]; then \
         git clone -q --branch "$PLUGIN_REF" https://github.com/microsoft/aspire-skills.git /opt/aspire-skills \
@@ -158,7 +159,9 @@ RUN --mount=type=bind,from=suite,source=skills,target=/mnt/skills \
             --scope project --mcp=false \
         && jq --arg ref "$PLUGIN_REF" '.extraKnownMarketplaces["aspire-skills"].source.ref = $ref' \
             .github/copilot/settings.json > /tmp/settings.json && mv /tmp/settings.json .github/copilot/settings.json \
-        && mkdir -p /opt/agent-skills && cp -R /opt/aspire-skills/skills/. /opt/agent-skills/ && ls /opt/agent-skills; \
+        && npx -y "@github/copilot@$COPILOT_INSTALLER" plugin marketplace add /opt/aspire-skills \
+        && npx -y "@github/copilot@$COPILOT_INSTALLER" plugin install aspire@aspire-skills \
+        && npx -y "@github/copilot@$COPILOT_INSTALLER" plugin list && cat /root/.copilot/settings.json; \
     elif [ "$SKILLS" = "plugin" ]; then \
         cd /app && aspire agent init --non-interactive --nologo --agents copilot --skills aspire \
             --scope project --mcp=false \

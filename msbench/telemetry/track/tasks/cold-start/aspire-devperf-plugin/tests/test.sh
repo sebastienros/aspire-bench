@@ -12,6 +12,8 @@ printf '0\n' >/logs/verifier/reward.txt
     r="$(dirname "$g")"; u="$(git -C "$r" remote get-url origin 2>/dev/null)"
     case "$u" in *aspire-skills*) echo "$r origin=$u commit:$(git -C "$r" rev-parse HEAD) branch=$(git -C "$r" rev-parse --abbrev-ref HEAD)";; esac
   done
+  echo "== /root/.copilot/settings.json"; cat /root/.copilot/settings.json
+  echo "== skill loads in the runner's Copilot log (skillSource)"; grep -ohE '"skillSource":"[a-z]+"|"skillName":"[a-z-]+"' /output/copilot-cli.log /root/.copilot/logs/* 2>/dev/null | sort | uniq -c
   echo "== copilot state"; for h in /root /home/*; do [ -d "$h/.copilot" ] && find "$h/.copilot" -maxdepth 3 -not -path '*/logs/*' | LC_ALL=C sort; done
   echo "== copilot log lines on plugins"; grep -rhiE 'plugin|marketplace' /root/.copilot/logs /home/*/.copilot/logs 2>/dev/null | tail -200
 } >/logs/verifier/plugin-evidence.txt 2>&1 || true
